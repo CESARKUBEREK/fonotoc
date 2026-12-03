@@ -241,3 +241,9 @@ a{color:var(--toc-text)}
   .article p,.article li{font-size:17px;line-height:28px}
   .crumbs{font-size:13px;padding-top:16px}
 }
+.article .fig{margin:var(--space-8) 0}
+.article .fig img,.article .fig video{display:block;width:100%;height:auto;border-radius:var(--radius-md);background:var(--sand)}
+.article figcaption{font-size:14px;line-height:20px;color:var(--ink-muted);margin-top:var(--space-2)}
+.article .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.article .table-wrap table{min-width:560px}
+.article tbody th{font-weight:600}
