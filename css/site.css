@@ -281,3 +281,4 @@ mark.todo{background:var(--sol);color:var(--ink);padding:0 4px;border-radius:4px
 .ft-formats figcaption{margin-top:var(--space-4);color:var(--ink-muted);font-size:15px;line-height:22px;text-align:center}
 .ft-formats figcaption b{display:block;color:var(--ink);font:600 18px/24px var(--font-sans)}
 @media(max-width:700px){.ft-formats{grid-template-columns:minmax(0,1fr)}}
+.swatches+.ft-hint{margin:calc(-1 * var(--space-2)) 0 var(--space-4)}
