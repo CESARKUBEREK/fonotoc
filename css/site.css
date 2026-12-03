@@ -268,3 +268,16 @@ mark.todo{background:var(--sol);color:var(--ink);padding:0 4px;border-radius:4px
 .track button{justify-self:start}
 .track-msg{margin:0;font-size:15px;line-height:22px}
 .foot-note{color:var(--ink-muted);font-size:13px;margin-top:8px}
+
+/* Imágenes de la tarjeta propia */
+.ft-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ft-stage>img~.ft-sticker{right:auto;left:7%;bottom:9%;transform:rotate(-6deg)}
+.ft-photo{margin:0;border-radius:var(--radius-lg);overflow:hidden;background:var(--sand)}
+.ft-photo img{display:block;width:100%;height:auto}
+.ft-formats{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--space-8);align-items:end}
+.ft-formats figure{margin:0}
+.ft-formats img{display:block;width:100%;height:auto;border-radius:var(--radius-md);box-shadow:var(--shadow-lift);background:#fff}
+.ft-format-v img{max-width:250px;margin-inline:auto}
+.ft-formats figcaption{margin-top:var(--space-4);color:var(--ink-muted);font-size:15px;line-height:22px;text-align:center}
+.ft-formats figcaption b{display:block;color:var(--ink);font:600 18px/24px var(--font-sans)}
+@media(max-width:700px){.ft-formats{grid-template-columns:minmax(0,1fr)}}
