@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 360 80" role="img" aria-label="Fonotoc">
-  <g fill="none" stroke="#1A1714" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10 60 V16 A12 12 0 0 1 22 4 H26 M3 24 H24"/>
-    <circle cx="60" cy="40" r="16"/>
-    <path d="M94 24 V60 M94 40 A16 16 0 0 1 126 40 V60"/>
-    <circle cx="160" cy="40" r="16"/>
-    <path d="M200 8 V48 A12 12 0 0 0 212 60 H216 M194 24 H216"/>
-    <circle cx="250" cy="40" r="16"/>
-    <path d="M312.26 29.72 A16 16 0 1 0 312.26 50.28"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.0 0.8 365.5 74.7" role="img" aria-label="Fonotoc">
+  <g fill="none" stroke="#1A1714" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13.25 58 V17 A11 11 0 0 1 24.25 6 H28.25 M5.25 24 H27.25"/>
+    <path d="M43.75 41 A17 17 0 1 0 77.75 41 A17 17 0 1 0 43.75 41"/>
+    <path d="M99.25 24 V58 M99.25 41 A17 17 0 0 1 133.25 41 V58"/>
+    <path d="M154.75 41 A17 17 0 1 0 188.75 41 A17 17 0 1 0 154.75 41"/>
+    <path d="M213.25 12 V46 A12 12 0 0 0 225.25 58 H228.25 M205.25 24 H227.25"/>
+    <path d="M243.75 41 A17 17 0 1 0 277.75 41 A17 17 0 1 0 243.75 41"/>
+    <path d="M324.72 27.60 A17 17 0 1 0 324.72 54.40"/>
   </g>
-  <g fill="none" stroke="#D53A1F" stroke-width="7" stroke-linecap="round">
-    <path d="M324.51 19.43 A32 32 0 0 1 324.51 60.57"/>
-    <path d="M336.77 9.15 A48 48 0 0 1 336.77 70.85"/>
+  <g fill="none" stroke="#D53A1F" stroke-width="8.5" stroke-linecap="round">
+    <path d="M338.76 20.43 A32 32 0 0 1 338.76 61.57"/>
+    <path d="M350.25 10.79 A47 47 0 0 1 350.25 71.21"/>
   </g>
 </svg>
