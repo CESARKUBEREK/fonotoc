@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 360 80" role="img" aria-label="Fonotoc">
+  <g fill="none" stroke="#1A1714" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 60 V16 A12 12 0 0 1 22 4 H26 M3 24 H24"/>
+    <circle cx="60" cy="40" r="16"/>
+    <path d="M94 24 V60 M94 40 A16 16 0 0 1 126 40 V60"/>
+    <circle cx="160" cy="40" r="16"/>
+    <path d="M200 8 V48 A12 12 0 0 0 212 60 H216 M194 24 H216"/>
+    <circle cx="250" cy="40" r="16"/>
+    <path d="M312.26 29.72 A16 16 0 1 0 312.26 50.28"/>
+  </g>
+  <g fill="none" stroke="#D53A1F" stroke-width="7" stroke-linecap="round">
+    <path d="M324.51 19.43 A32 32 0 0 1 324.51 60.57"/>
+    <path d="M336.77 9.15 A48 48 0 0 1 336.77 70.85"/>
+  </g>
+</svg>

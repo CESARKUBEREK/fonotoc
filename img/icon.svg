@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Fonotoc">
+  <rect width="96" height="96" rx="24" fill="#D53A1F"/>
+  <g fill="none" stroke="#FBF6EE" stroke-linecap="round" transform="translate(-2 0)">
+    <path stroke-width="9" d="M48.72 39 A14 14 0 1 0 48.72 57"/>
+    <path stroke-width="7" d="M57.92 31.29 A26 26 0 0 1 57.92 64.71"/>
+    <path stroke-width="7" d="M67.11 23.57 A38 38 0 0 1 67.11 72.43"/>
+  </g>
+</svg>
