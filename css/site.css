@@ -247,3 +247,11 @@ a{color:var(--toc-text)}
 .article .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .article .table-wrap table{min-width:560px}
 .article tbody th{font-weight:600}
+
+/* Argumento «lista para usar» */
+.ft-reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-6)}
+.ft-reason{background:var(--surface-raised);border-radius:var(--radius-lg);padding:var(--space-6)}
+.ft-reason p{margin:var(--space-2) 0 0;color:var(--ink-muted)}
+.ft-guarantee{margin:var(--space-6) 0 0;font:600 18px/26px var(--font-sans);text-align:center}
+.ft-per{font:500 14px/20px var(--font-sans);color:var(--ink);margin:var(--space-2) 0 0}
+.ft-hint{font:400 14px/20px var(--font-sans);color:var(--ink-muted);margin:var(--space-2) 0 0}
