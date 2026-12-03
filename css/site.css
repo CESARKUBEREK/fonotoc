@@ -32,7 +32,7 @@ a{color:var(--toc-text)}
 .ft-h2{font:700 30px/36px var(--font-display);letter-spacing:-.015em;margin:0}
 .ft-h3{font:600 21px/27px var(--font-display);margin:0}
 .ft-lead{font:400 18px/28px var(--font-sans);color:var(--ink-muted);margin:var(--space-4) 0 0}
-.ft-mark{background:linear-gradient(transparent 58%,var(--sol) 58%,var(--sol) 92%,transparent 92%);padding:0 .08em}
+.ft-mark{background:linear-gradient(var(--toc),var(--toc)) left 94%/100% .09em no-repeat;padding-bottom:.04em}
 @media(min-width:720px){.ft-h1{font-size:56px;line-height:58px}.ft-h2{font-size:36px;line-height:42px}}
 
 /* Banner y cabecera */
@@ -91,16 +91,18 @@ a{color:var(--toc-text)}
 /* Garantías */
 .ft-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);background:var(--sand);border-radius:var(--radius-lg);padding:var(--space-6)}
 .ft-trust-item{display:flex;gap:var(--space-3);align-items:flex-start}
-.ft-trust-ico{flex:none;width:40px;height:40px;border-radius:var(--radius-pill);background:var(--surface-raised);color:var(--toc);display:grid;place-items:center}
+.ft-trust-ico{flex:none;width:40px;height:40px;border-radius:var(--radius-pill);background:var(--surface-raised);color:var(--ink);display:grid;place-items:center}
 .ft-trust-ico svg{width:20px;height:20px}
 .ft-trust b{display:block;font:600 15px/20px var(--font-sans)}
 .ft-trust small{display:block;font:400 13px/18px var(--font-sans);color:var(--ink-muted);margin-top:2px}
 
 /* Usos */
-.ft-uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--space-4)}
+.ft-uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+@media(min-width:720px){.ft-uses{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}}
+@media(max-width:599px){.ft-use{padding:var(--space-4) var(--space-3) var(--space-3)}.ft-use-ico{width:36px;height:36px;margin-bottom:var(--space-3)}.ft-use-ico svg{width:18px;height:18px}.ft-use b{font-size:15px;line-height:20px}}
 .ft-use{display:block;background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-6) var(--space-4) var(--space-4);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
 .ft-use:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
-.ft-use-ico{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--toc-soft);color:var(--toc-text);display:grid;place-items:center;margin-bottom:var(--space-4)}
+.ft-use-ico{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--sand);color:var(--ink);display:grid;place-items:center;margin-bottom:var(--space-4)}
 .ft-use-ico svg{width:22px;height:22px}
 .ft-use b{display:block;font:600 17px/22px var(--font-display)}
 .ft-use small{display:block;color:var(--ink-muted);font:400 13px/18px var(--font-sans);margin-top:4px}
@@ -143,7 +145,7 @@ a{color:var(--toc-text)}
 .faq{display:grid;gap:var(--space-3);max-width:820px}
 .faq details{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4) var(--space-6)}
 .faq summary{cursor:pointer;font:600 17px/24px var(--font-display);list-style:none;display:flex;justify-content:space-between;gap:var(--space-4)}
-.faq summary::after{content:"+";color:var(--toc-text);font-size:22px}
+.faq summary::after{content:"+";color:var(--ink);font-size:22px}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:var(--space-3) 0 0;color:var(--ink-muted)}
 
@@ -162,6 +164,10 @@ a{color:var(--toc-text)}
 .post-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
 .post-thumb{aspect-ratio:16/9;background:var(--sand);position:relative;overflow:hidden}
 .post-thumb svg{position:absolute;right:-10%;top:50%;width:60%;transform:translateY(-50%)}
+.post-card:nth-child(3n+2) .post-thumb{background:var(--ink)}
+.post-card:nth-child(3n+2) .post-thumb .ft-waves path{stroke:#FF6A4D}
+.post-card:nth-child(3n) .post-thumb{background:var(--sol)}
+.post-card:nth-child(3n) .post-thumb .ft-waves path{stroke:var(--ink)}
 .post-body{padding:var(--space-6)}
 .post-meta{font-size:13px;color:var(--ink-muted);margin-bottom:var(--space-2)}
 .article{max-width:720px;margin:0 auto}
