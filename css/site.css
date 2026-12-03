@@ -89,7 +89,7 @@ a{color:var(--toc-text)}
 .photo-slot{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:var(--radius-lg);background:var(--surface-raised);color:var(--ink-muted);font-size:14px;padding:var(--space-6);min-height:220px}
 
 /* Garantías */
-.ft-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);background:var(--sand);border-radius:var(--radius-lg);padding:var(--space-6)}
+.ft-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-4);background:var(--sand);border-radius:var(--radius-lg);padding:var(--space-6)}
 .ft-trust-item{display:flex;gap:var(--space-3);align-items:flex-start}
 .ft-trust-ico{flex:none;width:40px;height:40px;border-radius:var(--radius-pill);background:var(--surface-raised);color:var(--ink);display:grid;place-items:center}
 .ft-trust-ico svg{width:20px;height:20px}
