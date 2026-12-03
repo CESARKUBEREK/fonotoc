@@ -255,3 +255,16 @@ a{color:var(--toc-text)}
 .ft-guarantee{margin:var(--space-6) 0 0;font:600 18px/26px var(--font-sans);text-align:center}
 .ft-per{font:500 14px/20px var(--font-sans);color:var(--ink);margin:var(--space-2) 0 0}
 .ft-hint{font:400 14px/20px var(--font-sans);color:var(--ink-muted);margin:var(--space-2) 0 0}
+
+/* Pages légales */
+.legal-page .updated{color:var(--ink-muted);font-size:14px;margin:0 0 var(--space-6)}
+.legal-page ul{padding-left:22px}
+.legal-page .form-box{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4) var(--space-6);margin:var(--space-6) 0}
+.legal-page .form-box p{font-size:16px;line-height:26px;margin:var(--space-2) 0 0}
+mark.todo{background:var(--sol);color:var(--ink);padding:0 4px;border-radius:4px}
+.track{display:grid;gap:var(--space-4);background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-6);margin:var(--space-6) 0}
+.track label{display:grid;gap:6px;font:600 15px/20px var(--font-sans)}
+.track input{font:400 16px/24px var(--font-sans);padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);color:var(--ink)}
+.track button{justify-self:start}
+.track-msg{margin:0;font-size:15px;line-height:22px}
+.foot-note{color:var(--ink-muted);font-size:13px;margin-top:8px}
