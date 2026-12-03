@@ -89,7 +89,7 @@ a{color:var(--toc-text)}
 .photo-slot{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:var(--radius-lg);background:var(--surface-raised);color:var(--ink-muted);font-size:14px;padding:var(--space-6);min-height:220px}
 
 /* Garantías */
-.ft-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);background:var(--sand);border-radius:var(--radius-lg);padding:var(--space-6)}
+.ft-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-4);background:var(--sand);border-radius:var(--radius-lg);padding:var(--space-6)}
 .ft-trust-item{display:flex;gap:var(--space-3);align-items:flex-start}
 .ft-trust-ico{flex:none;width:40px;height:40px;border-radius:var(--radius-pill);background:var(--surface-raised);color:var(--ink);display:grid;place-items:center}
 .ft-trust-ico svg{width:20px;height:20px}
@@ -241,3 +241,9 @@ a{color:var(--toc-text)}
   .article p,.article li{font-size:17px;line-height:28px}
   .crumbs{font-size:13px;padding-top:16px}
 }
+.article .fig{margin:var(--space-8) 0}
+.article .fig img,.article .fig video{display:block;width:100%;height:auto;border-radius:var(--radius-md);background:var(--sand)}
+.article figcaption{font-size:14px;line-height:20px;color:var(--ink-muted);margin-top:var(--space-2)}
+.article .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.article .table-wrap table{min-width:560px}
+.article tbody th{font-weight:600}
