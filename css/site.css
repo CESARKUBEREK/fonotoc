@@ -70,8 +70,8 @@ a{color:var(--toc-text)}
 .ft-chip-sol{background:var(--sol);color:#1A1714}
 
 /* Hero */
-.ft-hero{display:grid;gap:var(--space-8);align-items:center;padding:var(--space-12) 0}
-@media(min-width:860px){.ft-hero{grid-template-columns:1.1fr .9fr;padding:var(--space-16) 0}}
+.ft-hero{display:grid;gap:var(--space-8);align-items:center;padding-top:var(--space-12);padding-bottom:var(--space-12)}
+@media(min-width:860px){.ft-hero{grid-template-columns:1.1fr .9fr;padding-top:var(--space-16);padding-bottom:var(--space-16)}}
 .ft-hero-ctas{margin-top:var(--space-6)}
 .ft-hero-proof{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-6)}
 .ft-stage{position:relative;aspect-ratio:1/.82;border-radius:var(--radius-lg);background:var(--sand);overflow:hidden}
@@ -211,3 +211,27 @@ a{color:var(--toc-text)}
 .logo .dark{display:none}
 .ft-btn{white-space:nowrap}
 @media(max-width:600px){.header-cta .ft-btn-primary{display:none}.ft-promo{font-size:13px;padding:8px 16px}}
+
+/* --- Teléfono: más aire y lectura cómoda --- */
+@media(max-width:600px){
+  .wrap{padding-left:24px;padding-right:24px}
+  .section{padding:48px 0}
+  .ft-hero{padding-top:36px;padding-bottom:40px;gap:32px}
+  .ft-eyebrow{font-size:12px;letter-spacing:.05em;margin-bottom:12px}
+  .ft-h1{font-size:34px;line-height:40px}
+  .ft-h2{font-size:26px;line-height:32px}
+  .ft-lead{font-size:17px;line-height:27px;margin-top:16px}
+  .ft-hero-ctas{flex-direction:column;align-items:stretch;gap:12px;margin-top:28px}
+  .ft-hero-ctas .ft-btn{justify-content:center}
+  .ft-hero-proof{margin-top:20px}
+  .ft-stage{aspect-ratio:1/.9}
+  .ft-sticker{font-size:13px;padding:10px 12px}
+  .ft-trust{padding:20px;gap:20px}
+  .section-head{margin-bottom:24px}
+  .ft-promo .hide-sm{display:none}
+  .ft-price{padding:20px}
+  .band{padding:40px 24px}
+  .article h1{font-size:30px;line-height:36px}
+  .article p,.article li{font-size:17px;line-height:28px}
+  .crumbs{font-size:13px;padding-top:16px}
+}
