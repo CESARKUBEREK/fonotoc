@@ -315,3 +315,13 @@ mark.todo{background:var(--sol);color:var(--ink);padding:0 4px;border-radius:4px
 .ft-plazos thead th{font:600 13px/18px var(--font-sans);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-muted);background:var(--sand)}
 .ft-plazos tbody th{font-weight:600;width:32%}
 @media(max-width:600px){.ft-plazos th,.ft-plazos td{padding:12px}.ft-plazos tbody th{width:38%}}
+
+/* 4 dic (tarde): colores como información, compra en cada sección, selector de uso */
+.swatches-labeled{align-items:center;gap:var(--space-4)}
+.swatch-item{display:inline-flex;align-items:center;gap:8px;font:500 14px/20px var(--font-sans);color:var(--ink-muted)}
+.swatch-item .swatch{width:24px;height:24px;border-width:1px}
+.ft-buy{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--line)}
+.ft-buy-price{margin:0;font:500 14px/20px var(--font-sans);color:var(--ink-muted)}
+.ft-buy-price b{display:block;font:700 24px/28px var(--font-display);color:var(--ink)}
+.ft-buy .ft-btn-link{font-weight:600;font-size:14px}
+.section[id]{scroll-margin-top:88px}
