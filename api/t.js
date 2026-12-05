@@ -28,7 +28,7 @@ function page(lang, title, inner) {
 body{margin:0;background:#FBF6EE;color:#1A1714;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 main{max-width:440px;margin:0 auto;padding:40px 20px}
 .card{background:#fff;border:1px solid #E6DED2;border-radius:24px;padding:28px 24px;text-align:center}
-.av{width:72px;height:72px;border-radius:50%;background:#1A1714;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:700;margin:0 auto 16px}
+.av{width:96px;height:96px;border-radius:50%;background:#1A1714;color:#fff;display:grid;place-items:center;font-size:36px;font-weight:700;margin:0 auto 16px;object-fit:cover}
 h1{font-size:26px;line-height:32px;margin:0 0 4px}
 p{margin:0;color:#6B635A}
 .btns{display:grid;gap:10px;margin-top:24px}
@@ -45,6 +45,15 @@ function message(lang, [title, text], status) {
   return new Response(r.body, { status, headers: r.headers });
 }
 
+// Foto de la ficha: solo en tarjetas de visita personalizadas. La sube el equipo de Fonotap
+// (data.photo) y solo se acepta desde nuestro dominio o nuestro almacenamiento de Supabase.
+function photoUrl(value) {
+  const u = safeUrl(value);
+  if (!u) return null;
+  const h = new URL(u).hostname;
+  return new URL(u).protocol === 'https:' && (h === 'fonotap.com' || h.endsWith('.supabase.co')) ? u : null;
+}
+
 function contactPage(lang, code, d) {
   const t = T[lang];
   const sub = [d.role, d.company].filter(Boolean).join(' · ');
@@ -59,7 +68,9 @@ function contactPage(lang, code, d) {
     web && `<a href="${esc(web)}" rel="noopener">${esc(t.web)}</a>`,
   ].filter(Boolean).join('');
   const initial = esc(String(d.name || '?').trim().charAt(0).toUpperCase());
-  return page(lang, d.name || 'Fonotap', `<div class="card"><div class="av" aria-hidden="true">${initial}</div><h1>${esc(d.name)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}<div class="btns">${btns}</div></div>`);
+  const photo = photoUrl(d.photo);
+  const av = photo ? `<img class="av" src="${esc(photo)}" alt="" width="96" height="96">` : `<div class="av" aria-hidden="true">${initial}</div>`;
+  return page(lang, d.name || 'Fonotap', `<div class="card">${av}<h1>${esc(d.name)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}<div class="btns">${btns}</div></div>`);
 }
 
 export default {

@@ -140,3 +140,12 @@ test('cuenta: cambiar el destino valida los datos y pasa el uso a la base', asyn
   assert.equal(res.status, 400);
   assert.ok(!calls.some((c) => c.url.includes('card_update')));
 });
+
+test('/t/: la foto de la ficha solo se muestra si viene de nuestro almacenamiento', async () => {
+  mockFetch([['/rpc/fonotap_card_public', { body: { use: 'visita', data: { name: 'Ana', phone: '+34 600', variant: 'pagina', photo: 'https://xgbmpziocflgsszzgyeb.supabase.co/storage/v1/object/public/fonotap/ana.webp' }, active: true, lang: 'es' } }]]);
+  let html = await (await t.fetch(new Request('https://fonotap.test/api/t?code=abcd2345'))).text();
+  assert.match(html, /<img class="av" src="https:\/\/xgbmpziocflgsszzgyeb\.supabase\.co\//);
+  mockFetch([['/rpc/fonotap_card_public', { body: { use: 'visita', data: { name: 'Ana', variant: 'pagina', photo: 'https://evil.example/x.png' }, active: true, lang: 'es' } }]]);
+  html = await (await t.fetch(new Request('https://fonotap.test/api/t?code=abcd2345'))).text();
+  assert.doesNotMatch(html, /evil\.example/);
+});

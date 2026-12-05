@@ -64,3 +64,4 @@ y `og-cover*` todavía muestran «fonotoc.com» impreso: hay que regenerarlas co
 - **API:** `POST /api/auth/request`, `POST /api/auth/verify`, `POST /api/auth/logout`, `GET/POST /api/account`. Los POST exigen JSON y el mismo origen.
 - **Variables nuevas en Vercel:** `RESEND_API_KEY` (cuenta en resend.com con el dominio fonotap.com verificado: registros SPF/DKIM en el DNS) y, opcional, `EMAIL_FROM` (por defecto `Fonotap <contact@fonotap.com>`).
 - Migración: `supabase/migrations/20261205150000_fonotap_espacio_cliente.sql`.
+- **Foto de la ficha de visita:** solo en las tarjetas de visita personalizadas. El cliente la envía por email con el logo; el equipo la sube (Supabase Storage o fonotap.com) y pone la URL en `cards.data.photo`. La ficha solo acepta fotos de esos dominios y el cliente no la pierde al editar sus datos.

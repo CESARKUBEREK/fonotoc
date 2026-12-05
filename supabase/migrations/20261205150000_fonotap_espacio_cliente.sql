@@ -167,7 +167,8 @@ $$;
 -- p_data ya viene validado por la web (lib/catalog.js).
 create or replace function public.fonotap_card_update(p_email text, p_code text, p_use text, p_data jsonb)
 returns jsonb language sql security definer set search_path = '' as $$
-  update fonotap.cards c set data = p_data, updated_at = now()
+  -- La foto (solo tarjetas de visita personalizadas) la pone el equipo y se conserva.
+  update fonotap.cards c set data = p_data || jsonb_strip_nulls(jsonb_build_object('photo', c.data->'photo')), updated_at = now()
     from fonotap.orders o
    where c.code = p_code and c.use = p_use and o.id = c.order_id and lower(o.email) = lower(p_email)
      and o.status = 'paid' and c.editable
