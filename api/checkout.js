@@ -34,7 +34,10 @@ export default {
         : m.startsWith('db ') ? `db_${e.status || 'error'}`
         : /STRIPE_SECRET_KEY/.test(m) ? 'payment_config'
         : e.code === 'provider_error' ? 'payment' : 'unknown';
-      return Response.json({ error: 'checkout_failed', stage }, { status: 502 });
+      // En modo de prueba se devuelve el mensaje del proveedor para depurar; nunca en real.
+      const testMode = /^(sk|rk)_test_/.test(process.env.STRIPE_SECRET_KEY || '');
+      const detail = testMode && stage === 'payment' ? m.slice(0, 300) : undefined;
+      return Response.json({ error: 'checkout_failed', stage, detail }, { status: 502 });
     }
   },
 };
