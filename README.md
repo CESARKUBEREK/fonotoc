@@ -55,3 +55,12 @@ personalizadas y eventos; después `shipped`). `fonotap.purge_chip_data()` borra
 Dominio principal: **fonotap.com**. `vercel.json` redirige `www.fonotap.com` y `(www.)fonotoc.com` a `https://fonotap.com`
 (solo actúa si esos dominios están añadidos al proyecto en Vercel). Las tarjetas de las imágenes `img/tarjetas/*`
 y `og-cover*` todavía muestran «fonotoc.com» impreso: hay que regenerarlas con el dominio nuevo.
+
+## Espacio cliente y enlaces de las tarjetas (diciembre 2026)
+
+- **Cada tarjeta tiene un código** de 8 caracteres (tabla `fonotap.cards`), creado automáticamente cuando el pedido pasa a pagado. **El chip y el QR deben grabarse con `https://fonotap.com/t/<código>`**, no con el destino final: así el cliente puede cambiar el destino sin cambiar la tarjeta. Excepciones: Wi‑Fi y visita «contacto en el chip», que se graban con los datos directamente.
+- `/t/<código>` (reescrito a `api/t.js`) redirige con un 302 sin caché al destino actual, muestra la ficha de la tarjeta de visita (con `?vcf=1` descarga el contacto) y cuenta las lecturas.
+- **Acceso:** `mi-cuenta.html` / `fr/mon-compte.html`. El cliente escribe su email y recibe un enlace de un solo uso (20 min) si tiene pedidos pagados; la respuesta es la misma si no los tiene. El enlace se canjea con un POST (los antivirus de correo no lo gastan) y abre una sesión de 30 días en la cookie `ft_session` (HttpOnly, Secure, SameSite=Lax). En la base solo se guardan hashes SHA‑256. Máximo 5 enlaces por email y hora.
+- **API:** `POST /api/auth/request`, `POST /api/auth/verify`, `POST /api/auth/logout`, `GET/POST /api/account`. Los POST exigen JSON y el mismo origen.
+- **Variables nuevas en Vercel:** `RESEND_API_KEY` (cuenta en resend.com con el dominio fonotap.com verificado: registros SPF/DKIM en el DNS) y, opcional, `EMAIL_FROM` (por defecto `Fonotap <contact@fonotap.com>`).
+- Migración: `supabase/migrations/20261205150000_fonotap_espacio_cliente.sql`.

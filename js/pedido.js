@@ -7,7 +7,7 @@
 
   const T = {
     es: {
-      uses: { resenas: 'Reseñas Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Reservas', redes: 'Redes sociales', visita: 'Tarjeta de visita', citas: 'Citas', evento: 'Evento' },
+      uses: { resenas: 'Reseñas Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Reservas', redes: 'Redes sociales', propinas: 'Propinas', visita: 'Tarjeta de visita', citas: 'Citas', evento: 'Evento' },
       card: 'Tarjeta', use: 'Uso de la tarjeta', color: 'Color', colors: { negro: 'Negro', blanco: 'Blanco' },
       fields: {
         google: ['Enlace de su ficha de Google', 'Si no lo tiene, escriba el nombre del negocio y la ciudad: lo buscamos nosotros.'],
@@ -20,13 +20,14 @@
         specialty: ['Especialidad', 'Por ejemplo: Odontóloga · Madrid'], event: ['Nombre del evento'], date: ['Fecha del evento'],
         notes: ['Notas para nosotros (opcional)'],
       },
-      urlFor: { reservas: 'Enlace de su página de reservas', redes: 'Usuario o enlace del perfil', citas: 'Enlace de su página de citas', evento: 'Enlace que abrirá la tarjeta (álbum, programa, ubicación…)' },
+      urlFor: { reservas: 'Enlace de su página de reservas', redes: 'Usuario o enlace del perfil', citas: 'Enlace de su página de citas', evento: 'Enlace que abrirá la tarjeta (álbum, programa, ubicación…)', propinas: 'Enlace de pago del camarero (PayPal.me, Revolut, Sumeria, Mercado Pago…)' },
+      nameFor: { propinas: 'Nombre del camarero (opcional, para reconocer la tarjeta)' },
       each: 'c/u', shippingIncl: 'Envío incluido', total: 'Total', qty: 'Cantidad', pay: 'Continuar al pago', paying: 'Preparando el pago…',
       edit: 'Modificar el pedido', customNote: 'Después del pago le enviaremos por email la prueba del diseño. Para el logo, responda a ese email con un SVG, PDF o PNG de buena calidad.',
       errors: { generic: 'No hemos podido preparar el pago. Inténtelo de nuevo o escríbanos a contact@fonotap.com.', missing: 'Revise los campos marcados.', config: 'El pago todavía no está activado en esta web.' },
     },
     fr: {
-      uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement' },
+      uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', propinas: 'Pourboires', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement' },
       card: 'Carte', use: 'Usage de la carte', color: 'Couleur', colors: { negro: 'Noir', blanco: 'Blanc' },
       fields: {
         google: ['Lien de votre fiche Google', 'Si vous ne l’avez pas, indiquez le nom de l’établissement et la ville : nous le trouvons pour vous.'],
@@ -39,7 +40,8 @@
         specialty: ['Spécialité', 'Par exemple : Psychologue · Lyon'], event: ['Nom de l’événement'], date: ['Date de l’événement'],
         notes: ['Notes pour nous (facultatif)'],
       },
-      urlFor: { reservas: 'Lien de votre page de réservation', redes: 'Nom du compte ou lien du profil', citas: 'Lien de votre page de prise de rendez-vous', evento: 'Lien ouvert par la carte (album, programme, plan d’accès…)' },
+      urlFor: { reservas: 'Lien de votre page de réservation', redes: 'Nom du compte ou lien du profil', citas: 'Lien de votre page de prise de rendez-vous', evento: 'Lien ouvert par la carte (album, programme, plan d’accès…)', propinas: 'Lien de paiement du serveur (Sumeria, PayPal.me, Revolut…)' },
+      nameFor: { propinas: 'Prénom du serveur (facultatif, pour reconnaître la carte)' },
       each: 'l’unité', shippingIncl: 'Livraison incluse', total: 'Total', qty: 'Quantité', pay: 'Passer au paiement', paying: 'Préparation du paiement…',
       edit: 'Modifier la commande', customNote: 'Après le paiement, nous vous enverrons la maquette par e-mail. Pour le logo, répondez à cet e-mail avec un SVG, PDF ou PNG de bonne qualité.',
       errors: { generic: 'Nous n’avons pas pu préparer le paiement. Réessayez ou écrivez-nous à contact@fonotap.com.', missing: 'Vérifiez les champs signalés.', config: 'Le paiement n’est pas encore activé sur ce site.' },
@@ -47,8 +49,8 @@
   }[lang];
 
   // Debe coincidir con lib/catalog.js (el servidor vuelve a validar todo).
-  const CUSTOMER = ['resenas', 'wifi', 'whatsapp', 'reservas', 'redes'];
-  const CUSTOM = ['resenas', 'wifi', 'whatsapp', 'reservas', 'redes', 'visita'];
+  const CUSTOMER = ['resenas', 'wifi', 'whatsapp', 'reservas', 'redes', 'propinas'];
+  const CUSTOM = ['resenas', 'wifi', 'whatsapp', 'reservas', 'redes', 'propinas', 'visita'];
   const P = {
     '1': { price: 1990, cards: 1, uses: CUSTOMER }, '3': { price: 3490, cards: 3, uses: CUSTOMER },
     'visita': { price: 2490, cards: 1, uses: ['visita'] }, 'visita-chip': { price: 2490, cards: 1, uses: ['visita'] },
@@ -65,6 +67,7 @@
     visita: [['name', 'text', 1], ['phone', 'tel', 1], ['role', 'text', 0], ['company', 'text', 0], ['email', 'email', 0], ['web', 'url', 0]],
     citas: [['name', 'text', 1], ['specialty', 'text', 1], ['url', 'url', 1]],
     evento: [['event', 'text', 1], ['date', 'date', 1], ['url', 'url', 1]],
+    propinas: [['url', 'url', 1], ['name', 'text', 0]],
   };
   const HAS_COLOR = (product, use) => !P[product].custom && !['resenas', 'evento'].includes(use);
 
@@ -97,7 +100,7 @@
   function fieldNode(cardIdx, use, [name, type, required, optionsKey]) {
     const [label, hint] = T.fields[name];
     const id = `c${cardIdx}-${use}-${name}`;
-    const shownLabel = name === 'url' && T.urlFor[use] ? T.urlFor[use] : label;
+    const shownLabel = name === 'url' && T.urlFor[use] ? T.urlFor[use] : (name === 'name' && T.nameFor[use]) || label;
     let input;
     if (type === 'select') {
       input = el('select', { id, name });
