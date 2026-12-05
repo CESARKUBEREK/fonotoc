@@ -1,4 +1,4 @@
-/* Fonotoc — tema del sitio (tokens del sistema de marca + componentes ft-*) */
+/* FonoTAP — tema del sitio (tokens del sistema de marca + componentes ft-*) */
 :root{
   --surface:#FBF6EE;--surface-raised:#FFFFFF;--sand:#F1E8DA;--line:#E4D9C8;
   --ink:#1A1714;--ink-muted:#6B6258;
@@ -325,3 +325,13 @@ mark.todo{background:var(--sol);color:var(--ink);padding:0 4px;border-radius:4px
 .ft-buy-price b{display:block;font:700 24px/28px var(--font-display);color:var(--ink)}
 .ft-buy .ft-btn-link{font-weight:600;font-size:14px}
 .section[id]{scroll-margin-top:88px}
+
+/* 5 dic: comparativa */
+.ft-compare{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ft-compare table{min-width:720px}
+.ft-compare td{text-align:center}
+.ft-compare thead th:not(:first-child){text-align:center}
+.ft-compare .ft-us{background:var(--toc-soft);font-weight:600}
+.ft-compare thead th.ft-us{color:var(--toc-text);background:var(--toc-soft)}
+.ft-compare-note{color:var(--ink-muted);font-size:14px;margin-top:var(--space-3)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
