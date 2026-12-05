@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Generador del sitio de Fonotap.
 //
-//   npm run build          escribe las páginas publicadas a partir de src/
-//   npm run build:check    no escribe nada; falla si algo publicado no coincide con src/ + catálogo
+//   npm run generar          escribe las páginas publicadas a partir de src/
+//   npm run generar:check    no escribe nada; falla si algo publicado no coincide con src/ + catálogo
 //
 // Qué hace:
 //   1. Lee src/**/*.html (plantillas) y escribe la página con la misma ruta en la raíz del sitio.
@@ -196,7 +196,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const { changed, pages } = build({ check });
   if (check) {
     if (changed.length) {
-      console.error(`Estos archivos no coinciden con src/ y el catálogo. Ejecute «npm run build»:\n  ${changed.join('\n  ')}`);
+      console.error(`Estos archivos no coinciden con src/ y el catálogo. Ejecute «npm run generar»:\n  ${changed.join('\n  ')}`);
       process.exit(1);
     }
     console.log(`OK: ${pages} páginas al día.`);

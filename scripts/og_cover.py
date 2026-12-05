@@ -10,7 +10,7 @@ Requisitos (solo en el equipo que genera las imágenes):
 
 Uso:
     python3 scripts/og_cover.py --fonts /tmp/fonotap-fonts/node_modules/@fontsource
-    npm run build    # para actualizar la huella ?v= de las imágenes en las páginas
+    npm run generar    # para actualizar la huella ?v= de las imágenes en las páginas
 """
 import argparse
 import base64

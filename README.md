@@ -10,17 +10,18 @@ Sitio estático (HTML + CSS) de Fonotap: tarjetas NFC + QR configuradas y listas
 
 ```
 1. editar src/<página>.html   (o los precios en lib/catalogo-datos.js)
-2. npm run build              (escribe las páginas, js/catalogo.js y la CSP de vercel.json)
+2. npm run generar              (escribe las páginas, js/catalogo.js y la CSP de vercel.json)
 3. npm test                   (falla si algo publicado no coincide con src/ + catálogo)
 4. commit de src/ y de lo generado
 ```
 
 - **Precios: una sola fuente, `lib/catalogo-datos.js`.** La usan el servidor (`lib/catalog.js`, que calcula el importe del pago), la página de pedido (`js/catalogo.js`, generado) y todas las páginas (marcas `{{precio:3}}`, `{{unidad:3}}`, `{{ahorro:3}}`, `{{ahorro-pct:3}}`, `{{separado:3}}`, `{{diferencia:3:1}}`, `{{importe:1}}` para JSON-LD, `{{extra:reposicion}}`). La lista completa está al principio de `scripts/build.mjs`. Una marca desconocida detiene el generador.
 - **Caché:** el generador añade `?v=<huella del archivo>` a cada CSS, JS e imagen propios, así que `css/`, `js/` e `img/` se sirven con caché de un año (`immutable`). Ya no hay que cambiar números de versión a mano.
-- **CSP:** los `<script>` en línea se permiten por su huella SHA-256, que el generador recalcula en `vercel.json`. Si se añade un script en línea, basta con `npm run build`.
+- **CSP:** los `<script>` en línea se permiten por su huella SHA-256, que el generador recalcula en `vercel.json`. Si se añade un script en línea, basta con `npm run generar`.
+- El script se llama `generar` y no `build` a propósito: si `package.json` tuviera un script `build`, Vercel lo ejecutaría y esperaría una carpeta `public`, y el despliegue fallaría.
 - `.vercelignore` deja fuera de la web `src/`, `scripts/`, `tests/`, `supabase/` y este README.
 - GitHub Actions ejecuta `npm test` en cada pull request.
-- Imagen para redes (`img/og-cover.jpg`, `img/og-cover-fr.jpg`): `python3 scripts/og_cover.py --fonts …` (instrucciones dentro del script). Usa las escenas de `img/tarjetas/` y el precio del catálogo; después, `npm run build`.
+- Imagen para redes (`img/og-cover.jpg`, `img/og-cover-fr.jpg`): `python3 scripts/og_cover.py --fonts …` (instrucciones dentro del script). Usa las escenas de `img/tarjetas/` y el precio del catálogo; después, `npm run generar`.
 
 ## Pedidos y pagos (diciembre 2026)
 

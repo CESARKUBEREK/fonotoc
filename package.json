@@ -4,8 +4,8 @@
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "build:check": "node scripts/build.mjs --check",
+    "generar": "node scripts/build.mjs",
+    "generar:check": "node scripts/build.mjs --check",
     "test": "node scripts/build.mjs --check && node --test tests/*.test.js"
   }
 }

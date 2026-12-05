@@ -11,5 +11,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Falla si alguien editó una página publicada en vez de su plantilla de src/, o cambió un precio sin «npm run build».
+      # Falla si alguien editó una página publicada en vez de su plantilla de src/, o cambió un precio sin «npm run generar».
       - run: npm test
