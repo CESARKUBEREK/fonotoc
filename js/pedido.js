@@ -8,7 +8,7 @@
   const T = {
     es: {
       uses: { resenas: 'Reseñas Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Reservas', redes: 'Redes sociales', visita: 'Tarjeta de visita', citas: 'Citas', evento: 'Evento' },
-      card: 'Tarjeta', use: 'Uso de la tarjeta', color: 'Color', colors: { negro: 'Negro mate', blanco: 'Blanco' },
+      card: 'Tarjeta', use: 'Uso de la tarjeta', color: 'Color', colors: { negro: 'Negro', blanco: 'Blanco' },
       fields: {
         google: ['Enlace de su ficha de Google', 'Si no lo tiene, escriba el nombre del negocio y la ciudad: lo buscamos nosotros.'],
         format: ['Formato'], formats: { horizontal: 'Horizontal', vertical: 'Vertical (para el mostrador)' },
@@ -27,7 +27,7 @@
     },
     fr: {
       uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement' },
-      card: 'Carte', use: 'Usage de la carte', color: 'Couleur', colors: { negro: 'Noir mat', blanco: 'Blanc' },
+      card: 'Carte', use: 'Usage de la carte', color: 'Couleur', colors: { negro: 'Noir', blanco: 'Blanc' },
       fields: {
         google: ['Lien de votre fiche Google', 'Si vous ne l’avez pas, indiquez le nom de l’établissement et la ville : nous le trouvons pour vous.'],
         format: ['Format'], formats: { horizontal: 'Horizontale', vertical: 'Verticale (pour le comptoir)' },
@@ -52,7 +52,7 @@
   const P = {
     '1': { price: 1990, cards: 1, uses: CUSTOMER }, '3': { price: 3490, cards: 3, uses: CUSTOMER },
     'visita': { price: 2490, cards: 1, uses: ['visita'] }, 'visita-chip': { price: 2490, cards: 1, uses: ['visita'] },
-    'citas': { price: 2490, cards: 1, uses: ['citas'] }, 'perso1': { price: 3490, cards: 1, uses: CUSTOM, custom: true },
+    'citas': { price: 2490, cards: 1, uses: ['citas'] }, 'pro2': { price: 3990, cards: 2, uses: ['visita', 'citas'], cardUses: [['visita'], ['citas']] }, 'perso1': { price: 3490, cards: 1, uses: CUSTOM, custom: true },
     'perso3': { price: 7990, cards: 3, uses: CUSTOM, custom: true }, 'eventos10': { price: 5900, cards: 1, uses: ['evento'], custom: true },
     'eventos25': { price: 11900, cards: 1, uses: ['evento'], custom: true }, 'eventos50': { price: 19900, cards: 1, uses: ['evento'], custom: true },
   };
@@ -117,12 +117,13 @@
     cardsBox.replaceChildren();
     for (let i = 0; i < spec.cards; i++) {
       const saved = state.cards[i] || {};
-      let use = spec.uses.includes(saved.use) ? saved.use : (i === 0 && spec.uses.includes(initialUse) ? initialUse : spec.uses[0]);
+      const uses = spec.cardUses ? spec.cardUses[i] : spec.uses;
+      let use = uses.includes(saved.use) ? saved.use : (i === 0 && uses.includes(initialUse) ? initialUse : uses[0]);
       const box = el('fieldset', { class: 'order-card card', 'data-card': i });
-      box.append(el('legend', { text: spec.cards > 1 ? `${T.card} ${i + 1}` : T.card }));
-      if (spec.uses.length > 1) {
+      box.append(el('legend', { text: spec.cards > 1 ? `${T.card} ${i + 1}${spec.cardUses ? ' · ' + T.uses[use] : ''}` : T.card }));
+      if (uses.length > 1) {
         const sel = el('select', { name: 'use', id: `c${i}-use` });
-        spec.uses.forEach((u) => sel.append(el('option', { value: u, text: T.uses[u] })));
+        uses.forEach((u) => sel.append(el('option', { value: u, text: T.uses[u] })));
         sel.value = use;
         sel.addEventListener('change', () => { collect(); state.cards[i] = { use: sel.value, data: {} }; renderCards(); });
         box.append(el('label', {}, T.use, sel));

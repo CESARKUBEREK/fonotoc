@@ -65,3 +65,12 @@ test('webhook: pago pendiente (asíncrono) no marca el pedido como pagado', () =
   const sig = crypto.createHmac('sha256', 'whsec_test').update(`${t}.${body}`).digest('hex');
   assert.equal(parseWebhook(body, new Headers({ 'stripe-signature': `t=${t},v1=${sig}` }), { now: t }).kind, 'ignored');
 });
+
+test('pack profesional: visita en la 1.ª tarjeta y citas en la 2.ª', () => {
+  const visita = { use: 'visita', data: { name: 'Ana', phone: '600' } };
+  const citas = { use: 'citas', data: { name: 'Ana', specialty: 'Odontóloga', url: 'https://x.es' } };
+  const o = buildOrder({ product: 'pro2', quantity: 1, cards: [visita, citas] });
+  assert.equal(o.amountTotal, 3990);
+  assert.equal(o.cards[0].data.variant, 'pagina');
+  assert.throws(() => buildOrder({ product: 'pro2', quantity: 1, cards: [citas, visita] }), /invalid_use/);
+});
