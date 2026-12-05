@@ -21,9 +21,9 @@ function mockFetch(routes) {
 
 test('checkout: guarda el pedido, crea la sesión de Stripe y devuelve el client secret', async () => {
   const calls = mockFetch([
-    ['/rest/v1/orders?select', { method: 'POST', body: [{ id: 'uuid-1', number: 'FT-1001' }] }],
+    ['/rpc/fonotap_create_order', { method: 'POST', body: [{ id: 'uuid-1', number: 'FT-1001' }] }],
     ['/checkout/sessions', { method: 'POST', body: { id: 'cs_test_abc', client_secret: 'cs_secret' } }],
-    ['/rest/v1/orders?id=eq.uuid-1', { method: 'PATCH', body: null }],
+    ['/rpc/fonotap_set_session', { method: 'POST', body: null }],
   ]);
   const req = new Request('https://fonotap.test/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ product: '1', quantity: 1, lang: 'fr', cards: [{ use: 'whatsapp', data: { phone: '+33600' } }] }) });
@@ -37,8 +37,10 @@ test('checkout: guarda el pedido, crea la sesión de Stripe y devuelve el client
   assert.equal(p.get('line_items[0][price_data][unit_amount]'), '1990');
   assert.equal(p.get('return_url'), 'https://fonotap.test/fr/commande-confirmee.html?session_id={CHECKOUT_SESSION_ID}');
   assert.equal(stripeCall.opts.headers['Idempotency-Key'], 'checkout-uuid-1');
-  const patch = calls.find((c) => c.opts.method === 'PATCH');
-  assert.deepEqual(JSON.parse(patch.opts.body), { provider_session_id: 'cs_test_abc' });
+  const set = calls.find((c) => c.url.endsWith('/rpc/fonotap_set_session'));
+  assert.deepEqual(JSON.parse(set.opts.body), { p_order: 'uuid-1', p_session: 'cs_test_abc' });
+  const create = JSON.parse(calls.find((c) => c.url.endsWith('/rpc/fonotap_create_order')).opts.body);
+  assert.equal(create.p.amount_total, 1990);
 });
 
 test('checkout: rechaza pedidos inválidos sin tocar la base de datos', async () => {
@@ -52,7 +54,7 @@ test('checkout: rechaza pedidos inválidos sin tocar la base de datos', async ()
 
 test('order: oculta los datos de las tarjetas y consulta Stripe si el webhook no ha llegado', async () => {
   mockFetch([
-    ['/rest/v1/orders?provider_session_id', { body: [{ number: 'FT-1001', status: 'pending', cards: [{ use: 'wifi', data: { password: 'secreta' } }] }] }],
+    ['/rpc/fonotap_order_by_session', { method: 'POST', body: { number: 'FT-1001', status: 'pending', cards: [{ use: 'wifi' }] } }],
     ['/checkout/sessions/cs_test_abcdefghij', { body: { status: 'complete', payment_status: 'paid' } }],
   ]);
   const res = await order.fetch(new Request('https://fonotap.test/api/order?session_id=cs_test_abcdefghij'));

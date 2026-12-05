@@ -30,11 +30,13 @@ pedido-confirmado.html ──GET /api/order?session_id=…──► estado del p
 
 ### Puesta en marcha
 
-1. **Supabase**: crear el proyecto `fonotap` (región `eu-west-3`, París) y ejecutar
-   `supabase/migrations/20261205100000_pedidos.sql`.
+1. **Supabase**: los pedidos viven en el proyecto **DOrkesta** (`xgbmpziocflgsszzgyeb`, Oregón), en el esquema
+   propio `fonotap`, separado de Orkesta. Migración aplicada el 5/12/2026:
+   `supabase/migrations/20261205110000_fonotap_pedidos.sql`. La web solo llama a las funciones
+   `public.fonotap_*` (ejecutables únicamente por `service_role`). Ver pedidos: tabla `fonotap.orders`.
 2. **Variables en Vercel** (Settings → Environment Variables; primero con claves de prueba):
    `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`,
-   `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+   `SUPABASE_URL` (`https://xgbmpziocflgsszzgyeb.supabase.co`), `SUPABASE_SERVICE_ROLE_KEY` (la «secret key» de DOrkesta).
 3. **Stripe → Developers → Webhooks**: endpoint `https://<dominio>/api/stripe-webhook` con los eventos
    `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
    `checkout.session.async_payment_failed` y `checkout.session.expired`. Su «signing secret» es `STRIPE_WEBHOOK_SECRET`.
@@ -42,8 +44,8 @@ pedido-confirmado.html ──GET /api/order?session_id=…──► estado del p
    en «Payment method domains» (necesario para Apple Pay).
 5. **Aviso de cada pedido**: Stripe → Settings → Email notifications → «Successful payments».
 6. Probar con la tarjeta `4242 4242 4242 4242` (cualquier fecha futura y CVC) y comprobar el pedido en la
-   tabla `orders` (`status = paid`).
+   tabla `fonotap.orders` (`status = paid`).
 
 Estados del pedido: `status` (pago) y `fulfillment_status` (`in_production`, o `awaiting_design` para
-personalizadas y eventos; después `shipped`). `purge_chip_data()` borra claves Wi‑Fi y contactos del chip
-30 días después del envío (programarla con pg_cron).
+personalizadas y eventos; después `shipped`). `fonotap.purge_chip_data()` borra claves Wi‑Fi y contactos del chip
+30 días después del envío; pg_cron la ejecuta cada día a las 04:10 UTC (`fonotap-purge-chip-data`).
