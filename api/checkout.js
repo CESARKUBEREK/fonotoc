@@ -1,0 +1,34 @@
+// POST /api/checkout — valida el pedido, lo guarda como «pendiente» y crea el pago.
+import { buildOrder } from '../lib/catalog.js';
+import { insertOrder, setProviderSession } from '../lib/db.js';
+import { createCheckout } from '../lib/payments/stripe.js';
+
+const RETURN_PATH = { es: '/pedido-confirmado.html', fr: '/fr/commande-confirmee.html' };
+
+export default {
+  async fetch(request) {
+    if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
+    if (!(request.headers.get('content-type') || '').includes('application/json')) {
+      return Response.json({ error: 'invalid_body' }, { status: 415 });
+    }
+    let order;
+    try {
+      order = buildOrder(await request.json());
+    } catch (e) {
+      return Response.json({ error: e.code || 'invalid_body' }, { status: 400 });
+    }
+    try {
+      const row = await insertOrder(order);
+      Object.assign(order, { id: row.id, number: row.number });
+      const origin = new URL(request.url).origin;
+      const { clientSecret, providerSessionId } = await createCheckout(order, {
+        returnUrl: `${origin}${RETURN_PATH[order.lang]}?session_id={SESSION_ID}`,
+      });
+      await setProviderSession(order.id, providerSessionId);
+      return Response.json({ clientSecret, orderNumber: order.number, amountTotal: order.amountTotal });
+    } catch (e) {
+      console.error('checkout_failed', e.message);
+      return Response.json({ error: 'checkout_failed' }, { status: 502 });
+    }
+  },
+};
