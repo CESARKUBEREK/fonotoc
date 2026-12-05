@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261205c">
+<link rel="stylesheet" href="css/site.css?v=20261205d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://fonotap.com/"}, {"@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://fonotap.com/contacto.html"}]}</script>
 </head>
 <body>
@@ -50,7 +50,7 @@
 <label>Nombre<input name="nombre" autocomplete="name" required></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
 <label>Negocio<input name="negocio" autocomplete="organization"></label>
-<label>Interés<select name="pack"><option value="1">1 tarjeta (19,90 €)</option><option value="3" selected>Pack mostrador (34,90 €)</option><option value="visita">Tarjeta de visita con página (24,90 €)</option><option value="visita-chip">Tarjeta de visita «Contacto en el chip» (24,90 €)</option><option value="citas">Tarjeta de citas para profesionales (24,90 €)</option><option value="perso1">Tarjeta personalizada (34,90 €)</option><option value="perso3">Pack de 3 personalizadas (79,90 €)</option><option value="eventos">Tarjetas para eventos (desde 59 €)</option><option value="equipo">Equipo / presupuesto</option></select></label><p class="ft-hint">Por 15 € más llegan 3: una para cada puesto de trabajo.</p>
+<label>Interés<select name="pack"><option value="1">1 tarjeta (19,90 €)</option><option value="3" selected>Pack mostrador (34,90 €)</option><option value="visita">Tarjeta de visita con página (24,90 €)</option><option value="visita-chip">Tarjeta de visita «Contacto en el chip» (24,90 €)</option><option value="citas">Tarjeta de citas (24,90 €)</option><option value="pro2">Pack profesional: visita + citas (39,90 €)</option><option value="perso1">Tarjeta personalizada (34,90 €)</option><option value="perso3">Pack de 3 personalizadas (79,90 €)</option><option value="eventos">Tarjetas para eventos (desde 59 €)</option><option value="equipo">Equipo / presupuesto</option></select></label><p class="ft-hint">Por 15 € más llegan 3: una para cada puesto de trabajo.</p>
 <label>Nombre y especialidad (tarjeta de citas)<input name="profesional" placeholder="Dra. Laura Martín · Odontóloga · Valencia"></label>
 <label>Usuario de Instagram (si pide esa tarjeta)<input name="instagram" placeholder="@su.negocio"></label>
 <label>Número de WhatsApp (si pide esa tarjeta)<input name="whatsapp" type="tel" autocomplete="tel" placeholder="+34 600 000 000"></label>
@@ -73,7 +73,7 @@
 </div>
 </footer>
 
-<script>window.FT_USOS={wifi:'Uso: tarjeta Wi‑Fi. Color: negro mate / blanco.',whatsapp:'Uso: tarjeta WhatsApp. Color: negro mate / blanco.',reservas:'Uso: tarjeta de reservas. Color: negro mate / blanco.',redes:'Uso: tarjeta de redes sociales. Color: negro mate / blanco.'}</script>
+<script>window.FT_USOS={wifi:'Uso: tarjeta Wi‑Fi. Color: negro / blanco.',whatsapp:'Uso: tarjeta WhatsApp. Color: negro / blanco.',reservas:'Uso: tarjeta de reservas. Color: negro / blanco.',redes:'Uso: tarjeta de redes sociales. Color: negro / blanco.'}</script>
 <script>
 (()=>{const q=new URLSearchParams(location.search),s=document.querySelector('select[name=pack]'),t=document.querySelector('textarea[name=mensaje]'),p=q.get('pack');
 if(p&&s&&[...s.options].some(o=>o.value===p))s.value=p;

@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261205c">
+<link rel="stylesheet" href="../css/site.css?v=20261205d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://fonotap.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://fonotap.com/fr/contact.html"}]}</script>
 </head>
 <body>
@@ -50,11 +50,11 @@
 <label>Nom<input name="nombre" autocomplete="name" required></label>
 <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
 <label>Commerce<input name="negocio" autocomplete="organization"></label>
-<label>Votre choix<select name="pack"><option value="1">1 carte (19,90 €)</option><option value="3" selected>Lot comptoir (34,90 €)</option><option value="visita">Carte de visite avec page (24,90 €)</option><option value="visita-chip">Carte de visite « contact dans la puce » (24,90 €)</option><option value="citas">Carte de rendez-vous pour professionnels (24,90 €)</option><option value="perso1">Carte personnalisée (34,90 €)</option><option value="perso3">Lot de 3 personnalisées (79,90 €)</option><option value="eventos">Cartes pour événements (dès 59 €)</option><option value="equipo">Équipe / devis</option></select></label><p class="ft-hint">Pour 15 € de plus, vous en recevez 3 : une pour chaque poste.</p>
+<label>Votre choix<select name="pack"><option value="1">1 carte (19,90 €)</option><option value="3" selected>Lot comptoir (34,90 €)</option><option value="visita">Carte de visite avec page (24,90 €)</option><option value="visita-chip">Carte de visite « contact dans la puce » (24,90 €)</option><option value="citas">Carte de rendez-vous (24,90 €)</option><option value="pro2">Lot professionnel : visite + rendez-vous (39,90 €)</option><option value="perso1">Carte personnalisée (34,90 €)</option><option value="perso3">Lot de 3 personnalisées (79,90 €)</option><option value="eventos">Cartes pour événements (dès 59 €)</option><option value="equipo">Équipe / devis</option></select></label><p class="ft-hint">Pour 15 € de plus, vous en recevez 3 : une pour chaque poste.</p>
 <label>Nom et spécialité (carte de rendez-vous)<input name="profesional" placeholder="Dr Marie Laurent · Psychologue · Lyon"></label>
 <label>Compte Instagram (pour cette carte)<input name="instagram" placeholder="@votre.commerce"></label>
 <label>Numéro WhatsApp (pour cette carte)<input name="whatsapp" type="tel" autocomplete="tel" placeholder="+33 6 00 00 00 00"></label>
-<label>Message<textarea name="mensaje" rows="4" placeholder="Ex. : 2 cartes d’avis et 1 carte Wi‑Fi, couleur noir mat"></textarea></label>
+<label>Message<textarea name="mensaje" rows="4" placeholder="Ex. : 2 cartes d’avis et 1 carte Wi‑Fi, couleur noir"></textarea></label>
 <button class="ft-btn ft-btn-primary ft-btn-lg ft-btn-block" type="submit">Envoyer ma commande</button>
 </form>
 </div></section>
@@ -72,7 +72,7 @@
 <div class="legal"><span>© 2026 Fonotap · Cyrano SAS</span><span><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-de-confidentialite.html">Confidentialité</a> · <a href="conditions-generales-de-vente.html">CGV</a></span></div>
 </div>
 </footer>
-<script>window.FT_USOS={wifi:'Usage : carte Wi‑Fi. Couleur : noir mat / blanc.',whatsapp:'Usage : carte WhatsApp. Couleur : noir mat / blanc.',reservas:'Usage : carte de réservation. Couleur : noir mat / blanc.',redes:'Usage : carte réseaux sociaux. Couleur : noir mat / blanc.'}</script>
+<script>window.FT_USOS={wifi:'Usage : carte Wi‑Fi. Couleur : noir / blanc.',whatsapp:'Usage : carte WhatsApp. Couleur : noir / blanc.',reservas:'Usage : carte de réservation. Couleur : noir / blanc.',redes:'Usage : carte réseaux sociaux. Couleur : noir / blanc.'}</script>
 <script>
 (()=>{const q=new URLSearchParams(location.search),s=document.querySelector('select[name=pack]'),t=document.querySelector('textarea[name=mensaje]'),p=q.get('pack');
 if(p&&s&&[...s.options].some(o=>o.value===p))s.value=p;
