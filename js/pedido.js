@@ -23,7 +23,7 @@
       urlFor: { reservas: 'Enlace de su página de reservas', redes: 'Usuario o enlace del perfil', citas: 'Enlace de su página de citas', evento: 'Enlace que abrirá la tarjeta (álbum, programa, ubicación…)' },
       each: 'c/u', shippingIncl: 'Envío incluido', total: 'Total', qty: 'Cantidad', pay: 'Continuar al pago', paying: 'Preparando el pago…',
       edit: 'Modificar el pedido', customNote: 'Después del pago le enviaremos por email la prueba del diseño. Para el logo, responda a ese email con un SVG, PDF o PNG de buena calidad.',
-      errors: { generic: 'No hemos podido preparar el pago. Inténtelo de nuevo o escríbanos a contact@fonotoc.com.', missing: 'Revise los campos marcados.', config: 'El pago todavía no está activado en esta web.' },
+      errors: { generic: 'No hemos podido preparar el pago. Inténtelo de nuevo o escríbanos a contact@fonotap.com.', missing: 'Revise los campos marcados.', config: 'El pago todavía no está activado en esta web.' },
     },
     fr: {
       uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement' },
@@ -42,7 +42,7 @@
       urlFor: { reservas: 'Lien de votre page de réservation', redes: 'Nom du compte ou lien du profil', citas: 'Lien de votre page de prise de rendez-vous', evento: 'Lien ouvert par la carte (album, programme, plan d’accès…)' },
       each: 'l’unité', shippingIncl: 'Livraison incluse', total: 'Total', qty: 'Quantité', pay: 'Passer au paiement', paying: 'Préparation du paiement…',
       edit: 'Modifier la commande', customNote: 'Après le paiement, nous vous enverrons la maquette par e-mail. Pour le logo, répondez à cet e-mail avec un SVG, PDF ou PNG de bonne qualité.',
-      errors: { generic: 'Nous n’avons pas pu préparer le paiement. Réessayez ou écrivez-nous à contact@fonotoc.com.', missing: 'Vérifiez les champs signalés.', config: 'Le paiement n’est pas encore activé sur ce site.' },
+      errors: { generic: 'Nous n’avons pas pu préparer le paiement. Réessayez ou écrivez-nous à contact@fonotap.com.', missing: 'Vérifiez les champs signalés.', config: 'Le paiement n’est pas encore activé sur ce site.' },
     },
   }[lang];
 

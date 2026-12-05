@@ -26,5 +26,29 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?fonotoc\\.com"
+        }
+      ],
+      "destination": "https://fonotap.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.fonotap\\.com"
+        }
+      ],
+      "destination": "https://fonotap.com/:path*",
+      "permanent": true
+    }
   ]
 }

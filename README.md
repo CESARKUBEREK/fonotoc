@@ -49,3 +49,9 @@ pedido-confirmado.html ──GET /api/order?session_id=…──► estado del p
 Estados del pedido: `status` (pago) y `fulfillment_status` (`in_production`, o `awaiting_design` para
 personalizadas y eventos; después `shipped`). `fonotap.purge_chip_data()` borra claves Wi‑Fi y contactos del chip
 30 días después del envío; pg_cron la ejecuta cada día a las 04:10 UTC (`fonotap-purge-chip-data`).
+
+### Dominio (5 dic 2026)
+
+Dominio principal: **fonotap.com**. `vercel.json` redirige `www.fonotap.com` y `(www.)fonotoc.com` a `https://fonotap.com`
+(solo actúa si esos dominios están añadidos al proyecto en Vercel). Las tarjetas de las imágenes `img/tarjetas/*`
+y `og-cover*` todavía muestran «fonotoc.com» impreso: hay que regenerarlas con el dominio nuevo.
