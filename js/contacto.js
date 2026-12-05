@@ -1,0 +1,39 @@
+// Formulario de contacto (contacto.html y fr/contact.html) → POST /api/contact.
+(() => {
+  const form = document.querySelector('form[data-contact]');
+  if (!form) return;
+  const lang = form.dataset.lang === 'fr' ? 'fr' : 'es';
+  const T = {
+    es: { sending: 'Enviando…', missing: 'Revise los campos marcados.', many: 'Ha enviado varios mensajes seguidos. Espere un rato o escríbanos a contact@fonotap.com.', error: 'No hemos podido enviar el mensaje. Escríbanos directamente a contact@fonotap.com.' },
+    fr: { sending: 'Envoi…', missing: 'Vérifiez les champs signalés.', many: 'Vous avez envoyé plusieurs messages d’affilée. Patientez un moment ou écrivez-nous à contact@fonotap.com.', error: 'Nous n’avons pas pu envoyer le message. Écrivez-nous directement à contact@fonotap.com.' },
+  }[lang];
+  const errorBox = form.querySelector('[data-error]');
+  const btn = form.querySelector('[data-send]');
+  const sent = document.querySelector('[data-sent]');
+
+  // contacto.html?pack=equipo (enlaces «Pedir presupuesto») o ?pack=eventos… → asunto preseleccionado.
+  const pack = new URLSearchParams(location.search).get('pack') || '';
+  const topic = pack === 'equipo' ? 'equipo' : pack.startsWith('eventos') ? 'eventos' : null;
+  if (topic) form.elements.asunto.value = topic;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.hidden = true;
+    if (!form.reportValidity()) { errorBox.textContent = T.missing; errorBox.hidden = false; return; }
+    const label = btn.textContent;
+    btn.disabled = true; btn.textContent = T.sending;
+    const body = { lang };
+    for (const name of ['nombre', 'email', 'negocio', 'telefono', 'asunto', 'mensaje', 'web']) body[name] = form.elements[name].value;
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error(res.status === 429 ? 'many' : 'error');
+      form.hidden = true;
+      sent.hidden = false;
+      sent.focus();
+    } catch (err) {
+      errorBox.textContent = err.message === 'many' ? T.many : T.error;
+      errorBox.hidden = false;
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+})();
