@@ -34,6 +34,8 @@ test('checkout: guarda el pedido, crea la sesión de Stripe y devuelve el client
   const p = new URLSearchParams(stripeCall.opts.body);
   assert.equal(p.get('ui_mode'), 'form');
   assert.equal(p.get('locale'), 'fr');
+  assert.equal(p.get('managed_payments[enabled]'), 'false');
+  assert.equal(p.get('shipping_address_collection[allowed_countries][0]'), 'ES');
   assert.equal(p.get('line_items[0][price_data][unit_amount]'), '1990');
   assert.equal(p.get('return_url'), 'https://fonotap.test/fr/commande-confirmee.html?session_id={CHECKOUT_SESSION_ID}');
   assert.equal(stripeCall.opts.headers['Idempotency-Key'], 'checkout-uuid-1');
