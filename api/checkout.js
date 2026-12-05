@@ -28,7 +28,13 @@ export default {
       return Response.json({ clientSecret, orderNumber: order.number, amountTotal: order.amountTotal });
     } catch (e) {
       console.error('checkout_failed', e.message);
-      return Response.json({ error: 'checkout_failed' }, { status: 502 });
+      // Solo el paso que falló (sin detalles), para diagnosticar la configuración.
+      const m = String(e.message || '');
+      const stage = /SUPABASE_URL|SUPABASE_SERVICE/.test(m) ? 'db_config'
+        : m.startsWith('db ') ? `db_${e.status || 'error'}`
+        : /STRIPE_SECRET_KEY/.test(m) ? 'payment_config'
+        : e.code === 'provider_error' ? 'payment' : 'unknown';
+      return Response.json({ error: 'checkout_failed', stage }, { status: 502 });
     }
   },
 };
