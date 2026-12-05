@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="FonoTAP">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Fonotap">
   <rect width="96" height="96" rx="24" fill="#D53A1F"/>
   <g fill="none" stroke="#FBF6EE" stroke-linecap="round" transform="translate(37.27 48) scale(0.74)">
-    <path stroke-width="10.5" stroke-linejoin="round" d="M-17 -17 H9 M-4 -17 V19"/>
+    <path stroke-width="10.5" stroke-linejoin="round" d="M-6 -27 V5 A12 12 0 0 0 6 17 H9 M-14 -15 H8"/>
     <path stroke-width="8.5" d="M24.51 -20.57 A32 32 0 0 1 24.51 20.57"/>
     <path stroke-width="8.5" d="M36.00 -30.21 A47 47 0 0 1 36.00 30.21"/>
   </g>

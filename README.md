@@ -1,6 +1,6 @@
-# FonoTAP — sitio web (borrador)
+# Fonotap — sitio web (borrador)
 
-Sitio estático (HTML + CSS) de FonoTAP: tarjetas NFC + QR configuradas y listas en 24 h.
+Sitio estático (HTML + CSS) de Fonotap: tarjetas NFC + QR configuradas y listas en 24 h.
 
 - Despliegue: Vercel, sin comando de build (Framework Preset: Other).
 - El código fuente del generador está en `build/build.py` en el workspace de Claude; las páginas se editan directamente aquí.
