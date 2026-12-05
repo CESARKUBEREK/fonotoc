@@ -172,7 +172,7 @@
     if (!form.reportValidity()) { errorBox.textContent = T.errors.missing; errorBox.hidden = false; return; }
     payBtn.disabled = true; payBtn.textContent = T.paying;
     try {
-      const cfg = await fetch('/api/config').then((r) => r.json());
+      const cfg = await fetch('/api/config', { cache: 'no-store' }).then((r) => r.json());
       if (!cfg.stripePublishableKey || typeof Stripe === 'undefined') throw new Error('config');
       const body = {
         lang, product: form.elements.product.value, quantity: parseInt(qtyInput.value, 10) || 1,
