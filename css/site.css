@@ -383,3 +383,18 @@ mark.todo{background:var(--sol);color:var(--ink);padding:0 4px;border-radius:4px
   .cmp-card dt{color:var(--ink-muted)}
   .cmp-card dd{margin:0}
 }
+
+/* 5 dic: espacio cliente */
+#cuenta{max-width:880px}
+.account-login{max-width:480px;display:grid;gap:var(--space-3)}
+.account-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4);flex-wrap:wrap}
+.account-h2{margin:var(--space-8) 0 var(--space-2)}
+.account-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-3);margin-top:var(--space-4)}
+.account-card{display:grid;gap:4px;padding:var(--space-4) var(--space-6);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface-raised);color:var(--ink);text-decoration:none}
+.account-card:hover,.account-card:focus-visible{border-color:var(--toc);box-shadow:0 0 0 1px var(--toc)}
+.account-card-dest{color:var(--ink-muted);overflow-wrap:anywhere}
+.account-card small{color:var(--ink-muted);font-size:13px}
+.account-detail{display:grid;gap:var(--space-2);margin:var(--space-4) 0}
+.account-detail a{overflow-wrap:anywhere}
+.account-edit{display:grid;gap:var(--space-3)}
+.account-ok{color:var(--ok);font-weight:600;margin:0}

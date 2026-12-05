@@ -25,6 +25,19 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/(mi-cuenta.html|fr/mon-compte.html)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -49,6 +62,12 @@
       ],
       "destination": "https://fonotap.com/:path*",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/t/:code",
+      "destination": "/api/t?code=:code"
     }
   ]
 }
