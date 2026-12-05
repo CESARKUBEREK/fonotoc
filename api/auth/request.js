@@ -25,7 +25,12 @@ export default {
       return Response.json({ ok: true }, { headers: noStore });
     } catch (e) {
       console.error('login_request_failed', e.message);
-      return Response.json({ error: 'unavailable' }, { status: 502, headers: noStore });
+      // Solo el paso que falló, para diagnosticar la configuración; el detalle, solo en modo de prueba.
+      const m = String(e.message || '');
+      const stage = /RESEND_API_KEY/.test(m) ? 'email_config' : m.startsWith('email ') ? 'email' : m.startsWith('db ') ? 'db' : 'unknown';
+      const testMode = /^(sk|rk)_test_/.test(process.env.STRIPE_SECRET_KEY || '');
+      const detail = testMode && stage === 'email' ? m.slice(0, 300) : undefined;
+      return Response.json({ error: 'unavailable', stage, detail }, { status: 502, headers: noStore });
     }
   },
 };
