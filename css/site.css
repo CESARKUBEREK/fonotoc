@@ -398,3 +398,9 @@ mark.todo{background:var(--sol);color:var(--ink);padding:0 4px;border-radius:4px
 .account-detail a{overflow-wrap:anywhere}
 .account-edit{display:grid;gap:var(--space-3)}
 .account-ok{color:var(--ok);font-weight:600;margin:0}
+
+/* Campo trampa del formulario de contacto: invisible para las personas. */
+.hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+/* Las columnas de la rejilla no deben crecer más que la pantalla por un <select> con opciones largas. */
+.grid-2>*{min-width:0}
+.form select{max-width:100%;min-width:0;text-overflow:ellipsis}

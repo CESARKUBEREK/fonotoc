@@ -2,13 +2,26 @@
 
 Sitio estático (HTML + CSS) de Fonotap: tarjetas NFC + QR configuradas y listas en 24 h.
 
-- Despliegue: Vercel, sin comando de build (Framework Preset: Other).
-- El código fuente del generador está en `build/build.py` en el workspace de Claude; las páginas se editan directamente aquí.
+- Despliegue: Vercel, sin comando de build (Framework Preset: Other). Se publican los archivos tal como están en el repositorio.
 
-## Caché
+## Cómo se editan las páginas (generador)
 
-- `css/` e `img/` se guardan en caché 1 hora (`vercel.json`).
-- La hoja de estilos y los logos se cargan con `?v=AAAAMMDD`. Al cambiar `css/site.css` o un logo, actualizar ese número en todas las páginas para que los navegadores bajen la versión nueva.
+**No se editan las páginas de la raíz a mano.** Cada página tiene su plantilla en `src/` (misma ruta: `src/precios.html` → `precios.html`).
+
+```
+1. editar src/<página>.html   (o los precios en lib/catalogo-datos.js)
+2. npm run generar              (escribe las páginas, js/catalogo.js y la CSP de vercel.json)
+3. npm test                   (falla si algo publicado no coincide con src/ + catálogo)
+4. commit de src/ y de lo generado
+```
+
+- **Precios: una sola fuente, `lib/catalogo-datos.js`.** La usan el servidor (`lib/catalog.js`, que calcula el importe del pago), la página de pedido (`js/catalogo.js`, generado) y todas las páginas (marcas `{{precio:3}}`, `{{unidad:3}}`, `{{ahorro:3}}`, `{{ahorro-pct:3}}`, `{{separado:3}}`, `{{diferencia:3:1}}`, `{{importe:1}}` para JSON-LD, `{{extra:reposicion}}`). La lista completa está al principio de `scripts/build.mjs`. Una marca desconocida detiene el generador.
+- **Caché:** el generador añade `?v=<huella del archivo>` a cada CSS, JS e imagen propios, así que `css/`, `js/` e `img/` se sirven con caché de un año (`immutable`). Ya no hay que cambiar números de versión a mano.
+- **CSP:** los `<script>` en línea se permiten por su huella SHA-256, que el generador recalcula en `vercel.json`. Si se añade un script en línea, basta con `npm run generar`.
+- El script se llama `generar` y no `build` a propósito: si `package.json` tuviera un script `build`, Vercel lo ejecutaría y esperaría una carpeta `public`, y el despliegue fallaría.
+- `.vercelignore` deja fuera de la web `src/`, `scripts/`, `tests/`, `supabase/` y este README.
+- GitHub Actions ejecuta `npm test` en cada pull request.
+- Imagen para redes (`img/og-cover.jpg`, `img/og-cover-fr.jpg`): `python3 scripts/og_cover.py --fonts …` (instrucciones dentro del script). Usa las escenas de `img/tarjetas/` y el precio del catálogo; después, `npm run generar`.
 
 ## Pedidos y pagos (diciembre 2026)
 
@@ -53,8 +66,7 @@ personalizadas y eventos; después `shipped`). `fonotap.purge_chip_data()` borra
 ### Dominio (5 dic 2026)
 
 Dominio principal: **fonotap.com**. `vercel.json` redirige `www.fonotap.com` y `(www.)fonotoc.com` a `https://fonotap.com`
-(solo actúa si esos dominios están añadidos al proyecto en Vercel). Las tarjetas de las imágenes `img/tarjetas/*`
-y `og-cover*` todavía muestran «fonotoc.com» impreso: hay que regenerarlas con el dominio nuevo.
+(solo actúa si esos dominios están añadidos al proyecto en Vercel). `og-cover*` ya muestra fonotap.com (6/12/2026).
 
 ## Espacio cliente y enlaces de las tarjetas (diciembre 2026)
 
@@ -65,3 +77,32 @@ y `og-cover*` todavía muestran «fonotoc.com» impreso: hay que regenerarlas co
 - **Variables nuevas en Vercel:** `RESEND_API_KEY` (cuenta en resend.com con el dominio fonotap.com verificado: registros SPF/DKIM en el DNS) y, opcional, `EMAIL_FROM` (por defecto `Fonotap <contact@fonotap.com>`).
 - Migración: `supabase/migrations/20261205150000_fonotap_espacio_cliente.sql`.
 - **Foto de la ficha de visita:** solo en las tarjetas de visita personalizadas. El cliente la envía por email con el logo; el equipo la sube (Supabase Storage o fonotap.com) y pone la URL en `cards.data.photo`. La ficha solo acepta fotos de esos dominios y el cliente no la pierde al editar sus datos.
+
+## Mejoras de la auditoría (6 dic 2026)
+
+**Orden de puesta en marcha:** primero aplicar la migración `supabase/migrations/20261206090000_fonotap_auditoria.sql`
+en Supabase y después desplegar. El código funciona sin ella (sin límites, sin revisión de destinos), pero la necesita para todo lo nuevo.
+
+- **Zona de envío.** Solo España peninsular, Baleares y Francia metropolitana (`ENVIO` en `lib/catalogo-datos.js`).
+  El pedido pide país y código postal y rechaza Canarias (35, 38), Ceuta (51), Melilla (52) y DROM-COM (97, 98).
+  Stripe no permite filtrar por código postal: si aun así se paga con una dirección fuera de zona, el webhook
+  **reembolsa el pago completo**, deja el pedido en `refunded` / `canceled` (sin tarjetas) y avisa al cliente y a contact@fonotap.com.
+- **Contacto.** `contacto.html` y `fr/contact.html` envían a `POST /api/contact`: email a `contact@fonotap.com`
+  (responder = responder al cliente) y copia en `fonotap.contact_messages`. Campo trampa contra robots y 5 mensajes por hora e IP.
+  No se envía nada al remitente, para que el formulario no sirva para mandar correos a terceros.
+- **Límites por IP** (`lib/ratelimit.js`, tabla `fonotap.rate_hits`, solo hash de la IP): pago 10 cada 10 min, contacto 5/h, denuncias 10/h.
+  `/api/checkout` exige además el mismo origen.
+- **Destinos de `/t/`** (`lib/destinos-control.js`):
+  - *Bloqueados*: acortadores (bit.ly…), hospedajes anónimos, otro `/t/`, y lo que el equipo añada a `fonotap.blocked_domains`. No se aceptan en el pedido ni en el espacio cliente, y `/t/` no redirige (451).
+  - *De confianza* (Google, redes, reservas, pagos…): redirección directa.
+  - *Nuevos*: se aceptan, pero la tarjeta queda `pending`: `/t/` muestra una página intermedia con el dominio de destino y el equipo recibe un email.
+  - *Denunciar*: enlace en la ficha de visita y en la página intermedia (`/t/<código>?denunciar=1` → `POST /api/report`). Con 3 denuncias de IP distintas en 7 días la tarjeta pasa a `pending`.
+  - Para el equipo, en el SQL editor de Supabase:
+    ```sql
+    select * from fonotap.cards_to_review;                       -- pendientes y denunciadas
+    select fonotap.review_card('abcd2345', 'approved');          -- o 'blocked'
+    insert into fonotap.blocked_domains (domain, reason) values ('ejemplo.com', 'phishing');
+    ```
+- **Webhook:** el pago se aplica también en los reintentos de Stripe (antes, si fallaba después de registrar el evento, el pedido se quedaba sin actualizar). Es seguro: cada estado solo avanza y el reembolso es idempotente.
+- **Encabezados:** CSP, HSTS con subdominios, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` (pago permitido a Stripe). Página `404.html` propia (bilingüe).
+- **Variables nuevas en Vercel (opcionales):** `CONTACT_TO` (por defecto `contact@fonotap.com`) y `RATE_LIMIT_SALT` (cadena aleatoria para el hash de las IP).

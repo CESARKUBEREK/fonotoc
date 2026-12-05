@@ -1,0 +1,6 @@
+# Solo para el desarrollo: no se publican en fonotap.com.
+src/
+scripts/
+tests/
+supabase/
+README.md

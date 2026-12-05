@@ -4,6 +4,9 @@ import { currentEmail, sameOrigin, isJson, noStore } from '../lib/auth.js';
 import { getAccount, updateCard } from '../lib/db.js';
 import { cardData } from '../lib/catalog.js';
 import { destinationFor } from '../lib/destinations.js';
+import { classifyDestination, hostOf } from '../lib/destinos-control.js';
+import { blockedDomains } from '../lib/db.js';
+import { sendTeamEmail } from '../lib/email.js';
 
 const CARD_URL = 'https://fonotap.com/t/';
 
@@ -44,8 +47,22 @@ export default {
       if (use === 'visita') data.variant = 'pagina';
       const dest = destinationFor(use, data);
       if (!dest) return Response.json({ error: 'invalid_url' }, { status: 400, headers: noStore });
-      const saved = await updateCard(email, code, use, data);
+      // Destinos bloqueados: no se guardan. Dominios nuevos: se guardan «pendientes de revisión»
+      // (la tarjeta muestra una página intermedia) y el equipo recibe un aviso.
+      const review = classifyDestination(dest, await blockedDomains());
+      if (review === 'blocked') return Response.json({ error: 'blocked_destination' }, { status: 400, headers: noStore });
+      const saved = await updateCard(email, code, use, data, review);
       if (!saved) return Response.json({ error: 'not_found' }, { status: 404, headers: noStore });
+      if (saved.review_status === 'pending') {
+        try {
+          await sendTeamEmail(`[Revisar destino] Tarjeta ${code} → ${hostOf(dest) || dest}`, [
+            ['Tarjeta', code], ['Uso', use], ['Nuevo destino', dest], ['Cliente', email],
+            ['Qué hacer', `Comprobar el destino y, en el SQL editor de Supabase: select fonotap.review_card('${code}', 'approved'); (o 'blocked')`],
+          ]);
+        } catch (e) {
+          console.error('review_email_failed', e.message);
+        }
+      }
       return Response.json(present({ ...saved, editable: true }), { headers: noStore });
     } catch (e) {
       console.error('account_failed', e.message);

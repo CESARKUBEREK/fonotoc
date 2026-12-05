@@ -25,8 +25,8 @@ test('checkout: guarda el pedido, crea la sesión de Stripe y devuelve el client
     ['/checkout/sessions', { method: 'POST', body: { id: 'cs_test_abc', client_secret: 'cs_secret' } }],
     ['/rpc/fonotap_set_session', { method: 'POST', body: null }],
   ]);
-  const req = new Request('https://fonotap.test/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ product: '1', quantity: 1, lang: 'fr', cards: [{ use: 'whatsapp', data: { phone: '+33600' } }] }) });
+  const req = new Request('https://fonotap.test/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://fonotap.test' },
+    body: JSON.stringify({ product: '1', quantity: 1, lang: 'fr', country: 'FR', postalCode: '75011', cards: [{ use: 'whatsapp', data: { phone: '+33600' } }] }) });
   const res = await checkout.fetch(req);
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { clientSecret: 'cs_secret', orderNumber: 'FT-1001', amountTotal: 1990 });
@@ -47,7 +47,7 @@ test('checkout: guarda el pedido, crea la sesión de Stripe y devuelve el client
 
 test('checkout: rechaza pedidos inválidos sin tocar la base de datos', async () => {
   const calls = mockFetch([]);
-  const req = new Request('https://fonotap.test/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
+  const req = new Request('https://fonotap.test/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://fonotap.test' },
     body: JSON.stringify({ product: '1', quantity: 1, cards: [] }) });
   const res = await checkout.fetch(req);
   assert.equal(res.status, 400);

@@ -41,7 +41,7 @@ test('destinos: cada uso lleva a donde debe y nunca a esquemas peligrosos', () =
 });
 
 test('catálogo: la tarjeta de propinas se pide y se valida como las demás', () => {
-  const o = buildOrder({ product: '3', quantity: 1, cards: [
+  const o = buildOrder({ country: 'ES', postalCode: '28001', product: '3', quantity: 1, cards: [
     { use: 'propinas', data: { url: 'https://paypal.me/juan', name: 'Juan', color: 'negro' } },
     { use: 'propinas', data: { url: 'https://revolut.me/ana' } },
     { use: 'resenas', data: { google: 'https://g.page/x' } }] });
@@ -133,7 +133,7 @@ test('cuenta: cambiar el destino valida los datos y pasa el uso a la base', asyn
   let res = await account.fetch(post('/api/account', { code: 'abcd2345', use: 'propinas', data: { url: 'revolut.me/juan', evil: 'x' } }, cookie));
   assert.equal(res.status, 200);
   const sent = JSON.parse(calls.find((c) => c.url.includes('card_update')).opts.body);
-  assert.deepEqual(sent, { p_email: 'ana@example.com', p_code: 'abcd2345', p_use: 'propinas', p_data: { url: 'revolut.me/juan' } });
+  assert.deepEqual(sent, { p_email: 'ana@example.com', p_code: 'abcd2345', p_use: 'propinas', p_data: { url: 'revolut.me/juan' }, p_review: 'approved' });
 
   calls = mockFetch([['/rpc/fonotap_session_email', { body: 'ana@example.com' }]]);
   res = await account.fetch(post('/api/account', { code: 'abcd2345', use: 'propinas', data: { url: 'javascript:alert(1)' } }, cookie));

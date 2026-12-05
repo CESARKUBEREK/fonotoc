@@ -4,33 +4,35 @@ import crypto from 'node:crypto';
 import { buildOrder, PRODUCTS } from '../lib/catalog.js';
 import { formEncode, parseWebhook } from '../lib/payments/stripe.js';
 
+// Envío dentro de zona (España peninsular).
+const ZONE = { country: 'ES', postalCode: '28001' };
 const wifi = { use: 'wifi', data: { ssid: 'Bar Pepe', password: 'secreta123', color: 'negro' } };
 
 test('el precio lo calcula el servidor', () => {
-  const o = buildOrder({ product: '1', quantity: 2, cards: [wifi], lang: 'es', amount: 1 });
+  const o = buildOrder({ ...ZONE, product: '1', quantity: 2, cards: [wifi], lang: 'es', amount: 1 });
   assert.equal(o.amountTotal, 3980);
   assert.equal(o.unitAmount, PRODUCTS['1'].price);
   assert.equal(o.productName, 'Tarjeta NFC + QR');
 });
 
 test('el pack exige 3 tarjetas y usos permitidos', () => {
-  assert.throws(() => buildOrder({ product: '3', quantity: 1, cards: [wifi] }), /invalid_cards/);
-  assert.throws(() => buildOrder({ product: '1', quantity: 1, cards: [{ use: 'citas', data: {} }] }), /invalid_use/);
-  const o = buildOrder({ product: '3', quantity: 1, lang: 'fr', cards: [wifi, { use: 'resenas', data: { google: 'https://g.page/r/x', format: 'vertical' } }, { use: 'whatsapp', data: { phone: '+33600000000' } }] });
+  assert.throws(() => buildOrder({ ...ZONE, product: '3', quantity: 1, cards: [wifi] }), /invalid_cards/);
+  assert.throws(() => buildOrder({ ...ZONE, product: '1', quantity: 1, cards: [{ use: 'citas', data: {} }] }), /invalid_use/);
+  const o = buildOrder({ ...ZONE, product: '3', quantity: 1, lang: 'fr', cards: [wifi, { use: 'resenas', data: { google: 'https://g.page/r/x', format: 'vertical' } }, { use: 'whatsapp', data: { phone: '+33600000000' } }] });
   assert.equal(o.amountTotal, 3490);
   assert.equal(o.productName, 'Lot comptoir (3 cartes + support)');
 });
 
 test('campos obligatorios, cantidad y valores cerrados', () => {
-  assert.throws(() => buildOrder({ product: '1', quantity: 1, cards: [{ use: 'wifi', data: { ssid: 'x' } }] }), /missing_password/);
-  assert.throws(() => buildOrder({ product: '1', quantity: 11, cards: [wifi] }), /invalid_quantity/);
-  assert.throws(() => buildOrder({ product: '1', quantity: 1, cards: [{ use: 'wifi', data: { ...wifi.data, color: 'rosa' } }] }), /invalid_color/);
-  assert.throws(() => buildOrder({ product: 'gratis', quantity: 1, cards: [wifi] }), /unknown_product/);
-  assert.throws(() => buildOrder({ product: '1', quantity: 1, cards: [wifi], email: 'no-es-email' }), /invalid_email/);
+  assert.throws(() => buildOrder({ ...ZONE, product: '1', quantity: 1, cards: [{ use: 'wifi', data: { ssid: 'x' } }] }), /missing_password/);
+  assert.throws(() => buildOrder({ ...ZONE, product: '1', quantity: 11, cards: [wifi] }), /invalid_quantity/);
+  assert.throws(() => buildOrder({ ...ZONE, product: '1', quantity: 1, cards: [{ use: 'wifi', data: { ...wifi.data, color: 'rosa' } }] }), /invalid_color/);
+  assert.throws(() => buildOrder({ ...ZONE, product: 'gratis', quantity: 1, cards: [wifi] }), /unknown_product/);
+  assert.throws(() => buildOrder({ ...ZONE, product: '1', quantity: 1, cards: [wifi], email: 'no-es-email' }), /invalid_email/);
 });
 
 test('descarta campos desconocidos y fija la variante de la tarjeta de visita', () => {
-  const o = buildOrder({ product: 'visita-chip', quantity: 1, cards: [{ use: 'visita', data: { name: 'Ana', phone: '600', hack: 'x', variant: 'pagina' } }] });
+  const o = buildOrder({ ...ZONE, product: 'visita-chip', quantity: 1, cards: [{ use: 'visita', data: { name: 'Ana', phone: '600', hack: 'x', variant: 'pagina' } }] });
   assert.deepEqual(o.cards[0].data, { name: 'Ana', phone: '600', variant: 'chip' });
 });
 
@@ -69,8 +71,8 @@ test('webhook: pago pendiente (asíncrono) no marca el pedido como pagado', () =
 test('pack profesional: visita en la 1.ª tarjeta y citas en la 2.ª', () => {
   const visita = { use: 'visita', data: { name: 'Ana', phone: '600' } };
   const citas = { use: 'citas', data: { name: 'Ana', specialty: 'Odontóloga', url: 'https://x.es' } };
-  const o = buildOrder({ product: 'pro2', quantity: 1, cards: [visita, citas] });
+  const o = buildOrder({ ...ZONE, product: 'pro2', quantity: 1, cards: [visita, citas] });
   assert.equal(o.amountTotal, 3990);
   assert.equal(o.cards[0].data.variant, 'pagina');
-  assert.throws(() => buildOrder({ product: 'pro2', quantity: 1, cards: [citas, visita] }), /invalid_use/);
+  assert.throws(() => buildOrder({ ...ZONE, product: 'pro2', quantity: 1, cards: [citas, visita] }), /invalid_use/);
 });

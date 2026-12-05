@@ -24,7 +24,10 @@
       nameFor: { propinas: 'Nombre del camarero (opcional, para reconocer la tarjeta)' },
       each: 'c/u', shippingIncl: 'Envío incluido', total: 'Total', qty: 'Cantidad', pay: 'Continuar al pago', paying: 'Preparando el pago…',
       edit: 'Modificar el pedido', customNote: 'Después del pago le enviaremos por email la prueba del diseño. Para el logo, responda a ese email con un SVG, PDF o PNG de buena calidad.',
-      errors: { generic: 'No hemos podido preparar el pago. Inténtelo de nuevo o escríbanos a contact@fonotap.com.', missing: 'Revise los campos marcados.', config: 'El pago todavía no está activado en esta web.' },
+      errors: { generic: 'No hemos podido preparar el pago. Inténtelo de nuevo o escríbanos a contact@fonotap.com.', missing: 'Revise los campos marcados.', config: 'El pago todavía no está activado en esta web.',
+        zone: 'Por ahora solo enviamos a España peninsular, Baleares y Francia metropolitana. No enviamos a Canarias, Ceuta, Melilla ni a ultramar.',
+        postal: 'Escriba un código postal de 5 cifras.', blocked: 'Uno de los enlaces no se puede usar en una tarjeta Fonotap (por ejemplo, los acortadores como bit.ly). Ponga el enlace completo.',
+        many: 'Demasiados intentos seguidos. Espere unos minutos y vuelva a probar.' },
     },
     fr: {
       uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', propinas: 'Pourboires', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement' },
@@ -44,19 +47,23 @@
       nameFor: { propinas: 'Prénom du serveur (facultatif, pour reconnaître la carte)' },
       each: 'l’unité', shippingIncl: 'Livraison incluse', total: 'Total', qty: 'Quantité', pay: 'Passer au paiement', paying: 'Préparation du paiement…',
       edit: 'Modifier la commande', customNote: 'Après le paiement, nous vous enverrons la maquette par e-mail. Pour le logo, répondez à cet e-mail avec un SVG, PDF ou PNG de bonne qualité.',
-      errors: { generic: 'Nous n’avons pas pu préparer le paiement. Réessayez ou écrivez-nous à contact@fonotap.com.', missing: 'Vérifiez les champs signalés.', config: 'Le paiement n’est pas encore activé sur ce site.' },
+      errors: { generic: 'Nous n’avons pas pu préparer le paiement. Réessayez ou écrivez-nous à contact@fonotap.com.', missing: 'Vérifiez les champs signalés.', config: 'Le paiement n’est pas encore activé sur ce site.',
+        zone: 'Pour l’instant, nous livrons uniquement la France métropolitaine, l’Espagne péninsulaire et les Baléares. Pas de livraison en outre-mer, aux Canaries, à Ceuta ni à Melilla.',
+        postal: 'Indiquez un code postal à 5 chiffres.', blocked: 'L’un des liens ne peut pas être utilisé sur une carte Fonotap (par exemple les raccourcisseurs comme bit.ly). Indiquez le lien complet.',
+        many: 'Trop de tentatives d’affilée. Patientez quelques minutes avant de réessayer.' },
     },
   }[lang];
 
-  // Debe coincidir con lib/catalog.js (el servidor vuelve a validar todo).
-  const CUSTOMER = ['resenas', 'wifi', 'whatsapp', 'reservas', 'redes', 'propinas'];
-  const CUSTOM = ['resenas', 'wifi', 'whatsapp', 'reservas', 'redes', 'propinas', 'visita'];
-  const P = {
-    '1': { price: 1990, cards: 1, uses: CUSTOMER }, '3': { price: 3490, cards: 3, uses: CUSTOMER },
-    'visita': { price: 2490, cards: 1, uses: ['visita'] }, 'visita-chip': { price: 2490, cards: 1, uses: ['visita'] },
-    'citas': { price: 2490, cards: 1, uses: ['citas'] }, 'pro2': { price: 3990, cards: 2, uses: ['visita', 'citas'], cardUses: [['visita'], ['citas']] }, 'perso1': { price: 3490, cards: 1, uses: CUSTOM, custom: true },
-    'perso3': { price: 7990, cards: 3, uses: CUSTOM, custom: true }, 'eventos10': { price: 5900, cards: 1, uses: ['evento'], custom: true },
-    'eventos25': { price: 11900, cards: 1, uses: ['evento'], custom: true }, 'eventos50': { price: 19900, cards: 1, uses: ['evento'], custom: true },
+  // Productos y precios: js/catalogo.js, generado desde lib/catalogo-datos.js (npm run build).
+  // Solo sirven para mostrar el resumen: el servidor vuelve a validar todo y calcula el importe.
+  const P = window.FONOTAP_CATALOGO || {};
+  // Zonas sin envío (ENVIO.excluidos del catálogo; el servidor vuelve a comprobarlo).
+  const ENVIO = window.FONOTAP_ENVIO || null;
+  const outOfZone = (country, cp) => {
+    if (!ENVIO) return false; // sin catálogo cargado, decide el servidor
+    const c = String(country || '').toUpperCase();
+    const code = String(cp || '').replace(/\s+/g, '');
+    return !ENVIO.paises.includes(c) || (ENVIO.excluidos[c] || []).some((p) => code.startsWith(p));
   };
   const FIELDS = {
     resenas: [['google', 'text', 1], ['format', 'select', 0, 'formats']],
@@ -174,6 +181,9 @@
     e.preventDefault();
     errorBox.hidden = true;
     if (!form.reportValidity()) { errorBox.textContent = T.errors.missing; errorBox.hidden = false; return; }
+    if (outOfZone(form.elements.country.value, form.elements.postalCode.value)) {
+      errorBox.textContent = T.errors.zone; errorBox.hidden = false; form.elements.postalCode.focus(); return;
+    }
     payBtn.disabled = true; payBtn.textContent = T.paying;
     try {
       const cfg = await fetch('/api/config', { cache: 'no-store' }).then((r) => r.json());
@@ -181,10 +191,11 @@
       const body = {
         lang, product: form.elements.product.value, quantity: parseInt(qtyInput.value, 10) || 1,
         cards: collect(), email: form.elements.email.value.trim(), business: form.elements.business.value.trim(),
+        country: form.elements.country.value, postalCode: form.elements.postalCode.value.trim(),
       };
       const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.error || 'generic');
+      if (!res.ok) throw new Error(res.status === 429 ? 'too_many_requests' : json.error || 'generic');
       const stripe = Stripe(cfg.stripePublishableKey);
       const checkout = stripe.initCheckoutFormSdk({
         clientSecret: json.clientSecret,
@@ -200,12 +211,24 @@
       const actions = await checkout.loadActions();
       if (actions.type === 'success') {
         payment.on('confirm', async (event) => {
+          // Si Stripe deja leer la dirección antes de cobrar, se comprueba la zona aquí; el servidor
+          // lo vuelve a comprobar al recibir el pago y reembolsa si está fuera de zona.
+          try {
+            const session = typeof actions.actions.getSession === 'function' ? actions.actions.getSession() : null;
+            const addr = session && (session.shippingAddress?.address || session.shipping?.address);
+            if (addr && addr.postal_code && outOfZone(addr.country, addr.postal_code)) {
+              errorBox.textContent = T.errors.zone; errorBox.hidden = false;
+              errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              return;
+            }
+          } catch (err) { console.error(err); }
           try { await actions.actions.confirm({ formConfirmEvent: event }); } catch (err) { console.error(err); }
         });
       }
       payBtn.hidden = true;
     } catch (err) {
-      errorBox.textContent = err.message === 'config' ? T.errors.config : T.errors.generic;
+      const known = { config: T.errors.config, shipping_zone: T.errors.zone, shipping_country: T.errors.zone, invalid_postal_code: T.errors.postal, blocked_destination: T.errors.blocked, too_many_requests: T.errors.many };
+      errorBox.textContent = known[err.message] || T.errors.generic;
       errorBox.hidden = false;
       payBtn.disabled = false; payBtn.textContent = T.pay;
     }
