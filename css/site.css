@@ -524,3 +524,4 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
 .tm-shots img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:var(--radius-sm);border:1px solid var(--line)}
 .tm-shots figcaption{font-size:12px;color:var(--ink-muted);margin-top:4px}
 .tm-note{margin:var(--space-6) 0 0;font-size:13px;line-height:19px;color:var(--ink-muted);max-width:720px}
+.tm-piloto{margin:0;font-size:13px;line-height:18px;color:var(--ink-muted)}

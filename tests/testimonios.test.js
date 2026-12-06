@@ -9,7 +9,7 @@ const base = (id) => ({
   id, publicado: true, autorizacion: '2026-01-10',
   persona: 'Persona Prueba', cargo: { es: 'dueña', fr: 'gérante' },
   negocio: 'Negocio <Prueba>', ciudad: 'Ciudad',
-  sector: { es: 'Sector', fr: 'Secteur' }, tarjeta: { es: 'Pack', fr: 'Lot' },
+  sector: { es: 'Sector', fr: 'Secteur' }, tarjeta: { es: 'Pack', fr: 'Lot' }, piloto: true,
   resenas: { antes: 10, despues: 25, dias: 30 },
   fechas: { antes: '2026-01-01', despues: '2026-01-31' },
   capturas: { antes: `img/testimonios/${id}-antes.webp`, despues: `img/testimonios/${id}-despues.webp` },
@@ -36,6 +36,8 @@ test('con 3 testimonios aparece, con el resultado calculado y el texto escapado'
   assert.match(html, /Negocio &lt;Prueba&gt;/);
   assert.match(html, /&quot;de prueba&quot;/);
   assert.match(html, /publicados con su autorización/);
+  assert.match(html, /gratis en el programa piloto/);
+  assert.doesNotMatch(seccionTestimonios(['a', 'b', 'c'].map((i) => ({ ...base(i), piloto: false })), opts), /tm-piloto/);
 });
 
 test('como máximo 5 y en francés', () => {
@@ -53,6 +55,7 @@ test('rechaza testimonios publicados incompletos o incoherentes', () => {
   assert.throws(() => seccionTestimonios(tres({ ...base('a'), resenas: { antes: 10, despues: 20, dias: 60 } }), opts), /no coincide/);
   assert.throws(() => seccionTestimonios(tres({ ...base('a'), capturas: { antes: 'https://x.com/a.png', despues: 'img/testimonios/a.webp' } }), opts), /img\/testimonios/);
   assert.throws(() => seccionTestimonios([base('a'), base('a'), base('c')], opts), /repetido/);
+  assert.throws(() => seccionTestimonios(tres({ ...base('a'), piloto: undefined }), opts), /piloto/);
 });
 
 test('las páginas llevan la marca de testimonios', () => {
