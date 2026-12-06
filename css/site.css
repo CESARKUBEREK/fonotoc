@@ -438,3 +438,25 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
   .posts-compact .post-body{padding:var(--space-4)}
 }
 @media (max-width:640px){.footer-grid{grid-template-columns:1fr 1fr!important;gap:var(--space-6) var(--space-4)}.footer-grid>div:first-child{grid-column:1/-1}.site-footer li{margin-bottom:6px}}
+
+/* Fonotap Pro en el espacio cliente */
+.pro-box{display:grid;gap:var(--space-3);margin:var(--space-6) 0;border-color:var(--toc)}
+.pro-box h2{margin:0}.pro-status{font-weight:600;margin:0}
+.pro-features{margin:0;padding-left:20px;display:grid;gap:4px}
+.pro-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.pro-range{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-4) 0}
+.pro-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-4);margin:var(--space-4) 0}
+.pro-kpis>div b{display:block;font:700 40px/1.1 var(--font-sans)}.pro-kpis small{color:var(--ink-muted)}
+.pro-share{list-style:none;margin:0;padding:0;display:grid;gap:6px}.pro-share li{display:flex;justify-content:space-between;gap:var(--space-3);border-bottom:1px solid var(--line);padding-bottom:4px}
+.pro-bars{display:flex;align-items:flex-end;gap:2px;height:160px;padding:var(--space-2) 0;margin-bottom:var(--space-6);overflow-x:auto}
+.pro-bar{flex:1 0 10px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.pro-bar-fill{width:100%;min-height:1px;background:var(--toc);border-radius:3px 3px 0 0}
+.pro-bar small{font-size:10px;color:var(--ink-muted);line-height:1}
+.pro-sched-list{display:grid;gap:var(--space-3)}
+.pro-sched-row{display:grid;gap:var(--space-2);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-3)}
+.pro-days{display:flex;flex-wrap:wrap;gap:6px}.pro-days label{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.pro-times{display:flex;gap:var(--space-3);flex-wrap:wrap}
+.pro-slug{display:flex;align-items:center;gap:4px}.pro-slug input{flex:1}
+.pro-links{display:grid;gap:var(--space-2)}.pro-link-row{display:grid;grid-template-columns:1fr 2fr auto;gap:var(--space-2)}
+.pro-check{display:flex;align-items:center;gap:var(--space-2)}
+@media(max-width:600px){.pro-link-row{grid-template-columns:1fr}}

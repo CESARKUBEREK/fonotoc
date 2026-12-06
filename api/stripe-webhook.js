@@ -1,6 +1,7 @@
 // POST /api/stripe-webhook — confirmación del pago enviada por Stripe.
 import { parseWebhook, refundPayment } from '../lib/payments/stripe.js';
-import { recordEvent, applyPaymentEvent } from '../lib/db.js';
+import { recordEvent, applyPaymentEvent, proApply } from '../lib/db.js';
+import { proStatusFromStripe } from '../lib/pro.js';
 import { shippingZone } from '../lib/catalog.js';
 import { sendEmail, sendTeamEmail } from '../lib/email.js';
 
@@ -50,6 +51,16 @@ export default {
     if (!ev) return new Response('invalid signature', { status: 400 });
     try {
       const isNew = await recordEvent(ev);
+      // Fonotap Pro: suscripción pagada, renovada, con pago pendiente o cancelada.
+      if (ev.kind === 'pro') {
+        const p = ev.pro;
+        const status = p.status || proStatusFromStripe(p.stripeStatus);
+        if (!p.ignored && status) {
+          await proApply({ email: p.email, plan: p.plan, status, customer: p.customer, subscription: p.subscription,
+            current_period_end: p.current_period_end, cancel_at_period_end: p.cancel_at_period_end });
+        }
+        return Response.json({ received: true });
+      }
       ev = await enforceShippingZone(ev);
       // Se aplica siempre, también en los reintentos de Stripe: si un intento anterior falló
       // después de registrar el evento, el pedido se quedaría sin actualizar. Aplicarlo dos veces
