@@ -23,6 +23,8 @@
 //   {{extra:NOMBRE}}          9,90 €             EXTRAS del catálogo
 //   {{testimonios:es|fr}}     <section>…         sección de testimonios (lib/testimonios-datos.js);
 //                                                vacía mientras haya menos de MIN_TESTIMONIOS publicados
+//   {{cabecera:es|fr}}        <header>…          cabecera común con menús (lib/plantilla.js)
+//   {{pie:es|fr}}             <footer>…          pie común (lib/plantilla.js)
 // Una marca desconocida detiene el generador.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync } from 'node:fs';
@@ -31,6 +33,7 @@ import { fileURLToPath } from 'node:url';
 import { PRODUCTOS, EXTRAS, ENVIO } from '../lib/catalogo-datos.js';
 import { TESTIMONIOS, MIN_TESTIMONIOS, MAX_TESTIMONIOS } from '../lib/testimonios-datos.js';
 import { seccionTestimonios } from '../lib/testimonios.js';
+import { cabecera, pie } from '../lib/plantilla.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -117,8 +120,14 @@ function listHtml(dir) {
   return out.sort();
 }
 
+// Primero la cabecera y el pie (que llevan a su vez marcas de precio), después el resto.
+export function applyLayout(html, pagePath) {
+  return html.replace(/\{\{(cabecera|pie):([a-z]+)\}\}/g, (m, kind, lang) =>
+    (kind === 'cabecera' ? cabecera : pie)(lang, pagePath, html));
+}
+
 export function renderPage(src, pagePath, warn) {
-  return versionAssets(applyMarks(src, pagePath), pagePath, warn);
+  return versionAssets(applyMarks(applyLayout(src, pagePath), pagePath), pagePath, warn);
 }
 
 function catalogoJs() {
