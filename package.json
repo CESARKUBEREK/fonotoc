@@ -2,10 +2,18 @@
   "name": "fonotap-web",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "generar": "node scripts/build.mjs",
     "generar:check": "node scripts/build.mjs --check",
     "test": "node scripts/build.mjs --check && node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
