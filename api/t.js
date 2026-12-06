@@ -102,6 +102,7 @@ const ICON = {
   other: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
   save: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
   chev: '<path d="m9 18 6-6-6-6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 };
 const icon = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const short = (u) => String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -115,8 +116,10 @@ function contactPage(lang, code, d) {
   const wa = digits.replace(/\D/g, '');
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '') ? d.email : '';
   const photo = photoUrl(d.photo);
-  const initials = esc(((p.first[0] || '') + (p.last[0] || '')).toUpperCase() || '?');
-  const role = [d.role && esc(d.role), d.company && `<strong>${esc(d.company)}</strong>`].filter(Boolean).join(' · ');
+  // Solo se muestra lo que el cliente rellenó. Sin nombre, la empresa hace de título.
+  const title = p.full || d.company || '';
+  const initials = esc(((p.first[0] || '') + (p.last[0] || '')).toUpperCase() || (p.full ? '' : String(d.company || '').trim().charAt(0).toUpperCase()));
+  const role = [d.role && esc(d.role), p.full && d.company && `<strong>${esc(d.company)}</strong>`].filter(Boolean).join(' · ');
 
   const quick = [
     digits && `<a href="tel:${esc(digits)}">${icon('phone')}${esc(t.call)}</a>`,
@@ -138,7 +141,7 @@ function contactPage(lang, code, d) {
   if (booking) quick.push(`<a href="${esc(booking)}" rel="noopener" target="_blank">${icon('cal')}${esc(t.booking)}</a>`);
   const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#D53A1F"><title>${esc(p.full || 'Fonotap')}</title>
+<meta name="theme-color" content="#D53A1F"><title>${esc(title || 'Fonotap')}</title>
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -159,6 +162,7 @@ main{max-width:440px;margin:0 auto;padding-bottom:120px}
 .who{text-align:center;padding:0 20px;margin-top:-64px;position:relative}
 .ph{width:128px;height:128px;border-radius:50%;margin:0 auto;border:5px solid var(--bg);background:var(--card);overflow:hidden;display:grid;place-items:center;box-shadow:0 8px 24px rgba(26,23,20,.18)}
 .ph .av{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ph-ic{width:48px;height:48px;color:var(--tap)}
 .ph span{font-size:40px;font-weight:700;color:var(--tap);letter-spacing:-.02em}
 h1{font-size:clamp(28px,8vw,34px);line-height:1.08;letter-spacing:-.025em;margin:16px 0 6px;text-wrap:balance;overflow-wrap:anywhere}
 .role{margin:0;color:var(--mute);font-size:17px}.role strong{color:var(--ink);font-weight:500}
@@ -190,8 +194,8 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;margin:32px
 <svg class="deco" viewBox="0 0 300 260" aria-hidden="true"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="14"><path d="M120 96.4a60 60 0 0 1 0 77.2" opacity=".5"/><path d="M140 65.7a100 100 0 0 1 0 138.6" opacity=".3"/><path d="M160 35a140 140 0 0 1 0 200" opacity=".14"/></g></svg>
 </header>
 <section class="who">
-<div class="ph">${photo ? `<img class="av" src="${esc(photo)}" alt="${esc(p.full)}" width="128" height="128">` : `<span aria-hidden="true">${initials}</span>`}</div>
-<h1>${esc(p.full)}</h1>${role ? `<p class="role">${role}</p>` : ''}
+<div class="ph">${photo ? `<img class="av" src="${esc(photo)}" alt="${esc(title)}" width="128" height="128">` : initials ? `<span aria-hidden="true">${initials}</span>` : icon('user', 'ph-ic')}</div>
+${title ? `<h1>${esc(title)}</h1>` : ''}${role ? `<p class="role">${role}</p>` : ''}
 </section>
 ${quick.length ? `<nav class="quick" aria-label="${esc(t.save)}">${quick.join('')}</nav>` : ''}
 ${contact.length ? `<section class="list">${contact.join('')}</section>` : ''}
@@ -249,7 +253,7 @@ export default {
     const dest = destinationFor(card.use, card.data);
     if (dest === 'page') {
       if (url.searchParams.get('vcf')) {
-        const full = personName(card.data).full || 'contacto';
+        const full = personName(card.data).full || card.data.company || 'contacto';
         const name = full.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'contacto';
         const photo = await photoForVcard(photoUrl(card.data.photo));
         return new Response(vcard(card.data, photo), { headers: { ...headers, 'Content-Type': 'text/vcard; charset=utf-8', 'Content-Disposition': `attachment; filename="${name}.vcf"` } });

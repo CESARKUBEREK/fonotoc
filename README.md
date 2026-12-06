@@ -128,7 +128,8 @@ Sin el bucket, los pedidos con foto fallan con «No hemos podido guardar la foto
 
 - **Datos:** el cliente los rellena en el pedido, en este orden: foto, nombre, apellido, puesto, empresa, email, móvil,
   teléfono fijo, ciudad y país; sección **Redes sociales** (LinkedIn, X, Instagram, Facebook, TikTok, YouTube); sección
-  **Citas** (enlace para pedir cita: Calendly, Doctolib…). Obligatorios: nombre, apellido y móvil. Se guardan con el pedido y pasan a
+  **Citas** (enlace para pedir cita: Calendly, Doctolib…). **Todo es opcional:** el cliente rellena lo que quiere mostrar
+  y la ficha enseña solo eso (sin nombre, la empresa hace de título). El servidor exige al menos un dato (`missing_visita_data`). Se guardan con el pedido y pasan a
   la tarjeta cuando el pago se confirma (`fonotap.create_cards`); después el cliente los cambia en su espacio cliente.
   El servidor normaliza cada red (`SOCIAL` en `lib/destinations.js`: usuario o enlace, solo del dominio de esa red) y el enlace de citas,
   y calcula `name` = nombre + apellido (lo usan el panel y el chip).

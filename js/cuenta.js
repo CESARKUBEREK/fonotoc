@@ -29,19 +29,20 @@
       },
       guide: 'Ver la guía', guideHref: 'cambiar-datos-tarjeta-contacto.html',
       invalid: { invalid_url: 'Revise el enlace: debe ser una dirección web completa.', missing: 'Complete los campos obligatorios.',
+        missing_visita_data: 'Deje al menos un dato: su página no puede quedar vacía.',
         social: 'Revise las redes sociales: ponga el usuario (@ejemplo) o el enlace del perfil de cada red.',
         invalid_email: 'Revise el email: debe tener la forma nombre@dominio.com.',
         photo: 'No hemos podido usar esa foto. Pruebe con otra (JPG o PNG).' },
-      editTitleVisita: 'Mis datos', savedVisita: 'Guardado. Su página ya muestra los datos nuevos.',
+      editTitleVisita: 'Mis datos', visitaHint: 'Su página solo muestra lo que rellene aquí.', savedVisita: 'Guardado. Su página ya muestra los datos nuevos.',
       photoPick: 'Elegir foto', photoChange: 'Cambiar foto', photoRemove: 'Quitar foto',
       fields: {
         google: 'Enlace de su ficha de Google (o nombre del negocio y ciudad)', format: null,
         phone: 'Teléfono, con prefijo', message: 'Mensaje inicial (opcional)', url: 'Enlace', network: 'Red',
         name: 'Nombre y apellidos', role: 'Cargo (opcional)', company: 'Empresa (opcional)', email: 'Email (opcional)', web: 'Web (opcional)',
-        first_name: 'Nombre', last_name: 'Apellido', photo: 'Foto (opcional)', position: 'Puesto (opcional)', mobile: 'Móvil, con prefijo',
-        phone2: 'Teléfono fijo (opcional)', city: 'Ciudad (opcional)', country: 'País (opcional)',
+        first_name: 'Nombre', last_name: 'Apellido', photo: 'Foto', position: 'Puesto', mobile: 'Móvil, con prefijo',
+        phone2: 'Teléfono fijo', city: 'Ciudad', country: 'País',
         social: 'Redes sociales', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
-        booking: 'Citas', booking_url: 'Enlace para pedir cita (opcional)',
+        booking: 'Citas', booking_url: 'Enlace para pedir cita',
         other_label: 'Nombre del otro enlace (opcional)', other_url: 'Otro enlace (opcional)',
         specialty: 'Especialidad', event: 'Nombre del evento', date: 'Fecha del evento',
       },
@@ -72,19 +73,20 @@
       },
       guide: 'Voir le guide', guideHref: 'modifier-carte-contact.html',
       invalid: { invalid_url: 'Vérifiez le lien : il doit s’agir d’une adresse web complète.', missing: 'Remplissez les champs obligatoires.',
+        missing_visita_data: 'Gardez au moins une information : votre page ne peut pas être vide.',
         social: 'Vérifiez les réseaux sociaux : indiquez l’identifiant (@exemple) ou le lien du profil de chaque réseau.',
         invalid_email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.',
         photo: 'Nous n’avons pas pu utiliser cette photo. Essayez-en une autre (JPG ou PNG).' },
-      editTitleVisita: 'Mes coordonnées', savedVisita: 'Enregistré. Votre page affiche déjà les nouvelles coordonnées.',
+      editTitleVisita: 'Mes coordonnées', visitaHint: 'Votre page ne montre que ce que vous remplissez ici.', savedVisita: 'Enregistré. Votre page affiche déjà les nouvelles coordonnées.',
       photoPick: 'Choisir une photo', photoChange: 'Changer la photo', photoRemove: 'Retirer la photo',
       fields: {
         google: 'Lien de votre fiche Google (ou nom de l’établissement et ville)', format: null,
         phone: 'Téléphone, avec l’indicatif', message: 'Premier message (facultatif)', url: 'Lien', network: 'Réseau',
         name: 'Prénom et nom', role: 'Fonction (facultatif)', company: 'Entreprise (facultatif)', email: 'E-mail (facultatif)', web: 'Site web (facultatif)',
-        first_name: 'Prénom', last_name: 'Nom', photo: 'Photo (facultatif)', position: 'Poste (facultatif)', mobile: 'Mobile, avec l’indicatif',
-        phone2: 'Téléphone fixe (facultatif)', city: 'Ville (facultatif)', country: 'Pays (facultatif)',
+        first_name: 'Prénom', last_name: 'Nom', photo: 'Photo', position: 'Poste', mobile: 'Mobile, avec l’indicatif',
+        phone2: 'Téléphone fixe', city: 'Ville', country: 'Pays',
         social: 'Réseaux sociaux', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
-        booking: 'Rendez-vous', booking_url: 'Lien de prise de rendez-vous (facultatif)',
+        booking: 'Rendez-vous', booking_url: 'Lien de prise de rendez-vous',
         other_label: 'Nom de l’autre lien (facultatif)', other_url: 'Autre lien (facultatif)',
         specialty: 'Spécialité', event: 'Nom de l’événement', date: 'Date de l’événement',
       },
@@ -101,8 +103,8 @@
     reservas: [['url', 'url', 1]],
     redes: [['network', 'select', 0], ['url', 'text', 1]],
     // Mismo orden que el pedido (js/pedido.js). [nombre, tipo, obligatorio, etiqueta]
-    visita: [['photo', 'photo', 0], ['first_name', 'text', 1], ['last_name', 'text', 1], ['role', 'text', 0, 'position'], ['company', 'text', 0],
-      ['email', 'email', 0], ['phone', 'tel', 1, 'mobile'], ['phone2', 'tel', 0], ['city', 'text', 0], ['country', 'text', 0],
+    visita: [['photo', 'photo', 0], ['first_name', 'text', 0], ['last_name', 'text', 0], ['role', 'text', 0, 'position'], ['company', 'text', 0],
+      ['email', 'email', 0], ['phone', 'tel', 0, 'mobile'], ['phone2', 'tel', 0], ['city', 'text', 0], ['country', 'text', 0],
       ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
       ['booking', 'heading'], ['booking_url', 'url', 0]],
     citas: [['url', 'url', 1]],
@@ -161,7 +163,7 @@
   // ---------- Tarjetas ----------
   function cardLabel(c) {
     const d = c.data || {};
-    return d.name || d.ssid || (c.destination && host(c.destination)) || '';
+    return d.name || d.company || d.ssid || (c.destination && host(c.destination)) || '';
   }
 
   function listView() {
@@ -287,7 +289,8 @@
     const status = el('p', { class: 'order-error', role: 'status' });
     const btn = el('button', { class: 'ft-btn ft-btn-primary', type: 'submit', text: T.save });
     const form = el('form', { class: 'form card account-edit', novalidate: '' },
-      el('h2', { class: 'ft-h3', text: c.use === 'visita' ? T.editTitleVisita : T.editTitle }), rows,
+      el('h2', { class: 'ft-h3', text: c.use === 'visita' ? T.editTitleVisita : T.editTitle }),
+      c.use === 'visita' ? el('p', { class: 'ft-hint', text: T.visitaHint }) : null, rows,
       T.printed[c.use] ? el('p', { class: 'ft-hint', text: T.printed[c.use] }) : null, status, btn);
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();

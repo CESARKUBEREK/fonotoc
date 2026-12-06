@@ -32,13 +32,12 @@ const ANA = { first_name: 'Ana', last_name: 'Pérez', phone: '+34 600 11 22 33',
   role: 'Directora', linkedin: 'ana-perez', instagram: '@estudio.norte', other_label: 'Portfolio', other_url: 'estudio.es' };
 const ZONE = { country: 'ES', postalCode: '28001' };
 
-test('visita: nombre y apellido obligatorios; LinkedIn, Instagram y otro enlace se normalizan', () => {
+test('visita: LinkedIn, Instagram y otro enlace se normalizan', () => {
   const d = cardData('visita', ANA);
   assert.equal(d.name, 'Ana Pérez');
   assert.equal(d.linkedin, 'https://www.linkedin.com/in/ana-perez');
   assert.equal(d.instagram, 'estudio.norte');
   assert.equal(d.other_url, 'https://estudio.es/');
-  assert.throws(() => cardData('visita', { ...ANA, last_name: '' }), /missing_last_name/);
   assert.throws(() => cardData('visita', { ...ANA, linkedin: 'https://evil.example/in/ana' }), /invalid_linkedin/);
   assert.throws(() => cardData('visita', { ...ANA, instagram: 'no vale!' }), /invalid_instagram/);
   assert.throws(() => cardData('visita', { ...ANA, other_url: 'javascript:alert(1)' }), /invalid_url/);
@@ -177,4 +176,22 @@ test('visita: orden nuevo con móvil y fijo, ciudad y país, seis redes y enlace
   assert.match(v, /X-SOCIALPROFILE;TYPE=twitter:https:\/\/x\.com\/ana_p/);
   assert.match(v, /X-SOCIALPROFILE;TYPE=youtube:/);
   assert.match(v, /item7\.URL:https:\/\/calendly\.com\/ana\/30min\r\nitem7\.X-ABLabel:Citas/);
+});
+
+test('visita: todo es opcional, pero la tarjeta no puede quedar vacía', () => {
+  assert.throws(() => cardData('visita', {}), /missing_visita_data/);
+  assert.throws(() => cardData('visita', { color: 'negro', notes: 'x', variant: 'pagina' }), /missing_visita_data/);
+  assert.deepEqual(cardData('visita', { instagram: '@cafe.sol' }), { instagram: 'cafe.sol' });
+  assert.equal(cardData('visita', { first_name: 'Ana' }).name, 'Ana');
+});
+
+test('/t/: la ficha solo muestra lo que el cliente rellenó', async () => {
+  mockFetch([['/rpc/fonotap_card_public', { body: { use: 'visita', data: { company: 'Café Sol', instagram: 'cafe.sol', variant: 'pagina' }, active: true, lang: 'es' } }]]);
+  const html = await (await t.fetch(new Request('https://fonotap.test/api/t?code=abcd2345'))).text();
+  assert.match(html, /<h1>Café Sol<\/h1>/);
+  assert.match(html, /<span aria-hidden="true">C<\/span>/);
+  assert.match(html, /Redes sociales/);
+  for (const absent of ['Llamar', 'WhatsApp', 'Móvil', 'Ubicación', 'Citas', 'class="role"', 'mailto:', 'tel:']) assert.ok(!html.includes(absent), absent);
+  const v = vcard({ company: 'Café Sol' });
+  assert.match(v, /FN:Café Sol\r\nN:;;;;\r\nORG:Café Sol/);
 });
