@@ -341,6 +341,20 @@ mark.todo{background:var(--sol);color:var(--ink);padding:0 4px;border-radius:4px
 .order-opt strong{white-space:nowrap}
 .order-card{border:1px solid var(--line);margin:0 0 var(--space-4);display:grid;gap:var(--space-3)}
 .order-card legend{font-weight:700;padding:0 6px}
+/* Secciones de la tarjeta de visita (pedido y espacio cliente) */
+.order-subhead{display:grid;gap:2px;margin-top:var(--space-3);padding-top:var(--space-4);border-top:1px solid var(--line)}
+.order-subhead h3{margin:0;font-size:17px;font-weight:700}
+/* Foto de la tarjeta de visita (pedido y espacio cliente) */
+.photo-field{display:grid;gap:6px}
+.photo-label{font-weight:600;font-size:15px}
+.photo-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.photo-preview{flex:none;width:72px;height:72px;border-radius:50%;background:var(--sand,#F3ECE1) center/cover no-repeat;border:2px dashed var(--line)}
+.photo-preview.has-photo{border:2px solid var(--line)}
+.photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.form .photo-actions label{display:inline-flex;cursor:pointer}
+.photo-actions .ft-btn-link{background:none;border:0;color:var(--toc-text);text-decoration:underline;cursor:pointer;font-family:inherit;font-weight:600;font-size:15px;padding:10px 4px;min-height:44px}
+.photo-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.photo-input:focus-visible+label{outline:3px solid var(--tap,#D53A1F);outline-offset:3px}
 .order-summary{position:sticky;top:96px;display:grid;gap:var(--space-3)}
 .order-line{display:flex;justify-content:space-between;gap:var(--space-3);margin:0}
 .order-total{border-top:1px solid var(--line);padding-top:var(--space-3);font-size:18px}

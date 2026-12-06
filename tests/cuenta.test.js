@@ -37,7 +37,8 @@ test('destinos: cada uso lleva a donde debe y nunca a esquemas peligrosos', () =
   assert.equal(destinationFor('visita', { name: 'Ana', variant: 'pagina' }), 'page');
   assert.equal(destinationFor('visita', { name: 'Ana', variant: 'chip' }), null);
   assert.equal(safeUrl('https://user:pw@evil.example'), null);
-  assert.match(vcard({ name: 'Ana; Pérez', phone: '+34 600' }), /FN:Ana\\; Pérez\r\nN:;Ana\\; Pérez;;;\r\nTEL;TYPE=CELL:\+34 600/);
+  // Ficha antigua (solo «name»): se separa en nombre y apellido para el vCard.
+  assert.match(vcard({ name: 'Ana; Pérez', phone: '+34 600' }), /FN:Ana\\; Pérez\r\nN:Pérez;Ana\\;;;;\r\nTEL;TYPE=CELL:\+34 600/);
 });
 
 test('catálogo: la tarjeta de propinas se pide y se valida como las demás', () => {

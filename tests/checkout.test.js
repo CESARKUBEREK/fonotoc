@@ -32,8 +32,8 @@ test('campos obligatorios, cantidad y valores cerrados', () => {
 });
 
 test('descarta campos desconocidos y fija la variante de la tarjeta de visita', () => {
-  const o = buildOrder({ ...ZONE, product: 'visita-chip', quantity: 1, cards: [{ use: 'visita', data: { name: 'Ana', phone: '600', hack: 'x', variant: 'pagina' } }] });
-  assert.deepEqual(o.cards[0].data, { name: 'Ana', phone: '600', variant: 'chip' });
+  const o = buildOrder({ ...ZONE, product: 'visita-chip', quantity: 1, cards: [{ use: 'visita', data: { first_name: 'Ana', last_name: 'Pérez', phone: '600', hack: 'x', variant: 'pagina', photo: 'https://evil.example/x.jpg' } }] });
+  assert.deepEqual(o.cards[0].data, { first_name: 'Ana', last_name: 'Pérez', name: 'Ana Pérez', phone: '600', variant: 'chip' });
 });
 
 test('codificación de parámetros para Stripe', () => {
@@ -69,7 +69,7 @@ test('webhook: pago pendiente (asíncrono) no marca el pedido como pagado', () =
 });
 
 test('pack profesional: visita en la 1.ª tarjeta y citas en la 2.ª', () => {
-  const visita = { use: 'visita', data: { name: 'Ana', phone: '600' } };
+  const visita = { use: 'visita', data: { first_name: 'Ana', last_name: 'Pérez', phone: '600' } };
   const citas = { use: 'citas', data: { name: 'Ana', specialty: 'Odontóloga', url: 'https://x.es' } };
   const o = buildOrder({ ...ZONE, product: 'pro2', quantity: 1, cards: [visita, citas] });
   assert.equal(o.amountTotal, 3990);

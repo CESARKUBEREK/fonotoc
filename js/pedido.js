@@ -16,18 +16,34 @@
         securities: { WPA: 'WPA/WPA2 (la más habitual)', WPA3: 'WPA3', nopass: 'Sin contraseña' },
         phone: ['Teléfono', 'Con prefijo, por ejemplo +34 600 000 000.'], message: ['Mensaje inicial (opcional)', 'Por ejemplo: «Hola, quiero reservar…»'],
         url: ['Enlace'], network: ['Red'], networks: { Instagram: 'Instagram', TikTok: 'TikTok', Facebook: 'Facebook', Otra: 'Otra' },
-        name: ['Nombre y apellidos'], role: ['Cargo (opcional)'], company: ['Empresa (opcional)'], email: ['Email (opcional)'], web: ['Web (opcional)'],
+        name: ['Nombre y apellidos'], role: ['Cargo'], company: ['Empresa'], email: ['Email'], web: ['Web (opcional)'],
+        first_name: ['Nombre'], last_name: ['Apellido'],
+        position: ['Puesto'], mobile: ['Móvil', 'Con prefijo, por ejemplo +34 600 000 000.'], phone2: ['Teléfono fijo'],
+        city: ['Ciudad'], country: ['País'],
+        social: ['Redes sociales', 'Puede poner el usuario (@ejemplo) o el enlace del perfil.'],
+        linkedin: ['LinkedIn'], x: ['X (Twitter)'], instagram: ['Instagram'], facebook: ['Facebook'], tiktok: ['TikTok'], youtube: ['YouTube'],
+        booking: ['Citas', 'Si sus clientes reservan cita en línea, la página muestra el botón «Pedir cita».'],
+        printed: ['La tarjeta'],
+        intro: ['Sus datos', 'Rellene solo lo que quiera mostrar: su página enseña únicamente lo que complete. Puede cambiarlo después, gratis, desde su espacio cliente.'],
+        booking_url: ['Enlace para pedir cita', 'Calendly, Doctolib, Google Calendar, Planity, Treatwell…'],
+        photo: ['Foto', 'Aparece en su página y en el contacto que guardan. Se recorta en cuadrado, centrada.'],
         specialty: ['Especialidad', 'Por ejemplo: Odontóloga · Madrid'], event: ['Nombre del evento'], date: ['Fecha del evento'],
         notes: ['Notas para nosotros (opcional)'],
       },
       urlFor: { reservas: 'Enlace de su página de reservas', redes: 'Usuario o enlace del perfil', citas: 'Enlace de su página de citas', evento: 'Enlace que abrirá la tarjeta (álbum, programa, ubicación…)', propinas: 'Enlace de pago del camarero (PayPal.me, Revolut, Sumeria, Mercado Pago…)' },
       nameFor: { propinas: 'Nombre del camarero (opcional, para reconocer la tarjeta)' },
+      photoPick: 'Elegir foto', photoChange: 'Cambiar foto', photoRemove: 'Quitar',
       each: 'c/u', shippingIncl: 'Envío incluido', total: 'Total', qty: 'Cantidad', pay: 'Continuar al pago', paying: 'Preparando el pago…',
       edit: 'Modificar el pedido', customNote: 'Después del pago le enviaremos por email la prueba del diseño. Para el logo, responda a ese email con un SVG, PDF o PNG de buena calidad.',
       errors: { generic: 'No hemos podido preparar el pago. Inténtelo de nuevo o escríbanos a contact@fonotap.com.', missing: 'Revise los campos marcados.', config: 'El pago todavía no está activado en esta web.',
         zone: 'Por ahora solo enviamos a España peninsular, Baleares y Francia metropolitana. No enviamos a Canarias, Ceuta, Melilla ni a ultramar.',
         postal: 'Escriba un código postal de 5 cifras.', blocked: 'Uno de los enlaces no se puede usar en una tarjeta Fonotap (por ejemplo, los acortadores como bit.ly). Ponga el enlace completo.',
-        many: 'Demasiados intentos seguidos. Espere unos minutos y vuelva a probar.' },
+        many: 'Demasiados intentos seguidos. Espere unos minutos y vuelva a probar.',
+        photo: 'No hemos podido usar esa foto. Pruebe con otra (JPG o PNG) o continúe sin foto.',
+        photoUpload: 'No hemos podido guardar la foto. Inténtelo de nuevo o continúe sin foto.',
+        visitaEmpty: 'Rellene al menos un dato de la tarjeta de visita (por ejemplo, su nombre o su teléfono).',
+        social: 'Revise las redes sociales: ponga el usuario (@ejemplo) o el enlace del perfil de cada red.',
+        url: 'Revise el enlace para pedir cita: debe ser una dirección web completa.', email: 'Revise el email: debe tener la forma nombre@dominio.com.' },
     },
     fr: {
       uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', propinas: 'Pourboires', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement' },
@@ -39,18 +55,34 @@
         securities: { WPA: 'WPA/WPA2 (la plus courante)', WPA3: 'WPA3', nopass: 'Sans mot de passe' },
         phone: ['Téléphone', 'Avec l’indicatif, par exemple +33 6 00 00 00 00.'], message: ['Premier message (facultatif)', 'Par exemple : « Bonjour, je voudrais réserver… »'],
         url: ['Lien'], network: ['Réseau'], networks: { Instagram: 'Instagram', TikTok: 'TikTok', Facebook: 'Facebook', Otra: 'Autre' },
-        name: ['Prénom et nom'], role: ['Fonction (facultatif)'], company: ['Entreprise (facultatif)'], email: ['E-mail (facultatif)'], web: ['Site web (facultatif)'],
+        name: ['Prénom et nom'], role: ['Fonction'], company: ['Entreprise'], email: ['E-mail'], web: ['Site web (facultatif)'],
+        first_name: ['Prénom'], last_name: ['Nom'],
+        position: ['Poste'], mobile: ['Mobile', 'Avec l’indicatif, par exemple +33 6 00 00 00 00.'], phone2: ['Téléphone fixe'],
+        city: ['Ville'], country: ['Pays'],
+        social: ['Réseaux sociaux', 'Indiquez l’identifiant (@exemple) ou le lien du profil.'],
+        linkedin: ['LinkedIn'], x: ['X (Twitter)'], instagram: ['Instagram'], facebook: ['Facebook'], tiktok: ['TikTok'], youtube: ['YouTube'],
+        booking: ['Rendez-vous', 'Si vos clients prennent rendez-vous en ligne, la page affiche le bouton « Prendre rendez-vous ».'],
+        printed: ['La carte'],
+        intro: ['Vos coordonnées', 'Remplissez seulement ce que vous voulez afficher : votre page ne montre que ce que vous complétez. Vous pourrez le modifier ensuite, gratuitement, depuis votre espace client.'],
+        booking_url: ['Lien de prise de rendez-vous', 'Calendly, Doctolib, Google Agenda, Planity, Treatwell…'],
+        photo: ['Photo', 'Elle apparaît sur votre page et dans le contact enregistré. Recadrée en carré, au centre.'],
         specialty: ['Spécialité', 'Par exemple : Psychologue · Lyon'], event: ['Nom de l’événement'], date: ['Date de l’événement'],
         notes: ['Notes pour nous (facultatif)'],
       },
       urlFor: { reservas: 'Lien de votre page de réservation', redes: 'Nom du compte ou lien du profil', citas: 'Lien de votre page de prise de rendez-vous', evento: 'Lien ouvert par la carte (album, programme, plan d’accès…)', propinas: 'Lien de paiement du serveur (Sumeria, PayPal.me, Revolut…)' },
       nameFor: { propinas: 'Prénom du serveur (facultatif, pour reconnaître la carte)' },
+      photoPick: 'Choisir une photo', photoChange: 'Changer la photo', photoRemove: 'Retirer',
       each: 'l’unité', shippingIncl: 'Livraison incluse', total: 'Total', qty: 'Quantité', pay: 'Passer au paiement', paying: 'Préparation du paiement…',
       edit: 'Modifier la commande', customNote: 'Après le paiement, nous vous enverrons la maquette par e-mail. Pour le logo, répondez à cet e-mail avec un SVG, PDF ou PNG de bonne qualité.',
       errors: { generic: 'Nous n’avons pas pu préparer le paiement. Réessayez ou écrivez-nous à contact@fonotap.com.', missing: 'Vérifiez les champs signalés.', config: 'Le paiement n’est pas encore activé sur ce site.',
         zone: 'Pour l’instant, nous livrons uniquement la France métropolitaine, l’Espagne péninsulaire et les Baléares. Pas de livraison en outre-mer, aux Canaries, à Ceuta ni à Melilla.',
         postal: 'Indiquez un code postal à 5 chiffres.', blocked: 'L’un des liens ne peut pas être utilisé sur une carte Fonotap (par exemple les raccourcisseurs comme bit.ly). Indiquez le lien complet.',
-        many: 'Trop de tentatives d’affilée. Patientez quelques minutes avant de réessayer.' },
+        many: 'Trop de tentatives d’affilée. Patientez quelques minutes avant de réessayer.',
+        photo: 'Nous n’avons pas pu utiliser cette photo. Essayez-en une autre (JPG ou PNG) ou continuez sans photo.',
+        photoUpload: 'Nous n’avons pas pu enregistrer la photo. Réessayez ou continuez sans photo.',
+        visitaEmpty: 'Remplissez au moins une information de la carte de visite (par exemple votre nom ou votre téléphone).',
+        social: 'Vérifiez les réseaux sociaux : indiquez l’identifiant (@exemple) ou le lien du profil de chaque réseau.',
+        url: 'Vérifiez le lien de prise de rendez-vous : il doit s’agir d’une adresse web complète.', email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.' },
     },
   }[lang];
 
@@ -71,7 +103,13 @@
     whatsapp: [['phone', 'tel', 1], ['message', 'text', 0]],
     reservas: [['url', 'url', 1]],
     redes: [['network', 'select', 0, 'networks'], ['url', 'text', 1]],
-    visita: [['name', 'text', 1], ['phone', 'tel', 1], ['role', 'text', 0], ['company', 'text', 0], ['email', 'email', 0], ['web', 'url', 0]],
+    // Tarjeta de visita: lo que muestra su página /t/<código> y lo que lleva el contacto (vCard).
+    // Todo opcional: la página solo muestra lo que el cliente rellena (el servidor pide al menos un dato).
+    visita: [['intro', 'heading'], ['photo', 'photo', 0], ['first_name', 'text', 0, null, 'given-name'], ['last_name', 'text', 0, null, 'family-name'],
+      ['role', 'text', 0, null, 'organization-title', 'position'], ['company', 'text', 0, null, 'organization'], ['email', 'email', 0, null, 'email'],
+      ['phone', 'tel', 0, null, 'tel', 'mobile'], ['phone2', 'tel', 0], ['city', 'text', 0, null, 'address-level2'], ['country', 'text', 0, null, 'country-name'],
+      ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
+      ['booking', 'heading'], ['booking_url', 'url', 0]],
     citas: [['name', 'text', 1], ['specialty', 'text', 1], ['url', 'url', 1]],
     evento: [['event', 'text', 1], ['date', 'date', 1], ['url', 'url', 1]],
     propinas: [['url', 'url', 1], ['name', 'text', 0]],
@@ -124,8 +162,67 @@
     });
   }
 
-  function fieldNode(cardIdx, use, [name, type, required, optionsKey]) {
-    const [label, hint] = T.fields[name];
+  // Foto de la tarjeta de visita: se recorta en cuadrado y se convierte a JPEG en el navegador
+  // (600 × 600 px, unos 60 kB). El servidor comprueba que es un JPEG y la sube al almacenamiento.
+  const photos = [];
+  async function squareJpeg(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+      const side = Math.min(img.naturalWidth, img.naturalHeight);
+      if (!side) throw new Error('photo');
+      const size = Math.min(600, side);
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size); // PNG con transparencia: fondo blanco
+      ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+      for (const q of [0.85, 0.7, 0.55]) {
+        const data = canvas.toDataURL('image/jpeg', q);
+        if (data.length < 500000) return data;
+      }
+      throw new Error('photo');
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  function photoNode(cardIdx) {
+    const [label, hint] = T.fields.photo;
+    const id = `c${cardIdx}-photo`;
+    const preview = el('span', { class: 'photo-preview', 'aria-hidden': 'true' });
+    const input = el('input', { id, type: 'file', accept: 'image/*', class: 'photo-input' });
+    const pick = el('label', { class: 'ft-btn ft-btn-sm', for: id });
+    const remove = el('button', { class: 'ft-btn-link', type: 'button', text: T.photoRemove });
+    const error = el('small', { class: 'order-error', role: 'alert', hidden: '' });
+    const paint = () => {
+      const data = photos[cardIdx];
+      preview.style.backgroundImage = data ? `url("${data}")` : '';
+      preview.classList.toggle('has-photo', Boolean(data));
+      pick.textContent = data ? T.photoChange : T.photoPick;
+      remove.hidden = !data;
+    };
+    input.addEventListener('change', async () => {
+      error.hidden = true;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try { photos[cardIdx] = await squareJpeg(file); } catch { photos[cardIdx] = null; error.textContent = T.errors.photo; error.hidden = false; }
+      input.value = '';
+      paint();
+    });
+    remove.addEventListener('click', () => { photos[cardIdx] = null; paint(); });
+    paint();
+    return el('div', { class: 'photo-field' }, el('span', { class: 'photo-label', text: label }),
+      el('div', { class: 'photo-row' }, preview, el('div', { class: 'photo-actions' }, input, pick, remove)),
+      el('small', { class: 'ft-hint', text: hint }), error);
+  }
+
+  function fieldNode(cardIdx, use, [name, type, required, optionsKey, autocomplete, labelKey]) {
+    if (type === 'photo') return photoNode(cardIdx);
+    if (type === 'heading') {
+      const [title, text] = T.fields[name];
+      return el('div', { class: 'order-subhead' }, el('h3', { text: title }), text ? el('small', { class: 'ft-hint', text }) : null);
+    }
+    const [label, hint] = T.fields[labelKey || name];
     const id = `c${cardIdx}-${use}-${name}`;
     const shownLabel = name === 'url' && T.urlFor[use] ? T.urlFor[use] : (name === 'name' && T.nameFor[use]) || label;
     let input;
@@ -134,7 +231,7 @@
       Object.entries(T.fields[optionsKey]).forEach(([v, t]) => input.append(el('option', { value: v, text: t })));
     } else {
       input = el('input', { id, name, type, required: required ? '' : false, maxlength: '300',
-        autocomplete: name === 'password' || name === 'ssid' ? 'off' : false });
+        autocomplete: name === 'password' || name === 'ssid' ? 'off' : autocomplete || false });
     }
     const prev = state.cards[cardIdx]?.data?.[name];
     if (prev) input.value = prev;
@@ -155,10 +252,12 @@
         const sel = el('select', { name: 'use', id: `c${i}-use` });
         uses.forEach((u) => sel.append(el('option', { value: u, text: T.uses[u] })));
         sel.value = use;
-        sel.addEventListener('change', () => { collect(); state.cards[i] = { use: sel.value, data: {} }; renderCards(); });
+        sel.addEventListener('change', () => { collect(); state.cards[i] = { use: sel.value, data: {} }; photos[i] = null; renderCards(); });
         box.append(el('label', {}, T.use, sel));
       }
-      FIELDS[use].forEach((f) => box.append(fieldNode(i, use, f)));
+      // «Contacto en el chip» no tiene página: sin foto.
+      FIELDS[use].filter((f) => !(f[1] === 'photo' && spec.variant === 'chip')).forEach((f) => box.append(fieldNode(i, use, f)));
+      if (use === 'visita') box.append(fieldNode(i, use, ['printed', 'heading']));
       if (HAS_COLOR(product, use)) {
         const sel = el('select', { name: 'color', id: `c${i}-color` });
         Object.entries(T.colors).forEach(([v, t]) => sel.append(el('option', { value: v, text: t })));
@@ -176,7 +275,7 @@
   function collect() {
     state.cards = [...cardsBox.querySelectorAll('[data-card]')].map((box) => {
       const data = {};
-      box.querySelectorAll('input,select').forEach((inp) => { if (inp.name !== 'use' && inp.value.trim()) data[inp.name] = inp.value.trim(); });
+      box.querySelectorAll('input,select').forEach((inp) => { if (inp.name && inp.name !== 'use' && inp.type !== 'file' && inp.value.trim()) data[inp.name] = inp.value.trim(); });
       return { use: box.dataset.use, data };
     });
     return state.cards;
@@ -192,7 +291,7 @@
   }
 
   form.addEventListener('change', (e) => {
-    if (e.target.name === 'product') { collect(); state.cards = []; renderCards(); }
+    if (e.target.name === 'product') { collect(); state.cards = []; photos.length = 0; renderCards(); }
     else updateSummary();
   });
   qtyInput.addEventListener('input', updateSummary);
@@ -211,7 +310,7 @@
       if (!cfg.stripePublishableKey || typeof Stripe === 'undefined') throw new Error('config');
       const body = {
         lang, product: form.elements.product.value, quantity: parseInt(qtyInput.value, 10) || 1,
-        cards: collect(), email: form.elements.email.value.trim(), business: form.elements.business.value.trim(),
+        cards: collect().map((c, i) => (c.use === 'visita' && photos[i] ? { ...c, photo: photos[i] } : c)), email: form.elements.email.value.trim(), business: form.elements.business.value.trim(),
         country: form.elements.country.value, postalCode: form.elements.postalCode.value.trim(),
       };
       const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -248,7 +347,10 @@
       }
       payBtn.hidden = true;
     } catch (err) {
-      const known = { config: T.errors.config, shipping_zone: T.errors.zone, shipping_country: T.errors.zone, invalid_postal_code: T.errors.postal, blocked_destination: T.errors.blocked, too_many_requests: T.errors.many };
+      const known = { config: T.errors.config, shipping_zone: T.errors.zone, shipping_country: T.errors.zone, invalid_postal_code: T.errors.postal, blocked_destination: T.errors.blocked, too_many_requests: T.errors.many,
+        invalid_photo: T.errors.photo, photo_too_large: T.errors.photo, photo_upload_failed: T.errors.photoUpload,
+        invalid_linkedin: T.errors.social, invalid_x: T.errors.social, invalid_instagram: T.errors.social, invalid_facebook: T.errors.social,
+        invalid_tiktok: T.errors.social, invalid_youtube: T.errors.social, invalid_booking_url: T.errors.url, missing_visita_data: T.errors.visitaEmpty, invalid_url: T.errors.url, invalid_email: T.errors.email };
       errorBox.textContent = known[err.message] || T.errors.generic;
       errorBox.hidden = false;
       payBtn.disabled = false; payBtn.textContent = T.pay;

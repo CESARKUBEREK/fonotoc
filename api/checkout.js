@@ -7,6 +7,7 @@ import { allow, tooMany, LIMITS } from '../lib/ratelimit.js';
 import { blockedDomains } from '../lib/db.js';
 import { destinationFor } from '../lib/destinations.js';
 import { classifyDestination } from '../lib/destinos-control.js';
+import { parsePhoto, uploadPhoto } from '../lib/fotos.js';
 
 const RETURN_PATH = { es: '/pedido-confirmado.html', fr: '/fr/commande-confirmee.html' };
 
@@ -19,16 +20,29 @@ export default {
     // Solo desde la propia web, y con límite por IP: cada intento crea un pedido y una sesión de pago.
     if (!sameOrigin(request)) return Response.json({ error: 'forbidden' }, { status: 403 });
     let order;
+    const photos = []; // foto de cada tarjeta de visita con página (posición → Buffer)
     try {
-      order = buildOrder(await request.json());
+      const input = await request.json();
+      order = buildOrder(input);
+      order.cards.forEach((c, i) => {
+        const raw = input.cards[i] && input.cards[i].photo;
+        if (raw && c.use === 'visita' && c.data.variant !== 'chip') photos[i] = parsePhoto(raw);
+      });
     } catch (e) {
       return Response.json({ error: e.code || 'invalid_body' }, { status: 400 });
     }
     const extra = await blockedDomains();
-    if (order.cards.some((c) => classifyDestination(destinationFor(c.use, c.data), extra) === 'blocked')) {
+    const destinations = order.cards.flatMap((c) => [destinationFor(c.use, c.data), ...(c.use === 'visita' ? [c.data.other_url, c.data.booking_url] : [])]);
+    if (destinations.some((d) => d && classifyDestination(d, extra) === 'blocked')) {
       return Response.json({ error: 'blocked_destination' }, { status: 400 });
     }
     if (!(await allow(request, 'checkout'))) return tooMany(LIMITS.checkout.windowS);
+    try {
+      // La foto se guarda con el pedido; las tarjetas la reciben cuando el pedido pasa a pagado.
+      for (const [i, buf] of photos.entries()) if (buf) order.cards[i].data.photo = await uploadPhoto(buf);
+    } catch (e) {
+      return Response.json({ error: e.code || 'photo_upload_failed' }, { status: 502 });
+    }
     try {
       const row = await insertOrder(order);
       Object.assign(order, { id: row.id, number: row.number });

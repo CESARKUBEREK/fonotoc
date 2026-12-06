@@ -28,11 +28,22 @@
         visita: 'Su contacto va grabado en el chip y en el QR («contacto en el chip»), no pasa por nuestra web. Para cambiarlo, siga la guía o pídanos una tarjeta nueva por 9,90 €.',
       },
       guide: 'Ver la guía', guideHref: 'cambiar-datos-tarjeta-contacto.html',
-      invalid: { invalid_url: 'Revise el enlace: debe ser una dirección web completa.', missing: 'Complete los campos obligatorios.' },
+      invalid: { invalid_url: 'Revise el enlace: debe ser una dirección web completa.', missing: 'Complete los campos obligatorios.',
+        missing_visita_data: 'Deje al menos un dato: su página no puede quedar vacía.',
+        social: 'Revise las redes sociales: ponga el usuario (@ejemplo) o el enlace del perfil de cada red.',
+        invalid_email: 'Revise el email: debe tener la forma nombre@dominio.com.',
+        photo: 'No hemos podido usar esa foto. Pruebe con otra (JPG o PNG).' },
+      editTitleVisita: 'Mis datos', visitaHint: 'Su página solo muestra lo que rellene aquí.', savedVisita: 'Guardado. Su página ya muestra los datos nuevos.',
+      photoPick: 'Elegir foto', photoChange: 'Cambiar foto', photoRemove: 'Quitar foto',
       fields: {
         google: 'Enlace de su ficha de Google (o nombre del negocio y ciudad)', format: null,
         phone: 'Teléfono, con prefijo', message: 'Mensaje inicial (opcional)', url: 'Enlace', network: 'Red',
         name: 'Nombre y apellidos', role: 'Cargo (opcional)', company: 'Empresa (opcional)', email: 'Email (opcional)', web: 'Web (opcional)',
+        first_name: 'Nombre', last_name: 'Apellido', photo: 'Foto', position: 'Puesto', mobile: 'Móvil, con prefijo',
+        phone2: 'Teléfono fijo', city: 'Ciudad', country: 'País',
+        social: 'Redes sociales', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
+        booking: 'Citas', booking_url: 'Enlace para pedir cita',
+        other_label: 'Nombre del otro enlace (opcional)', other_url: 'Otro enlace (opcional)',
         specialty: 'Especialidad', event: 'Nombre del evento', date: 'Fecha del evento',
       },
       urlFor: { reservas: 'Enlace de su página de reservas', redes: 'Usuario o enlace del perfil', citas: 'Enlace de su página de citas', evento: 'Enlace que abre la tarjeta', propinas: 'Enlace de pago (Mercado Pago, PayPal.me, Revolut, Sumeria…)' },
@@ -61,11 +72,22 @@
         visita: 'Votre contact est enregistré dans la puce et le QR (« contact dans la puce »), sans passer par notre site. Pour le modifier, suivez le guide ou demandez-nous une nouvelle carte pour 9,90 €.',
       },
       guide: 'Voir le guide', guideHref: 'modifier-carte-contact.html',
-      invalid: { invalid_url: 'Vérifiez le lien : il doit s’agir d’une adresse web complète.', missing: 'Remplissez les champs obligatoires.' },
+      invalid: { invalid_url: 'Vérifiez le lien : il doit s’agir d’une adresse web complète.', missing: 'Remplissez les champs obligatoires.',
+        missing_visita_data: 'Gardez au moins une information : votre page ne peut pas être vide.',
+        social: 'Vérifiez les réseaux sociaux : indiquez l’identifiant (@exemple) ou le lien du profil de chaque réseau.',
+        invalid_email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.',
+        photo: 'Nous n’avons pas pu utiliser cette photo. Essayez-en une autre (JPG ou PNG).' },
+      editTitleVisita: 'Mes coordonnées', visitaHint: 'Votre page ne montre que ce que vous remplissez ici.', savedVisita: 'Enregistré. Votre page affiche déjà les nouvelles coordonnées.',
+      photoPick: 'Choisir une photo', photoChange: 'Changer la photo', photoRemove: 'Retirer la photo',
       fields: {
         google: 'Lien de votre fiche Google (ou nom de l’établissement et ville)', format: null,
         phone: 'Téléphone, avec l’indicatif', message: 'Premier message (facultatif)', url: 'Lien', network: 'Réseau',
         name: 'Prénom et nom', role: 'Fonction (facultatif)', company: 'Entreprise (facultatif)', email: 'E-mail (facultatif)', web: 'Site web (facultatif)',
+        first_name: 'Prénom', last_name: 'Nom', photo: 'Photo', position: 'Poste', mobile: 'Mobile, avec l’indicatif',
+        phone2: 'Téléphone fixe', city: 'Ville', country: 'Pays',
+        social: 'Réseaux sociaux', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
+        booking: 'Rendez-vous', booking_url: 'Lien de prise de rendez-vous',
+        other_label: 'Nom de l’autre lien (facultatif)', other_url: 'Autre lien (facultatif)',
         specialty: 'Spécialité', event: 'Nom de l’événement', date: 'Date de l’événement',
       },
       urlFor: { reservas: 'Lien de votre page de réservation', redes: 'Nom du compte ou lien du profil', citas: 'Lien de votre page de rendez-vous', evento: 'Lien ouvert par la carte', propinas: 'Lien de paiement (Sumeria, PayPal.me, Revolut…)' },
@@ -80,7 +102,11 @@
     whatsapp: [['phone', 'tel', 1], ['message', 'text', 0]],
     reservas: [['url', 'url', 1]],
     redes: [['network', 'select', 0], ['url', 'text', 1]],
-    visita: [['name', 'text', 1], ['phone', 'tel', 1], ['role', 'text', 0], ['company', 'text', 0], ['email', 'email', 0], ['web', 'url', 0]],
+    // Mismo orden que el pedido (js/pedido.js). [nombre, tipo, obligatorio, etiqueta]
+    visita: [['photo', 'photo', 0], ['first_name', 'text', 0], ['last_name', 'text', 0], ['role', 'text', 0, 'position'], ['company', 'text', 0],
+      ['email', 'email', 0], ['phone', 'tel', 0, 'mobile'], ['phone2', 'tel', 0], ['city', 'text', 0], ['country', 'text', 0],
+      ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
+      ['booking', 'heading'], ['booking_url', 'url', 0]],
     citas: [['url', 'url', 1]],
     evento: [['url', 'url', 1]],
     propinas: [['url', 'url', 1], ['name', 'text', 0]],
@@ -137,7 +163,7 @@
   // ---------- Tarjetas ----------
   function cardLabel(c) {
     const d = c.data || {};
-    return d.name || d.ssid || (c.destination && host(c.destination)) || '';
+    return d.name || d.company || d.ssid || (c.destination && host(c.destination)) || '';
   }
 
   function listView() {
@@ -182,10 +208,73 @@
     show(...parts);
   }
 
+  // Foto: recorte cuadrado y JPEG en el navegador (igual que en js/pedido.js).
+  async function squareJpeg(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+      const side = Math.min(img.naturalWidth, img.naturalHeight);
+      if (!side) throw new Error('photo');
+      const size = Math.min(600, side);
+      const canvas = el('canvas', { width: size, height: size });
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size);
+      ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+      for (const q of [0.85, 0.7, 0.55]) { const data = canvas.toDataURL('image/jpeg', q); if (data.length < 500000) return data; }
+      throw new Error('photo');
+    } finally { URL.revokeObjectURL(url); }
+  }
+
+  // Fichas anteriores a diciembre de 2026: solo «name» y «web».
+  function visitaData(d) {
+    const out = { ...d };
+    if (!out.first_name && !out.last_name && out.name) {
+      const i = out.name.indexOf(' ');
+      out.first_name = i > 0 ? out.name.slice(0, i) : out.name;
+      out.last_name = i > 0 ? out.name.slice(i + 1) : '';
+    }
+    if (!out.other_url && out.web) out.other_url = out.web;
+    delete out.web;
+    return out;
+  }
+
+  function photoEditor(current, onChange) {
+    let value; // undefined: sin cambios · null: quitar · data URL: nueva
+    const preview = el('span', { class: 'photo-preview', 'aria-hidden': 'true' });
+    const input = el('input', { id: 'photo-input', type: 'file', accept: 'image/*', class: 'photo-input' });
+    const pick = el('label', { class: 'ft-btn ft-btn-sm', for: 'photo-input' });
+    const remove = el('button', { class: 'ft-btn-link', type: 'button', text: T.photoRemove });
+    const error = el('small', { class: 'order-error', role: 'alert', hidden: '' });
+    const paint = () => {
+      const shown = value === undefined ? current : value;
+      preview.style.backgroundImage = shown ? `url("${shown}")` : '';
+      preview.classList.toggle('has-photo', Boolean(shown));
+      pick.textContent = shown ? T.photoChange : T.photoPick;
+      remove.hidden = !shown;
+    };
+    input.addEventListener('change', async () => {
+      error.hidden = true;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try { value = await squareJpeg(file); onChange(value); } catch { error.textContent = T.invalid.photo; error.hidden = false; }
+      input.value = '';
+      paint();
+    });
+    remove.addEventListener('click', () => { value = null; onChange(null); paint(); });
+    paint();
+    return el('div', { class: 'photo-field' }, el('span', { class: 'photo-label', text: T.fields.photo }),
+      el('div', { class: 'photo-row' }, preview, el('div', { class: 'photo-actions' }, input, pick, remove)), error);
+  }
+
   function editForm(c) {
-    const d = c.data || {};
+    const d = c.use === 'visita' ? visitaData(c.data || {}) : (c.data || {});
     const inputs = {};
-    const rows = FIELDS[c.use].map(([name, type, req]) => {
+    let photo; // ver photoEditor
+    // Fichas anteriores con «otro enlace»: se sigue pudiendo editar.
+    const fields = c.use === 'visita' && d.other_url ? [...FIELDS.visita, ['other_label', 'text', 0], ['other_url', 'url', 0]] : FIELDS[c.use];
+    const rows = fields.map(([name, type, req, labelKey]) => {
+      if (type === 'photo') return photoEditor(d.photo, (v) => { photo = v; });
+      if (type === 'heading') return el('div', { class: 'order-subhead' }, el('h3', { text: T.fields[name] }));
       let input;
       if (type === 'select') {
         input = el('select', { name });
@@ -194,19 +283,21 @@
         input = el('input', { name, type, maxlength: '300', required: req ? '' : false, value: d[name] || '' });
       }
       inputs[name] = input;
-      const label = (name === 'url' && T.urlFor[c.use]) || (name === 'name' && T.nameFor[c.use]) || T.fields[name];
+      const label = (name === 'url' && T.urlFor[c.use]) || (name === 'name' && T.nameFor[c.use]) || T.fields[labelKey || name];
       return el('label', {}, label, input);
     });
     const status = el('p', { class: 'order-error', role: 'status' });
     const btn = el('button', { class: 'ft-btn ft-btn-primary', type: 'submit', text: T.save });
     const form = el('form', { class: 'form card account-edit', novalidate: '' },
-      el('h2', { class: 'ft-h3', text: T.editTitle }), rows,
+      el('h2', { class: 'ft-h3', text: c.use === 'visita' ? T.editTitleVisita : T.editTitle }),
+      c.use === 'visita' ? el('p', { class: 'ft-hint', text: T.visitaHint }) : null, rows,
       T.printed[c.use] ? el('p', { class: 'ft-hint', text: T.printed[c.use] }) : null, status, btn);
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const data = { ...d };
       let missing = false;
-      for (const [name, , req] of FIELDS[c.use]) {
+      for (const [name, type, req] of fields) {
+        if (type === 'photo' || type === 'heading') continue;
         const v = inputs[name].value.trim();
         if (v) data[name] = v; else delete data[name];
         inputs[name].removeAttribute('aria-invalid');
@@ -214,19 +305,23 @@
       }
       if (missing) { status.className = 'order-error'; status.textContent = T.invalid.missing; return; }
       btn.disabled = true; btn.textContent = T.saving; status.textContent = '';
-      const r = await api('/api/account', { code: c.code, use: c.use, data });
+      delete data.photo; // la foto va aparte y la URL la pone el servidor
+      const r = await api('/api/account', { code: c.code, use: c.use, data, ...(photo !== undefined ? { photo } : {}) });
       btn.disabled = false; btn.textContent = T.save;
       if (r.status === 401) { loginView(); return; }
       if (!r.ok) {
         status.className = 'order-error';
-        status.textContent = r.data.error === 'invalid_url' ? T.invalid.invalid_url
-          : String(r.data.error || '').startsWith('missing_') ? T.invalid.missing : T.error;
+        const code = String(r.data.error || '');
+        const socialCode = /^invalid_(linkedin|x|instagram|facebook|tiktok|youtube)$/.test(code);
+        status.textContent = T.invalid[code] || (socialCode ? T.invalid.social : null) || (code === 'invalid_booking_url' ? T.invalid.invalid_url : null)
+          || (/photo/.test(code) ? T.invalid.photo : null)
+          || (code.startsWith('missing_') ? T.invalid.missing : T.error);
         return;
       }
       Object.assign(c, { data: r.data.data, destination: r.data.destination, updated_at: r.data.updated_at });
       cardView(c);
       const ok = root.querySelector('.account-edit [role=status]');
-      if (ok) { ok.className = 'account-ok'; ok.textContent = T.saved; }
+      if (ok) { ok.className = 'account-ok'; ok.textContent = c.use === 'visita' ? T.savedVisita : T.saved; }
     });
     return form;
   }

@@ -76,7 +76,7 @@ Dominio principal: **fonotap.com**. `vercel.json` redirige `www.fonotap.com` y `
 - **API:** `POST /api/auth/request`, `POST /api/auth/verify`, `POST /api/auth/logout`, `GET/POST /api/account`. Los POST exigen JSON y el mismo origen.
 - **Variables nuevas en Vercel:** `RESEND_API_KEY` (cuenta en resend.com con el dominio fonotap.com verificado: registros SPF/DKIM en el DNS) y, opcional, `EMAIL_FROM` (por defecto `Fonotap <contact@fonotap.com>`).
 - Migración: `supabase/migrations/20261205150000_fonotap_espacio_cliente.sql`.
-- **Foto de la ficha de visita:** solo en las tarjetas de visita personalizadas. El cliente la envía por email con el logo; el equipo la sube (Supabase Storage o fonotap.com) y pone la URL en `cards.data.photo`. La ficha solo acepta fotos de esos dominios y el cliente no la pierde al editar sus datos.
+- **Foto de la ficha de visita:** la sube el cliente en el pedido o en su espacio cliente (ver «Tarjeta de visita» más abajo). La ficha solo acepta fotos de fonotap.com o de Supabase.
 
 ## Mejoras de la auditoría (6 dic 2026)
 
@@ -119,3 +119,29 @@ en Supabase y después desplegar. El código funciona sin ella (sin límites, si
   (salvo `utm_*`) antes de enviar la visita. Hay que **activar Web Analytics** en el proyecto de Vercel.
   Eventos (solo planes Pro/Enterprise): `Continuar al pago`, `Pedido pagado`, `Mensaje de contacto`.
   En el plan Hobby, la conversión se ve comparando las visitas a `/pedido.html` y a `/pedido-confirmado.html`.
+
+## Tarjeta de visita: ficha y datos del cliente (6 dic 2026)
+
+**Orden de puesta en marcha:** aplicar `supabase/migrations/20261206120000_fonotap_fotos_visita.sql` en Supabase
+(crea el bucket público `fonotap-fotos` y deja cambiar la foto desde el espacio cliente) y después desplegar.
+Sin el bucket, los pedidos con foto fallan con «No hemos podido guardar la foto» (sin foto funcionan igual).
+
+- **Datos:** el cliente los rellena en el pedido, en este orden: foto, nombre, apellido, puesto, empresa, email, móvil,
+  teléfono fijo, ciudad y país; sección **Redes sociales** (LinkedIn, X, Instagram, Facebook, TikTok, YouTube); sección
+  **Citas** (enlace para pedir cita: Calendly, Doctolib…). **Todo es opcional:** el cliente rellena lo que quiere mostrar
+  y la ficha enseña solo eso (sin nombre, la empresa hace de título). El servidor exige al menos un dato (`missing_visita_data`). Se guardan con el pedido y pasan a
+  la tarjeta cuando el pago se confirma (`fonotap.create_cards`); después el cliente los cambia en su espacio cliente.
+  El servidor normaliza cada red (`SOCIAL` en `lib/destinations.js`: usuario o enlace, solo del dominio de esa red) y el enlace de citas,
+  y calcula `name` = nombre + apellido (lo usan el panel y el chip).
+- **Foto:** el navegador la recorta en cuadrado y la convierte a JPEG de 600 px (`js/pedido.js`, `js/cuenta.js`).
+  `lib/fotos.js` comprueba que es un JPEG de menos de 400 kB y la sube a `fonotap-fotos/<uuid>.jpg` con la clave de servicio.
+  La URL la pone siempre el servidor. «Contacto en el chip» no lleva foto (no tiene página).
+  Las fotos de pedidos que no se llegan a pagar quedan en el bucket: se pueden borrar a mano.
+- **Ficha `/t/<código>`** (`api/t.js`): banda roja con las ondas, foto o iniciales, nombre, puesto · empresa, accesos
+  Llamar / WhatsApp / Email / Citas, datos de contacto (móvil, fijo, email, ubicación), «Redes sociales», «Citas» con el
+  botón «Pedir cita» y botón fijo «Guardar contacto». Sin JavaScript (la CSP no permite scripts en
+  línea): idioma con `?lang=es|fr` y contacto con `?vcf=1`. Claro y oscuro según el teléfono. Logo oficial en el pie.
+- **vCard:** nombre y apellido separados, empresa, puesto, móvil y fijo, email, ciudad y país, las seis redes (también
+  como perfil social), el enlace de citas y la foto incrustada. Líneas plegadas a 75 octetos.
+- **Fichas anteriores** (solo `name` y `web`, u «otro enlace»): se siguen mostrando; al editarlas en el espacio cliente,
+  el nombre se separa en nombre y apellido y la web o el otro enlace siguen editables.
