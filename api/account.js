@@ -7,6 +7,7 @@ import { destinationFor } from '../lib/destinations.js';
 import { classifyDestination, hostOf } from '../lib/destinos-control.js';
 import { blockedDomains } from '../lib/db.js';
 import { sendTeamEmail } from '../lib/email.js';
+import { parsePhoto, uploadPhoto } from '../lib/fotos.js';
 
 const CARD_URL = 'https://fonotap.com/t/';
 
@@ -49,8 +50,20 @@ export default {
       if (!dest) return Response.json({ error: 'invalid_url' }, { status: 400, headers: noStore });
       // Destinos bloqueados: no se guardan. Dominios nuevos: se guardan «pendientes de revisión»
       // (la tarjeta muestra una página intermedia) y el equipo recibe un aviso.
-      const review = classifyDestination(dest, await blockedDomains());
-      if (review === 'blocked') return Response.json({ error: 'blocked_destination' }, { status: 400, headers: noStore });
+      const extra = await blockedDomains();
+      const review = classifyDestination(dest, extra);
+      if (review === 'blocked' || (use === 'visita' && data.other_url && classifyDestination(data.other_url, extra) === 'blocked')) {
+        return Response.json({ error: 'blocked_destination' }, { status: 400, headers: noStore });
+      }
+      // Foto de la ficha: sin «photo» se conserva la actual; null la quita; una data URL la cambia.
+      if (use === 'visita' && body.photo === null) data.photo = null;
+      else if (use === 'visita' && body.photo) {
+        try {
+          data.photo = await uploadPhoto(parsePhoto(body.photo));
+        } catch (e) {
+          return Response.json({ error: e.code || 'photo_upload_failed' }, { status: e.code === 'photo_upload_failed' ? 502 : 400, headers: noStore });
+        }
+      }
       const saved = await updateCard(email, code, use, data, review);
       if (!saved) return Response.json({ error: 'not_found' }, { status: 404, headers: noStore });
       if (saved.review_status === 'pending') {
