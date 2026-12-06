@@ -76,3 +76,20 @@ test('pack profesional: visita en la 1.ª tarjeta y citas en la 2.ª', () => {
   assert.equal(o.cards[0].data.variant, 'pagina');
   assert.throws(() => buildOrder({ ...ZONE, product: 'pro2', quantity: 1, cards: [citas, visita] }), /invalid_use/);
 });
+
+test('kit por empleado: 5 o 10 tarjetas de reseñas, cada una con el nombre del empleado', () => {
+  const card = (staff) => ({ use: 'resenas', data: { google: 'https://g.page/r/x', staff } });
+  const five = ['Ana', 'Luis', 'Marta', 'Pablo', 'Sara'].map(card);
+  const o = buildOrder({ ...ZONE, product: 'equipo5', quantity: 1, cards: five });
+  assert.equal(o.amountTotal, 5900);
+  assert.deepEqual(o.cards.map((c) => c.data.staff), ['Ana', 'Luis', 'Marta', 'Pablo', 'Sara']);
+  assert.throws(() => buildOrder({ ...ZONE, product: 'equipo5', quantity: 1, cards: [...five.slice(0, 4), card('')] }), /missing_staff/);
+  assert.throws(() => buildOrder({ ...ZONE, product: 'equipo5', quantity: 1, cards: five.slice(0, 4) }), /invalid_cards/);
+  assert.throws(() => buildOrder({ ...ZONE, product: 'equipo5', quantity: 1, cards: [...five.slice(0, 4), wifi] }), /invalid_use/);
+  assert.equal(buildOrder({ ...ZONE, product: 'equipo10', quantity: 1, cards: [...five, ...five] }).amountTotal, 9900);
+});
+
+test('el nombre del empleado solo se guarda en el kit', () => {
+  const o = buildOrder({ ...ZONE, product: '1', quantity: 1, cards: [{ use: 'resenas', data: { google: 'https://g.page/r/x', staff: 'Ana' } }] });
+  assert.equal(o.cards[0].data.staff, undefined);
+});
