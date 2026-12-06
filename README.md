@@ -106,3 +106,16 @@ en Supabase y después desplegar. El código funciona sin ella (sin límites, si
 - **Webhook:** el pago se aplica también en los reintentos de Stripe (antes, si fallaba después de registrar el evento, el pedido se quedaba sin actualizar). Es seguro: cada estado solo avanza y el reembolso es idempotente.
 - **Encabezados:** CSP, HSTS con subdominios, `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` (pago permitido a Stripe). Página `404.html` propia (bilingüe).
 - **Variables nuevas en Vercel (opcionales):** `CONTACT_TO` (por defecto `contact@fonotap.com`) y `RATE_LIMIT_SALT` (cadena aleatoria para el hash de las IP).
+
+## Conversión (6 dic 2026)
+
+- **Plazos de envío:** «24 h» es siempre la salida. Cada vez que aparece va con la llegada (España: 2–5 días hábiles; Francia: unos 3).
+  Una tarjeta sola a España no lleva número de seguimiento, y así se dice en el pedido, en «Seguir mi pedido» y en la política de envíos.
+- **Seguir mi pedido:** el formulario que no hacía nada se sustituye por el acceso al espacio cliente (estado y número de seguimiento).
+- **Botones:** «Pedir tarjeta» (menú, barra fija) va a `pedido.html`; «Quiero la mía» va a `pedido.html?pack=1&uso=resenas`.
+- **Pedido:** si el producto llega en la URL (`?pack=`), el selector se contrae («Su tarjeta: … — Cambiar»).
+- **Portada:** «4 pasos» y «3 ventajas» fusionados en 3 pasos; en móvil, comparativa con las alternativas plegadas y blog compacto; pie a dos columnas.
+- **Analítica:** `js/analitica.js` carga Vercel Web Analytics (sin cookies) en todas las páginas y quita los parámetros de la URL
+  (salvo `utm_*`) antes de enviar la visita. Hay que **activar Web Analytics** en el proyecto de Vercel.
+  Eventos (solo planes Pro/Enterprise): `Continuar al pago`, `Pedido pagado`, `Mensaje de contacto`.
+  En el plan Hobby, la conversión se ve comparando las visitas a `/pedido.html` y a `/pedido-confirmado.html`.

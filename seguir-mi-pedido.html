@@ -24,17 +24,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=fe6f0ac3c9">
+<link rel="stylesheet" href="css/site.css?v=fb4bd17d7b">
+<script src="js/analitica.js?v=5fe86089bc" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://fonotap.com/"}, {"@type": "ListItem", "position": 2, "name": "Seguir mi pedido", "item": "https://fonotap.com/seguir-mi-pedido.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
-<div class="ft-promo"><span><b>Envío incluido</b> en todos los pedidos<span class="hide-sm"> · Enviadas en 24 h hábiles</span></span> <a href="precios.html">Ver precios</a></div>
+<div class="ft-promo"><span><b>Envío incluido</b> en todos los pedidos<span class="hide-sm"> · Salen en 24 h hábiles y llegan en 2–5 días</span></span> <a href="precios.html">Ver precios</a></div>
 <header class="site-header">
 <div class="wrap">
 <a class="logo" href="index.html" aria-label="Fonotap, inicio"><img class="light" src="img/logo.svg?v=42e750a83f" alt="Fonotap" width="134" height="28"><img class="dark" src="img/logo-reverse.svg?v=c3e5cc802e" alt="" width="134" height="28"></a>
 <nav class="nav" aria-label="Principal"><a href="tarjetas-resenas-google.html">Reseñas Google</a><a href="tarjetas-nfc.html">Tarjetas NFC</a><a href="precios.html">Precios</a><a href="como-funciona.html">Cómo funciona</a><a href="blog/index.html">Blog</a></nav>
-<div class="header-cta"><a class="lang" href="fr/suivre-ma-commande.html" hreflang="fr" lang="fr">FR</a><a class="ft-btn ft-btn-primary ft-btn-sm" href="precios.html">Pedir tarjeta</a>
+<div class="header-cta"><a class="lang" href="fr/suivre-ma-commande.html" hreflang="fr" lang="fr">FR</a><a class="ft-btn ft-btn-primary ft-btn-sm" href="pedido.html">Pedir tarjeta</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="mnav">Menú</button></div>
 </div>
 <nav id="mnav" class="mobile-nav" aria-label="Móvil"><a href="tarjetas-resenas-google.html">Reseñas Google</a><a href="tarjetas-nfc.html">Tarjetas NFC</a><a href="precios.html">Precios</a><a href="como-funciona.html">Cómo funciona</a><a href="blog/index.html">Blog</a></nav>
@@ -44,21 +45,25 @@
 <article class="section"><div class="wrap"><div class="article legal-page">
 <p class="ft-eyebrow">Fonotap · Cyrano SAS</p>
 <h1>Seguir mi pedido</h1>
-<p class="ft-lead">Los pedidos realizados antes de las 14:00 salen el mismo día hábil. El número de seguimiento figura en el email de envío.</p>
-<p class="note">En su <a href="mi-cuenta.html">espacio cliente</a> ve el estado de todos sus pedidos y el número de seguimiento, y cambia adónde llevan sus tarjetas. Se entra con el email del pedido, sin contraseña.</p>
+<p class="ft-lead">Los pedidos pagados antes de las 14:00 de un día hábil salen ese mismo día. A España llegan en 2–5 días hábiles; a Francia, en unos 3.</p>
 <p class="updated">Última actualización: 5 de diciembre de 2026</p>
 
-<form class="track" id="track" novalidate>
-<label>Número de pedido<input name="order" required autocomplete="off" placeholder="FT-1234"></label>
-<label>Email usado en el pedido<input name="email" type="email" required autocomplete="email"></label>
-<button class="ft-btn ft-btn-primary" type="submit">Ver mi pedido</button>
-<p class="track-msg" id="track-msg" role="status" hidden></p>
-</form>
+<div class="card" style="margin:24px 0">
+<h2 style="margin-top:0">Vea el estado de su pedido</h2>
+<p>En su espacio cliente aparecen todos sus pedidos: en preparación, enviado y, si el envío lo lleva, el número de seguimiento. Se entra con el email del pedido: le mandamos un enlace, sin contraseña.</p>
+<p style="margin-top:16px"><a class="ft-btn ft-btn-primary" href="mi-cuenta.html">Entrar en mi espacio cliente</a></p>
+</div>
 
-<h2>Dónde encontrar el seguimiento</h2>
+<h2>¿Lleva número de seguimiento?</h2>
+<ul>
+<li><b>Packs y todos los envíos a Francia:</b> sí. Va en el email «Su pedido de Fonotap está en camino» y en su espacio cliente.</li>
+<li><b>Una tarjeta sola a España:</b> no. Viaja por carta internacional, sin número de seguimiento, y llega en 2–5 días hábiles. Su espacio cliente indica cuándo ya ha salido.</li>
+</ul>
+
+<h2>Dónde consultar el número de seguimiento</h2>
 <ol>
-<li>Abra el email «Su pedido de Fonotap está en camino». Incluye el número de seguimiento de La Poste, salvo en el caso de una sola tarjeta enviada a España por carta internacional (sin seguimiento; vea la <a href="politica-de-envios.html">política de envíos</a>).</li>
-<li>Introduzca ese número en <a href="https://www.laposte.fr/outils/suivre-vos-envois" rel="noopener">laposte.fr – Suivre vos envois</a>.</li>
+<li>Cópielo del email de envío o de su espacio cliente.</li>
+<li>Introdúzcalo en <a href="https://www.laposte.fr/outils/suivre-vos-envois" rel="noopener">laposte.fr – Suivre vos envois</a>.</li>
 </ol>
 
 <h2>¿No ha llegado su tarjeta?</h2>
@@ -69,7 +74,7 @@
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
-<div><img src="img/logo.svg?v=42e750a83f" alt="Fonotap" width="124" height="26" class="light-only"><p style="color:var(--ink-muted);margin-top:12px">Un toque y listo.<br>Tarjetas NFC + QR configuradas, probadas y enviadas en 24 h hábiles.</p></div>
+<div><img src="img/logo.svg?v=42e750a83f" alt="Fonotap" width="124" height="26" class="light-only"><p style="color:var(--ink-muted);margin-top:12px">Un toque y listo.<br>Tarjetas NFC + QR configuradas y probadas. Salen en 24 h hábiles y llegan en 2–5 días hábiles.</p></div>
 <div><h3>Productos</h3><ul><li><a href="tarjetas-resenas-google.html">Tarjeta de reseñas Google</a></li><li><a href="tarjetas-nfc.html#visita">Tarjeta de visita NFC</a></li><li><a href="tarjetas-nfc.html#wifi">Tarjeta Wi‑Fi sin clave</a></li><li><a href="tarjetas-nfc.html#whatsapp">Tarjeta WhatsApp</a></li><li><a href="tarjetas-nfc.html#citas">Tarjeta de citas</a></li><li><a href="tarjetas-nfc.html#personalizada">Tarjeta personalizada</a></li><li><a href="tarjetas-nfc.html#eventos">Tarjetas para eventos</a></li><li><a href="precios.html">Precios y packs</a></li></ul></div>
 <div><h3>Para cada negocio</h3><ul><li><a href="para-restaurantes.html">Restaurantes y cafés</a></li><li><a href="para-peluquerias.html">Peluquerías y estética</a></li><li><a href="precios.html#equipo">Cadenas y equipos</a></li></ul></div>
 <div><h3>Ayuda</h3><ul><li><a href="como-funciona.html">Cómo funciona</a></li><li><a href="como-funciona.html#faq">Preguntas frecuentes</a></li><li><a href="cambiar-datos-tarjeta-contacto.html">Cambiar los datos de una tarjeta</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
@@ -81,11 +86,6 @@
 <script>
 const b=document.querySelector('.menu-btn'),m=document.getElementById('mnav');
 b&&b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-</script>
-<script>
-{const f=document.getElementById('track');const m=document.getElementById('track-msg');
-f&&f.addEventListener('submit',e=>{e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}
-m.hidden=false;m.textContent="El seguimiento en línea llegará pronto. Mientras tanto, el número de seguimiento de La Poste está en el email de envío; para cualquier duda, escríbanos con su número de pedido.";});}
 </script>
 </body>
 </html>

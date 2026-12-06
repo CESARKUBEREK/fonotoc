@@ -27,6 +27,7 @@
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       if (!res.ok) throw new Error(res.status === 429 ? 'many' : 'error');
+      window.fonotapEvent?.('Mensaje de contacto', { asunto: body.asunto, idioma: lang });
       form.hidden = true;
       sent.hidden = false;
       sent.focus();

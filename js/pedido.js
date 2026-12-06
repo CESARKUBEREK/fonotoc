@@ -104,6 +104,26 @@
   const initialUse = params.get('uso');
   form.elements.product.value = initial;
 
+  // Si el producto llega elegido desde otra página (?pack=…), no se vuelven a enseñar las 11 opciones:
+  // se muestra «Su tarjeta: Una tarjeta · 19,90 € — Cambiar» y el pedido empieza en «Qué debe abrir».
+  const picker = root.querySelector('[data-picker]');
+  const chosen = root.querySelector('[data-chosen]');
+  function showChosen() {
+    const opt = form.querySelector(`input[name=product][value="${form.elements.product.value}"]`)?.closest('label');
+    chosen.querySelector('[data-chosen-name]').textContent = opt?.querySelector('b')?.textContent || '';
+    chosen.querySelector('[data-chosen-price]').textContent = opt?.querySelector('strong')?.textContent || '';
+  }
+  if (picker && chosen && params.has('pack') && P[params.get('pack') === 'eventos' ? 'eventos10' : params.get('pack')]) {
+    picker.hidden = true;
+    chosen.hidden = false;
+    showChosen();
+    chosen.querySelector('[data-change]').addEventListener('click', () => {
+      picker.hidden = false;
+      chosen.hidden = true;
+      form.querySelector('input[name=product]:checked')?.focus();
+    });
+  }
+
   function fieldNode(cardIdx, use, [name, type, required, optionsKey]) {
     const [label, hint] = T.fields[name];
     const id = `c${cardIdx}-${use}-${name}`;
@@ -184,6 +204,7 @@
     if (outOfZone(form.elements.country.value, form.elements.postalCode.value)) {
       errorBox.textContent = T.errors.zone; errorBox.hidden = false; form.elements.postalCode.focus(); return;
     }
+    window.fonotapEvent?.('Continuar al pago', { producto: form.elements.product.value, idioma: lang });
     payBtn.disabled = true; payBtn.textContent = T.paying;
     try {
       const cfg = await fetch('/api/config', { cache: 'no-store' }).then((r) => r.json());
