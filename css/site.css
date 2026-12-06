@@ -404,3 +404,23 @@ mark.todo{background:var(--sol);color:var(--ink);padding:0 4px;border-radius:4px
 /* Las columnas de la rejilla no deben crecer más que la pantalla por un <select> con opciones largas. */
 .grid-2>*{min-width:0}
 .form select{max-width:100%;min-width:0;text-overflow:ellipsis}
+/* Pedido: producto ya elegido desde otra página (?pack=…): el selector se contrae. */
+.order-chosen{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:14px 16px;border:1px solid var(--toc);border-radius:var(--radius-md);background:var(--surface-raised)}
+.order-chosen p{margin:0;display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline}
+.order-chosen-step{flex-basis:100%;font:600 13px/18px var(--font-sans);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-muted)}
+.order-chosen .ft-btn-link{background:none;border:0;color:var(--toc-text);text-decoration:underline;cursor:pointer;font-family:inherit;flex:none;font-weight:600;font-size:15px;padding:10px 4px;min-height:44px}
+.order-chosen[hidden],[data-picker][hidden]{display:none}
+/* Portada: 3 pasos en vez de 4; comparativa y blog más cortos en móvil. */
+@media (min-width:900px){.ft-steps-3{grid-template-columns:repeat(3,1fr)}}
+details.cmp-card summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.cmp-card summary::-webkit-details-marker{display:none}
+details.cmp-card summary::after{content:"+";font:600 22px/1 var(--font-sans);color:var(--ink-muted)}
+details.cmp-card[open] summary::after{content:"–"}
+details.cmp-card summary h3{margin:0!important}
+details.cmp-card[open] summary{margin-bottom:var(--space-3)}
+@media (max-width:640px){
+  .posts-compact{gap:var(--space-3)}
+  .posts-compact .post-thumb,.posts-compact .post-body>p:not(.post-meta){display:none}
+  .posts-compact .post-body{padding:var(--space-4)}
+}
+@media (max-width:640px){.footer-grid{grid-template-columns:1fr 1fr!important;gap:var(--space-6) var(--space-4)}.footer-grid>div:first-child{grid-column:1/-1}.site-footer li{margin-bottom:6px}}

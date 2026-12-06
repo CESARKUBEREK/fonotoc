@@ -7,7 +7,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-6sgDuYIo4iKp7DfNeEKQepSjyxRZKOeO8in/T+l3V1I=' 'sha256-oE3IDFE9uRnUUIDaur2QrA3QHmtnlqbsRZXLzNhSlaM=' 'sha256-rhoGno5sKgDPuyzTQ+0Zym2q36XgupwomsLFogeExo0=' https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.stripe.com https://*.supabase.co; media-src 'self'; connect-src 'self' https://api.stripe.com https://*.stripe.com https://*.js.stripe.com; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://*.stripe.com https://*.paypal.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-6sgDuYIo4iKp7DfNeEKQepSjyxRZKOeO8in/T+l3V1I=' https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.stripe.com https://*.supabase.co; media-src 'self'; connect-src 'self' https://api.stripe.com https://*.stripe.com https://*.js.stripe.com; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://*.stripe.com https://*.paypal.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",

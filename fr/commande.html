@@ -24,20 +24,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=fe6f0ac3c9">
+<link rel="stylesheet" href="../css/site.css?v=fb4bd17d7b">
+<script src="../js/analitica.js?v=5fe86089bc" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://fonotap.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Commande", "item": "https://fonotap.com/fr/commande.html"}]}</script>
 <script src="https://js.stripe.com/endive/stripe.js"></script>
 <script src="../js/catalogo.js?v=ca89395a98" defer></script>
-<script src="../js/pedido.js?v=d3c89d3905" defer></script>
+<script src="../js/pedido.js?v=6f5c08a664" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<div class="ft-promo"><span><b>Livraison incluse</b> dans toutes les commandes<span class="hide-sm"> · Expédiées sous 24 h ouvrées</span></span> <a href="tarifs.html">Voir les prix</a></div>
+<div class="ft-promo"><span><b>Livraison incluse</b> dans toutes les commandes<span class="hide-sm"> · Expédiées sous 24 h ouvrées, livrées en 3 jours environ</span></span> <a href="tarifs.html">Voir les prix</a></div>
 <header class="site-header">
 <div class="wrap">
 <a class="logo" href="index.html" aria-label="Fonotap, accueil"><img class="light" src="../img/logo.svg?v=42e750a83f" alt="Fonotap" width="134" height="28"><img class="dark" src="../img/logo-reverse.svg?v=c3e5cc802e" alt="" width="134" height="28"></a>
 <nav class="nav" aria-label="Navigation principale"><a href="cartes-avis-google.html">Avis Google</a><a href="cartes-nfc.html">Cartes NFC</a><a href="tarifs.html">Tarifs</a><a href="comment-ca-marche.html">Comment ça marche</a></nav>
-<div class="header-cta"><a class="lang" href="../pedido.html" hreflang="es" lang="es">ES</a><a class="ft-btn ft-btn-primary ft-btn-sm" href="tarifs.html">Commander</a>
+<div class="header-cta"><a class="lang" href="../pedido.html" hreflang="es" lang="es">ES</a><a class="ft-btn ft-btn-primary ft-btn-sm" href="commande.html">Commander</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </div>
 <nav id="mnav" class="mobile-nav" aria-label="Navigation mobile"><a href="cartes-avis-google.html">Avis Google</a><a href="cartes-nfc.html">Cartes NFC</a><a href="tarifs.html">Tarifs</a><a href="comment-ca-marche.html">Comment ça marche</a></nav>
@@ -46,11 +47,14 @@
 <main id="main">
 
 <section class="section" id="pedido"><div class="wrap">
-<div class="section-head"><p class="ft-eyebrow">Commande</p><h1 class="ft-h1">Votre commande, en deux minutes</h1><p class="ft-lead">Choisissez la carte, dites-nous ce qu’elle doit ouvrir et payez ici même. Nous l’encodons, la testons et l’expédions sous 24 h ouvrées, livraison incluse.</p></div>
+<div class="section-head"><p class="ft-eyebrow">Commande</p><h1 class="ft-h1">Votre commande, en deux minutes</h1><p class="ft-lead">Choisissez la carte, dites-nous ce qu’elle doit ouvrir et payez ici même. Nous l’encodons et la testons ; elle part sous 24 h ouvrées et arrive en 3 jours ouvrés environ, livraison incluse.</p></div>
 <div class="order-grid">
 <form class="form order-form" id="order-form-id" novalidate>
+<div class="order-chosen" data-chosen hidden><p><span class="order-chosen-step">1. Votre carte</span><b data-chosen-name></b> · <span data-chosen-price></span></p><button class="ft-btn-link" type="button" data-change>Changer</button></div>
+<div data-picker>
 <h2 class="ft-h3">1. Choisissez votre carte</h2>
 <div class="order-group"><h3>Pour vos clients</h3><label class="order-opt"><input type="radio" name="product" value="1"><span><b>Une carte</b><small>Avis, Wi‑Fi, WhatsApp, réservations, réseaux ou pourboires</small></span><strong>19,90 €</strong></label><label class="order-opt"><input type="radio" name="product" value="3"><span><b>Lot comptoir</b><small>3 cartes + support en acrylique</small></span><strong>34,90 €</strong></label></div><div class="order-group"><h3>Pour les professionnels</h3><label class="order-opt"><input type="radio" name="product" value="visita"><span><b>Carte de visite avec page</b><small>Fiche avec vos coordonnées, WhatsApp et réseaux ; coordonnées modifiables</small></span><strong>24,90 €</strong></label><label class="order-opt"><input type="radio" name="product" value="visita-chip"><span><b>Carte de visite « contact dans la puce »</b><small>Fonctionne sans internet</small></span><strong>24,90 €</strong></label><label class="order-opt"><input type="radio" name="product" value="citas"><span><b>Carte de rendez-vous</b><small>Avec votre nom et votre spécialité</small></span><strong>24,90 €</strong></label><label class="order-opt"><input type="radio" name="product" value="pro2"><span><b>Lot professionnel : visite + rendez-vous</b><small>Les deux cartes, avec 9,90 € d’économie</small></span><strong>39,90 €</strong></label></div><div class="order-group"><h3>Personnalisées</h3><label class="order-opt"><input type="radio" name="product" value="perso1"><span><b>Carte personnalisée</b><small>À votre logo et à vos couleurs ; la carte de visite avec votre photo</small></span><strong>34,90 €</strong></label><label class="order-opt"><input type="radio" name="product" value="perso3"><span><b>Lot de 3 personnalisées</b><small>Avec support en acrylique</small></span><strong>79,90 €</strong></label></div><div class="order-group"><h3>Événements</h3><label class="order-opt"><input type="radio" name="product" value="eventos10"><span><b>Lot de 10</b></span><strong>59 €</strong></label><label class="order-opt"><input type="radio" name="product" value="eventos25"><span><b>Lot de 25</b></span><strong>119 €</strong></label><label class="order-opt"><input type="radio" name="product" value="eventos50"><span><b>Lot de 50</b></span><strong>199 €</strong></label></div>
+</div>
 <h2 class="ft-h3">2. Ce qu’elle doit ouvrir</h2>
 <div data-cards></div>
 <p class="note" data-custom-note hidden>Après le paiement, nous vous enverrons la maquette par e-mail. Pour le logo, répondez à cet e-mail avec un SVG, PDF ou PNG de bonne qualité. Nous imprimons seulement après votre validation.</p>
@@ -58,7 +62,7 @@
 <label>Commerce (facultatif)<input name="business" autocomplete="organization" maxlength="300"></label>
 <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="300"><small class="ft-hint">Pour vous envoyer la confirmation et le suivi.</small></label>
 <label>Pays de livraison<select name="country" required autocomplete="shipping country"><option value="FR" selected>France (métropolitaine)</option><option value="ES">Espagne (péninsule et Baléares)</option></select></label>
-<label>Code postal de livraison<input name="postalCode" inputmode="numeric" pattern="[0-9]{5}" minlength="5" maxlength="5" required autocomplete="shipping postal-code"><small class="ft-hint">Nous ne livrons pas l’outre-mer, les Canaries, Ceuta ni Melilla. L’adresse complète est demandée au paiement.</small></label>
+<label>Code postal de livraison<input name="postalCode" inputmode="numeric" pattern="[0-9]{5}" minlength="5" maxlength="5" required autocomplete="shipping postal-code"><small class="ft-hint">Nous ne livrons pas l’outre-mer, les Canaries, Ceuta ni Melilla. L’adresse complète est demandée au paiement.</small><small class="ft-hint">Délai après l’expédition : 3 jours ouvrés environ en France, avec suivi ; 2 à 5 jours ouvrés en Espagne (une carte seule part en lettre sans suivi, les lots avec suivi).</small></label>
 <label>Quantité<input name="quantity" type="number" min="1" max="10" value="1" inputmode="numeric"><small class="ft-hint">Exemplaires identiques à celle configurée.</small></label>
 </form>
 <aside class="order-summary card" aria-live="polite">
@@ -80,7 +84,7 @@
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
-<div><img src="../img/logo.svg?v=42e750a83f" alt="Fonotap" width="124" height="26" class="light-only"><p style="color:var(--ink-muted);margin-top:12px">Un tap et c'est fait.<br>Cartes NFC + QR configurées, testées et expédiées sous 24 h ouvrées.</p></div>
+<div><img src="../img/logo.svg?v=42e750a83f" alt="Fonotap" width="124" height="26" class="light-only"><p style="color:var(--ink-muted);margin-top:12px">Un tap et c'est fait.<br>Cartes NFC + QR configurées et testées. Expédiées sous 24 h ouvrées, livrées en 3 jours ouvrés environ.</p></div>
 <div><h3>Produits</h3><ul><li><a href="cartes-avis-google.html">Carte avis Google</a></li><li><a href="cartes-nfc.html#visite">Carte de visite NFC</a></li><li><a href="cartes-nfc.html#wifi">Carte Wi‑Fi sans mot de passe</a></li><li><a href="cartes-nfc.html#whatsapp">Carte WhatsApp</a></li><li><a href="cartes-nfc.html#rendez-vous">Carte de rendez-vous</a></li><li><a href="cartes-nfc.html#personnalisee">Carte personnalisée</a></li><li><a href="cartes-nfc.html#evenements">Cartes pour événements</a></li><li><a href="tarifs.html">Tarifs et packs</a></li></ul></div>
 <div><h3>Par métier</h3><ul><li><a href="restaurants.html">Restaurants et cafés</a></li><li><a href="coiffeurs-instituts.html">Coiffeurs et instituts</a></li><li><a href="tarifs.html#equipe">Chaînes et équipes</a></li></ul></div>
 <div><h3>Aide</h3><ul><li><a href="comment-ca-marche.html">Comment ça marche</a></li><li><a href="comment-ca-marche.html#faq">Questions fréquentes</a></li><li><a href="modifier-carte-contact.html">Modifier une carte</a></li><li><a href="contact.html">Contact</a></li></ul></div>

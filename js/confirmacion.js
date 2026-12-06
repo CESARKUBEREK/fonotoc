@@ -30,6 +30,14 @@
       root.querySelector('[data-number]').textContent = o.number || '';
       if (o.status === 'paid') {
         set('paid');
+        // Analítica: una sola vez por pago (aunque se recargue la página).
+        try {
+          const key = 'ft-pagado-' + id.slice(-12);
+          if (!sessionStorage.getItem(key)) {
+            sessionStorage.setItem(key, '1');
+            window.fonotapEvent?.('Pedido pagado', { producto: o.product || '', idioma: fr ? 'fr' : 'es' });
+          }
+        } catch { window.fonotapEvent?.('Pedido pagado', { producto: o.product || '', idioma: fr ? 'fr' : 'es' }); }
         root.querySelector('[data-steps]').hidden = false;
         root.querySelector('[data-custom]').hidden = !custom.includes(o.product);
       } else if (o.status === 'processing' || o.status === 'pending') {
