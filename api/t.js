@@ -2,6 +2,8 @@
 // Redirige al destino actual, o muestra la ficha de la tarjeta de visita.
 // ?vcf=1 descarga el contacto de la tarjeta de visita.
 // ?denunciar=1 muestra el formulario para denunciar la tarjeta (lo recibe /api/report).
+// POST /t/<código>: intercambio de contacto. Quien abre la ficha envía sus datos al dueño
+// (lib/intercambio.js); el formulario usa autocomplete para que el teléfono los rellene solo.
 // Destinos: los dominios de confianza redirigen directamente; los nuevos, pendientes de revisión,
 // pasan por una página intermedia que enseña el dominio; los bloqueados no redirigen
 // (ver lib/destinos-control.js).
@@ -10,6 +12,11 @@ import { destinationFor, vcard, safeUrl, personName, socialLinks } from '../lib/
 import { photoForVcard } from '../lib/fotos.js';
 import { classifyDestination, hostOf } from '../lib/destinos-control.js';
 import { scanContext } from '../lib/pro.js';
+import { createExchange, markExchangeEmailed } from '../lib/db.js';
+import { parseExchange, recipient, exchangeEmail } from '../lib/intercambio.js';
+import { sendEmail } from '../lib/email.js';
+import { sameOrigin } from '../lib/auth.js';
+import { allow, ipHash } from '../lib/ratelimit.js';
 
 const T = {
   es: {
@@ -24,6 +31,26 @@ const T = {
     reportText: 'Díganos qué ocurre. Revisamos cada denuncia y, si hace falta, desactivamos la tarjeta.',
     reasons: { fraude: 'Fraude o suplantación (phishing)', contenido: 'Contenido inapropiado o ilegal', no_funciona: 'El enlace no funciona', otro: 'Otro motivo' },
     reason: 'Motivo', message: 'Detalles (opcional)', yourEmail: 'Su email (opcional, por si necesitamos más datos)', send: 'Enviar la denuncia',
+    ex: {
+      button: 'Enviar mis datos', title: (n) => n ? `Enviar sus datos a ${n}` : 'Enviar sus datos',
+      lead: 'Su teléfono puede rellenarlos solo: toque el primer campo y elija «Autorrellenar».',
+      first_name: 'Nombre', last_name: 'Apellido', email: 'Email', phone: 'Teléfono', company: 'Empresa (opcional)', role: 'Puesto (opcional)', message: 'Mensaje (opcional)',
+      either: 'Email o teléfono: al menos uno.',
+      consent: (n) => `Acepto que Fonotap envíe estos datos a ${n || 'el dueño de esta tarjeta'} y los guarde 12 meses solo para entregárselos.`,
+      privacy: 'Privacidad', send: 'Enviar mis datos',
+      sent: (n) => [`Datos enviados`, `${n || 'El dueño de la tarjeta'} ha recibido sus datos por email.`],
+      saveToo: 'Guardar su contacto', back: 'Volver a la tarjeta',
+      errors: {
+        consent: ['Falta su consentimiento', 'Marque la casilla para poder enviar sus datos.'],
+        name: ['Falta su nombre', 'Escriba al menos su nombre.'],
+        contact: ['Falta un email o un teléfono', 'Indique un email o un teléfono válido para que puedan contactarle.'],
+        bot: ['No se ha podido enviar', 'Inténtelo de nuevo.'],
+        many: ['Demasiados envíos', 'Espere un rato antes de volver a intentarlo.'],
+        limit: ['No se ha podido enviar', 'Esta tarjeta ha recibido muchos contactos hoy. Inténtelo mañana.'],
+        off: ['No disponible', 'Esta tarjeta no recibe datos de contacto.'],
+        fail: ['No se ha podido enviar', 'Inténtelo de nuevo más tarde.'],
+      },
+    },
   },
   fr: {
     missing: ['Cette carte n’est pas encore active', 'Si vous venez de la recevoir, cela peut prendre quelques minutes. Sinon, écrivez-nous à contact@fonotap.com.'],
@@ -37,6 +64,26 @@ const T = {
     reportText: 'Dites-nous ce qui ne va pas. Nous examinons chaque signalement et, si besoin, nous désactivons la carte.',
     reasons: { fraude: 'Fraude ou usurpation (phishing)', contenido: 'Contenu inapproprié ou illégal', no_funciona: 'Le lien ne fonctionne pas', otro: 'Autre motif' },
     reason: 'Motif', message: 'Détails (facultatif)', yourEmail: 'Votre e-mail (facultatif, si nous avons besoin de précisions)', send: 'Envoyer le signalement',
+    ex: {
+      button: 'Envoyer mes coordonnées', title: (n) => n ? `Envoyer vos coordonnées à ${n}` : 'Envoyer vos coordonnées',
+      lead: 'Votre téléphone peut les remplir pour vous : touchez le premier champ et choisissez « Remplissage automatique ».',
+      first_name: 'Prénom', last_name: 'Nom', email: 'E-mail', phone: 'Téléphone', company: 'Entreprise (facultatif)', role: 'Poste (facultatif)', message: 'Message (facultatif)',
+      either: 'E-mail ou téléphone : au moins l’un des deux.',
+      consent: (n) => `J’accepte que Fonotap transmette ces données à ${n || 'la personne titulaire de cette carte'} et les conserve 12 mois uniquement pour les lui remettre.`,
+      privacy: 'Confidentialité', send: 'Envoyer mes coordonnées',
+      sent: (n) => ['Coordonnées envoyées', `${n || 'La personne titulaire de la carte'} a reçu vos coordonnées par e-mail.`],
+      saveToo: 'Enregistrer son contact', back: 'Retour à la carte',
+      errors: {
+        consent: ['Consentement manquant', 'Cochez la case pour pouvoir envoyer vos coordonnées.'],
+        name: ['Nom manquant', 'Indiquez au moins votre prénom.'],
+        contact: ['E-mail ou téléphone manquant', 'Indiquez un e-mail ou un téléphone valide pour que l’on puisse vous recontacter.'],
+        bot: ['Envoi impossible', 'Veuillez réessayer.'],
+        many: ['Trop d’envois', 'Patientez un moment avant de réessayer.'],
+        limit: ['Envoi impossible', 'Cette carte a reçu beaucoup de contacts aujourd’hui. Réessayez demain.'],
+        off: ['Indisponible', 'Cette carte ne reçoit pas de coordonnées.'],
+        fail: ['Envoi impossible', 'Réessayez plus tard.'],
+      },
+    },
   },
 };
 
@@ -109,6 +156,28 @@ const ICON = {
 const icon = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const short = (u) => String(u).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
+// Formulario de intercambio de contacto. Los atributos autocomplete permiten que iPhone y Android
+// rellenen los campos con la ficha del propio usuario (la tarjeta «Yo» / el perfil de Autocompletar).
+// «website» es un campo trampa para robots: invisible para las personas y fuera del orden de tabulación.
+export function exchangeForm(lang, code, d) {
+  const t = T[lang].ex;
+  const who = personName(d).first || d.company || '';
+  const input = (name, type, ac, extra = '') => `<label>${esc(t[name])}<input name="${name}" type="${type}" autocomplete="${ac}"${extra}></label>`;
+  return `<section class="ex" id="intercambio"><h2>${esc(t.title(who))}</h2><p class="ex-lead">${esc(t.lead)}</p>
+<form method="post" action="/t/${code}" autocomplete="on"><input type="hidden" name="lang" value="${lang}">
+<div class="ex-2">${input('first_name', 'text', 'given-name', ' maxlength="80" required')}${input('last_name', 'text', 'family-name', ' maxlength="80"')}</div>
+${input('email', 'email', 'email', ' maxlength="200" inputmode="email" autocapitalize="off" spellcheck="false"')}
+${input('phone', 'tel', 'tel', ' maxlength="40" inputmode="tel"')}
+<p class="ex-hint">${esc(t.either)}</p>
+<div class="ex-2">${input('company', 'text', 'organization', ' maxlength="120"')}${input('role', 'text', 'organization-title', ' maxlength="120"')}</div>
+<label>${esc(t.message)}<textarea name="message" rows="3" maxlength="500" autocomplete="off"></textarea></label>
+<label class="ex-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<label class="ex-ok"><input type="checkbox" name="consent" value="si" required><span>${esc(t.consent(personName(d).full || d.company))} <a href="https://fonotap.com/${lang === 'fr' ? 'fr/politique-de-confidentialite.html' : 'politica-de-privacidad.html'}#intercambio" target="_blank" rel="noopener">${esc(t.privacy)}</a></span></label>
+<button type="submit">${esc(t.send)}</button></form></section>`;
+}
+
+export const exchangeEnabled = (d) => d.exchange !== 'no';
+
 // Ficha de la tarjeta de visita. Sin JavaScript (la CSP del sitio no permite scripts en línea):
 // el idioma se cambia con ?lang= y el contacto se descarga del servidor con ?vcf=1.
 function contactPage(lang, code, d) {
@@ -140,6 +209,7 @@ function contactPage(lang, code, d) {
   const social = socialLinks(d).map(([kind, name, show, url]) => row(kind, name, show, url, true));
   const booking = safeUrl(d.booking_url);
   const bookingHost = booking ? new URL(booking).hostname.replace(/^www\./, '') : '';
+  const exchange = exchangeEnabled(d);
   if (booking) quick.push(`<a href="${esc(booking)}" rel="noopener" target="_blank">${icon('cal')}${esc(t.booking)}</a>`);
   const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
@@ -190,6 +260,23 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;margin:32px
 .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 65%,transparent);display:flex;justify-content:center}
 .save{width:100%;max-width:400px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:var(--tap);color:#fff;font-size:17px;font-weight:700;min-height:56px;box-shadow:0 10px 24px rgba(213,58,31,.35)}
 .save svg{width:21px;height:21px}
+.bar.two{gap:10px}.bar.two .save{flex:1.25}
+.give{flex:1;max-width:220px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);font-size:15px;font-weight:700;min-height:56px;text-align:center;line-height:1.15;padding:0 12px}
+.give svg{flex:none;width:19px;height:19px;color:var(--tap)}
+.ex{margin:10px 20px 0;padding:20px 18px;background:var(--card);border:1px solid var(--line);border-radius:22px;scroll-margin-top:16px}
+.ex h2{margin:0 0 4px;font-size:19px;letter-spacing:-.01em}
+.ex-lead,.ex-hint{margin:0;color:var(--mute);font-size:14px;line-height:1.4}
+.ex form{display:grid;gap:12px;margin-top:16px}
+.ex-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex label{display:grid;gap:5px;font-size:14px;font-weight:500}
+.ex input,.ex textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:100%}
+.ex input:focus,.ex textarea:focus{border-color:var(--tap);outline:none}
+.ex .ex-hint{margin-top:-6px;font-size:13px}
+.ex .ex-ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;line-height:1.4;color:var(--mute)}
+.ex .ex-ok input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--tap)}
+.ex .ex-ok a{text-decoration:underline}
+.ex-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ex button{font:inherit;font-weight:700;font-size:16px;min-height:52px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 </style></head><body><main>
 <header class="hero">
 <nav class="lang" aria-label="Idioma / Langue">${lang === 'es' ? '<span aria-current="true">ES</span>' : `<a href="/t/${code}?lang=es" hreflang="es">ES</a>`}${lang === 'fr' ? '<span aria-current="true">FR</span>' : `<a href="/t/${code}?lang=fr" hreflang="fr">FR</a>`}</nav>
@@ -203,10 +290,11 @@ ${quick.length ? `<nav class="quick" aria-label="${esc(t.save)}">${quick.join(''
 ${contact.length ? `<section class="list">${contact.join('')}</section>` : ''}
 ${social.length ? `<h2>${esc(t.social)}</h2><section class="list">${social.join('')}</section>` : ''}
 ${booking ? `<h2>${esc(t.booking)}</h2><a class="book" href="${esc(booking)}" rel="noopener" target="_blank">${icon('cal')}<span class="tx"><b>${esc(t.book)}</b><small>${esc(bookingHost)}</small></span>${icon('chev', 'chev')}</a>` : ''}
+${exchange ? exchangeForm(lang, code, d) : ''}
 <footer><span>${esc(t.madeWith)}</span><a href="https://fonotap.com/${lang === 'fr' ? 'fr/' : ''}">${LOGO}</a>
 <a class="report" href="/t/${code}?denunciar=1&amp;lang=${lang}">${esc(t.report)}</a></footer>
 </main>
-<div class="bar"><a class="save" href="/t/${code}?vcf=1" download>${icon('save')}<span>${esc(t.save)}</span></a></div>
+<div class="bar${exchange ? ' two' : ''}"><a class="save" href="/t/${code}?vcf=1" download>${icon('save')}<span>${esc(t.save)}</span></a>${exchange ? `<a class="give" href="#intercambio">${icon('email')}<span>${esc(t.ex.button)}</span></a>` : ''}</div>
 </body></html>`;
   return new Response(html, { status: 200, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } });
 }
@@ -232,12 +320,60 @@ export function reportPage(lang, code) {
 <button type="submit">${esc(t.send)}</button></form></div>`);
 }
 
+// Respuesta al formulario de intercambio: tarjeta con un mensaje y botones.
+function exchangeAnswer(lang, code, [title, text], status, buttons) {
+  const r = page(lang, title, `<div class="card"><h1>${esc(title)}</h1><p>${esc(text)}</p><div class="btns">${buttons}</div></div>`, code);
+  return new Response(r.body, { status, headers: r.headers });
+}
+
+// POST /t/<código>: guarda los datos, los envía por email al dueño (con el .vcf adjunto) y confirma.
+// No cuenta como lectura de la tarjeta. Si el email falla, los datos quedan guardados
+// (fonotap.contact_exchanges con emailed = false) para reenviarlos a mano.
+export async function handleExchange(request, code, deps = {}) {
+  const db = { createExchange, markExchangeEmailed, sendEmail, allow, ipHash, ...deps };
+  let body = {};
+  try { body = Object.fromEntries(new URLSearchParams(await request.text())); } catch { body = {}; }
+  const lang = body.lang === 'fr' ? 'fr' : 'es';
+  const t = T[lang].ex;
+  const back = `<a href="/t/${code}?lang=${lang}#intercambio">${esc(t.back)}</a>`;
+  const fail = (key, status) => exchangeAnswer(lang, code, t.errors[key], status, back);
+  if (!sameOrigin(request)) return fail('fail', 403);
+  const { data, error } = parseExchange(body);
+  if (error === 'bot') return fail('bot', 400);
+  if (error) return fail(error, 422);
+  if (!(await db.allow(request, 'exchange'))) return fail('many', 429);
+  let card;
+  try {
+    card = await db.createExchange(code, data, await db.ipHash(request));
+  } catch (e) {
+    console.error('exchange_failed', e.message);
+    return fail('fail', 502);
+  }
+  if (!card) return fail('off', 404);
+  if (card.error === 'limit') return fail('limit', 429);
+  const to = recipient(card);
+  const owner = card.first_name || card.name || card.company || '';
+  if (to) {
+    try {
+      await db.sendEmail({ to, ...exchangeEmail(card.lang, data) });
+      await db.markExchangeEmailed(card.id);
+    } catch (e) {
+      console.error('exchange_email_failed', card.id, e.message);
+    }
+  } else {
+    console.error('exchange_no_recipient', card.id);
+  }
+  return exchangeAnswer(lang, code, t.sent(owner), 200,
+    `<a class="main" href="/t/${code}?vcf=1" download>${esc(t.saveToo)}</a>${back.replace('#intercambio', '')}`);
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
     const code = (url.searchParams.get('code') || '').toLowerCase();
     const guess = /^fr\b/i.test(request.headers.get('accept-language') || '') ? 'fr' : 'es';
     if (!/^[a-z2-9]{8}$/.test(code)) return message(guess, T[guess].missing, 404);
+    if (request.method === 'POST') return handleExchange(request, code);
     let card;
     try {
       card = await getPublicCard(code, scanContext(url, request.headers));

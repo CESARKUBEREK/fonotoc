@@ -43,6 +43,8 @@
         phone2: 'Teléfono fijo', city: 'Ciudad', country: 'País',
         social: 'Redes sociales', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
         booking: 'Citas', booking_url: 'Enlace para pedir cita',
+        exchange_h: 'Intercambio de contacto',
+        exchange: 'Mostrar «Enviar mis datos»: quien abre la tarjeta puede dejarle su nombre, email y teléfono. Le llegan por email, al de la tarjeta o, si no tiene, al de su cuenta.',
         other_label: 'Nombre del otro enlace (opcional)', other_url: 'Otro enlace (opcional)',
         specialty: 'Especialidad', event: 'Nombre del evento', date: 'Fecha del evento',
       },
@@ -87,6 +89,8 @@
         phone2: 'Téléphone fixe', city: 'Ville', country: 'Pays',
         social: 'Réseaux sociaux', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
         booking: 'Rendez-vous', booking_url: 'Lien de prise de rendez-vous',
+        exchange_h: 'Échange de contact',
+        exchange: 'Afficher « Envoyer mes coordonnées » : la personne qui ouvre la carte peut vous laisser son nom, son e-mail et son téléphone. Vous les recevez par e-mail, à l’adresse de la carte ou, à défaut, à celle de votre compte.',
         other_label: 'Nom de l’autre lien (facultatif)', other_url: 'Autre lien (facultatif)',
         specialty: 'Spécialité', event: 'Nom de l’événement', date: 'Date de l’événement',
       },
@@ -106,7 +110,8 @@
     visita: [['photo', 'photo', 0], ['first_name', 'text', 0], ['last_name', 'text', 0], ['role', 'text', 0, 'position'], ['company', 'text', 0],
       ['email', 'email', 0], ['phone', 'tel', 0, 'mobile'], ['phone2', 'tel', 0], ['city', 'text', 0], ['country', 'text', 0],
       ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
-      ['booking', 'heading'], ['booking_url', 'url', 0]],
+      ['booking', 'heading'], ['booking_url', 'url', 0],
+      ['exchange_h', 'heading'], ['exchange', 'check', 0]],
     citas: [['url', 'url', 1]],
     evento: [['url', 'url', 1]],
     propinas: [['url', 'url', 1], ['name', 'text', 0]],
@@ -578,6 +583,11 @@
       if (type === 'photo') return photoEditor(d.photo, (v) => { photo = v; });
       if (type === 'heading') return el('div', { class: 'order-subhead' }, el('h3', { text: T.fields[name] }));
       let input;
+      if (type === 'check') {
+        input = el('input', { name, type: 'checkbox', checked: d[name] === 'no' ? false : '' });
+        inputs[name] = input;
+        return el('label', { class: 'check-row' }, input, el('span', { text: T.fields[name] }));
+      }
       if (type === 'select') {
         input = el('select', { name });
         NETWORKS.forEach((n) => input.append(el('option', { value: n, text: n === 'Otra' && lang === 'fr' ? 'Autre' : n, selected: d[name] === n ? '' : false })));
@@ -600,6 +610,7 @@
       let missing = false;
       for (const [name, type, req] of fields) {
         if (type === 'photo' || type === 'heading') continue;
+        if (type === 'check') { if (inputs[name].checked) delete data[name]; else data[name] = 'no'; continue; }
         const v = inputs[name].value.trim();
         if (v) data[name] = v; else delete data[name];
         inputs[name].removeAttribute('aria-invalid');
