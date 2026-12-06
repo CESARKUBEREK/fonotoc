@@ -118,7 +118,7 @@ test('/t/: la ficha nueva muestra todos los datos, sin scripts, con el logo y lo
     assert.ok(html.includes(s), s);
   }
   assert.doesNotMatch(html, /<script/);
-  assert.match(html, /M366\.25 10\.79 A47 47/); // la onda grande del logo
+  assert.match(html, /M378\.59 -0\.55 A62 62/); // la onda grande del logo
   const fr = await (await t.fetch(new Request('https://fonotap.test/api/t?code=abcd2345&lang=fr'))).text();
   assert.match(fr, /Enregistrer le contact/);
 });
