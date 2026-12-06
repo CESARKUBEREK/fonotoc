@@ -126,19 +126,21 @@ en Supabase y después desplegar. El código funciona sin ella (sin límites, si
 (crea el bucket público `fonotap-fotos` y deja cambiar la foto desde el espacio cliente) y después desplegar.
 Sin el bucket, los pedidos con foto fallan con «No hemos podido guardar la foto» (sin foto funcionan igual).
 
-- **Datos:** el cliente los rellena en el pedido: foto, nombre, apellido, cargo, empresa, email, teléfono, LinkedIn,
-  Instagram y otro enlace con su nombre. Obligatorios: nombre, apellido y teléfono. Se guardan con el pedido y pasan a
+- **Datos:** el cliente los rellena en el pedido, en este orden: foto, nombre, apellido, puesto, empresa, email, móvil,
+  teléfono fijo, ciudad y país; sección **Redes sociales** (LinkedIn, X, Instagram, Facebook, TikTok, YouTube); sección
+  **Citas** (enlace para pedir cita: Calendly, Doctolib…). Obligatorios: nombre, apellido y móvil. Se guardan con el pedido y pasan a
   la tarjeta cuando el pago se confirma (`fonotap.create_cards`); después el cliente los cambia en su espacio cliente.
-  El servidor normaliza LinkedIn (usuario → `https://www.linkedin.com/in/…`), Instagram (solo el usuario) y el otro enlace,
+  El servidor normaliza cada red (`SOCIAL` en `lib/destinations.js`: usuario o enlace, solo del dominio de esa red) y el enlace de citas,
   y calcula `name` = nombre + apellido (lo usan el panel y el chip).
 - **Foto:** el navegador la recorta en cuadrado y la convierte a JPEG de 600 px (`js/pedido.js`, `js/cuenta.js`).
   `lib/fotos.js` comprueba que es un JPEG de menos de 400 kB y la sube a `fonotap-fotos/<uuid>.jpg` con la clave de servicio.
   La URL la pone siempre el servidor. «Contacto en el chip» no lleva foto (no tiene página).
   Las fotos de pedidos que no se llegan a pagar quedan en el bucket: se pueden borrar a mano.
-- **Ficha `/t/<código>`** (`api/t.js`): banda roja con las ondas, foto o iniciales, nombre, cargo · empresa, accesos
-  Llamar / WhatsApp / Email, lista de datos y botón fijo «Guardar contacto». Sin JavaScript (la CSP no permite scripts en
+- **Ficha `/t/<código>`** (`api/t.js`): banda roja con las ondas, foto o iniciales, nombre, puesto · empresa, accesos
+  Llamar / WhatsApp / Email / Citas, datos de contacto (móvil, fijo, email, ubicación), «Redes sociales», «Citas» con el
+  botón «Pedir cita» y botón fijo «Guardar contacto». Sin JavaScript (la CSP no permite scripts en
   línea): idioma con `?lang=es|fr` y contacto con `?vcf=1`. Claro y oscuro según el teléfono. Logo oficial en el pie.
-- **vCard:** nombre y apellido separados, empresa, cargo, teléfono, email, LinkedIn e Instagram (también como perfil
-  social), el otro enlace con su nombre y la foto incrustada. Líneas plegadas a 75 octetos.
-- **Fichas anteriores** (solo `name` y `web`): se siguen mostrando; al editarlas en el espacio cliente, el nombre se separa
-  en nombre y apellido y la web pasa a «Otro enlace».
+- **vCard:** nombre y apellido separados, empresa, puesto, móvil y fijo, email, ciudad y país, las seis redes (también
+  como perfil social), el enlace de citas y la foto incrustada. Líneas plegadas a 75 octetos.
+- **Fichas anteriores** (solo `name` y `web`, u «otro enlace»): se siguen mostrando; al editarlas en el espacio cliente,
+  el nombre se separa en nombre y apellido y la web o el otro enlace siguen editables.

@@ -29,8 +29,7 @@
       },
       guide: 'Ver la guía', guideHref: 'cambiar-datos-tarjeta-contacto.html',
       invalid: { invalid_url: 'Revise el enlace: debe ser una dirección web completa.', missing: 'Complete los campos obligatorios.',
-        invalid_linkedin: 'Revise el enlace de LinkedIn: ponga el enlace de su perfil o su usuario.',
-        invalid_instagram: 'Revise el usuario de Instagram: solo letras, números, puntos y guiones bajos.',
+        social: 'Revise las redes sociales: ponga el usuario (@ejemplo) o el enlace del perfil de cada red.',
         invalid_email: 'Revise el email: debe tener la forma nombre@dominio.com.',
         photo: 'No hemos podido usar esa foto. Pruebe con otra (JPG o PNG).' },
       editTitleVisita: 'Mis datos', savedVisita: 'Guardado. Su página ya muestra los datos nuevos.',
@@ -39,8 +38,11 @@
         google: 'Enlace de su ficha de Google (o nombre del negocio y ciudad)', format: null,
         phone: 'Teléfono, con prefijo', message: 'Mensaje inicial (opcional)', url: 'Enlace', network: 'Red',
         name: 'Nombre y apellidos', role: 'Cargo (opcional)', company: 'Empresa (opcional)', email: 'Email (opcional)', web: 'Web (opcional)',
-        first_name: 'Nombre', last_name: 'Apellido', linkedin: 'LinkedIn (opcional)', instagram: 'Instagram (opcional)',
-        other_label: 'Nombre del otro enlace (opcional)', other_url: 'Otro enlace (opcional)', photo: 'Foto (opcional)',
+        first_name: 'Nombre', last_name: 'Apellido', photo: 'Foto (opcional)', position: 'Puesto (opcional)', mobile: 'Móvil, con prefijo',
+        phone2: 'Teléfono fijo (opcional)', city: 'Ciudad (opcional)', country: 'País (opcional)',
+        social: 'Redes sociales', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
+        booking: 'Citas', booking_url: 'Enlace para pedir cita (opcional)',
+        other_label: 'Nombre del otro enlace (opcional)', other_url: 'Otro enlace (opcional)',
         specialty: 'Especialidad', event: 'Nombre del evento', date: 'Fecha del evento',
       },
       urlFor: { reservas: 'Enlace de su página de reservas', redes: 'Usuario o enlace del perfil', citas: 'Enlace de su página de citas', evento: 'Enlace que abre la tarjeta', propinas: 'Enlace de pago (Mercado Pago, PayPal.me, Revolut, Sumeria…)' },
@@ -70,8 +72,7 @@
       },
       guide: 'Voir le guide', guideHref: 'modifier-carte-contact.html',
       invalid: { invalid_url: 'Vérifiez le lien : il doit s’agir d’une adresse web complète.', missing: 'Remplissez les champs obligatoires.',
-        invalid_linkedin: 'Vérifiez le lien LinkedIn : indiquez le lien de votre profil ou votre identifiant.',
-        invalid_instagram: 'Vérifiez le compte Instagram : lettres, chiffres, points et tirets bas uniquement.',
+        social: 'Vérifiez les réseaux sociaux : indiquez l’identifiant (@exemple) ou le lien du profil de chaque réseau.',
         invalid_email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.',
         photo: 'Nous n’avons pas pu utiliser cette photo. Essayez-en une autre (JPG ou PNG).' },
       editTitleVisita: 'Mes coordonnées', savedVisita: 'Enregistré. Votre page affiche déjà les nouvelles coordonnées.',
@@ -80,8 +81,11 @@
         google: 'Lien de votre fiche Google (ou nom de l’établissement et ville)', format: null,
         phone: 'Téléphone, avec l’indicatif', message: 'Premier message (facultatif)', url: 'Lien', network: 'Réseau',
         name: 'Prénom et nom', role: 'Fonction (facultatif)', company: 'Entreprise (facultatif)', email: 'E-mail (facultatif)', web: 'Site web (facultatif)',
-        first_name: 'Prénom', last_name: 'Nom', linkedin: 'LinkedIn (facultatif)', instagram: 'Instagram (facultatif)',
-        other_label: 'Nom de l’autre lien (facultatif)', other_url: 'Autre lien (facultatif)', photo: 'Photo (facultatif)',
+        first_name: 'Prénom', last_name: 'Nom', photo: 'Photo (facultatif)', position: 'Poste (facultatif)', mobile: 'Mobile, avec l’indicatif',
+        phone2: 'Téléphone fixe (facultatif)', city: 'Ville (facultatif)', country: 'Pays (facultatif)',
+        social: 'Réseaux sociaux', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
+        booking: 'Rendez-vous', booking_url: 'Lien de prise de rendez-vous (facultatif)',
+        other_label: 'Nom de l’autre lien (facultatif)', other_url: 'Autre lien (facultatif)',
         specialty: 'Spécialité', event: 'Nom de l’événement', date: 'Date de l’événement',
       },
       urlFor: { reservas: 'Lien de votre page de réservation', redes: 'Nom du compte ou lien du profil', citas: 'Lien de votre page de rendez-vous', evento: 'Lien ouvert par la carte', propinas: 'Lien de paiement (Sumeria, PayPal.me, Revolut…)' },
@@ -96,8 +100,11 @@
     whatsapp: [['phone', 'tel', 1], ['message', 'text', 0]],
     reservas: [['url', 'url', 1]],
     redes: [['network', 'select', 0], ['url', 'text', 1]],
-    visita: [['photo', 'photo', 0], ['first_name', 'text', 1], ['last_name', 'text', 1], ['role', 'text', 0], ['company', 'text', 0], ['email', 'email', 0],
-      ['phone', 'tel', 1], ['linkedin', 'text', 0], ['instagram', 'text', 0], ['other_label', 'text', 0], ['other_url', 'url', 0]],
+    // Mismo orden que el pedido (js/pedido.js). [nombre, tipo, obligatorio, etiqueta]
+    visita: [['photo', 'photo', 0], ['first_name', 'text', 1], ['last_name', 'text', 1], ['role', 'text', 0, 'position'], ['company', 'text', 0],
+      ['email', 'email', 0], ['phone', 'tel', 1, 'mobile'], ['phone2', 'tel', 0], ['city', 'text', 0], ['country', 'text', 0],
+      ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
+      ['booking', 'heading'], ['booking_url', 'url', 0]],
     citas: [['url', 'url', 1]],
     evento: [['url', 'url', 1]],
     propinas: [['url', 'url', 1], ['name', 'text', 0]],
@@ -261,8 +268,11 @@
     const d = c.use === 'visita' ? visitaData(c.data || {}) : (c.data || {});
     const inputs = {};
     let photo; // ver photoEditor
-    const rows = FIELDS[c.use].map(([name, type, req]) => {
+    // Fichas anteriores con «otro enlace»: se sigue pudiendo editar.
+    const fields = c.use === 'visita' && d.other_url ? [...FIELDS.visita, ['other_label', 'text', 0], ['other_url', 'url', 0]] : FIELDS[c.use];
+    const rows = fields.map(([name, type, req, labelKey]) => {
       if (type === 'photo') return photoEditor(d.photo, (v) => { photo = v; });
+      if (type === 'heading') return el('div', { class: 'order-subhead' }, el('h3', { text: T.fields[name] }));
       let input;
       if (type === 'select') {
         input = el('select', { name });
@@ -271,7 +281,7 @@
         input = el('input', { name, type, maxlength: '300', required: req ? '' : false, value: d[name] || '' });
       }
       inputs[name] = input;
-      const label = (name === 'url' && T.urlFor[c.use]) || (name === 'name' && T.nameFor[c.use]) || T.fields[name];
+      const label = (name === 'url' && T.urlFor[c.use]) || (name === 'name' && T.nameFor[c.use]) || T.fields[labelKey || name];
       return el('label', {}, label, input);
     });
     const status = el('p', { class: 'order-error', role: 'status' });
@@ -283,8 +293,8 @@
       ev.preventDefault();
       const data = { ...d };
       let missing = false;
-      for (const [name, type, req] of FIELDS[c.use]) {
-        if (type === 'photo') continue;
+      for (const [name, type, req] of fields) {
+        if (type === 'photo' || type === 'heading') continue;
         const v = inputs[name].value.trim();
         if (v) data[name] = v; else delete data[name];
         inputs[name].removeAttribute('aria-invalid');
@@ -299,7 +309,9 @@
       if (!r.ok) {
         status.className = 'order-error';
         const code = String(r.data.error || '');
-        status.textContent = T.invalid[code] || (/photo/.test(code) ? T.invalid.photo : null)
+        const socialCode = /^invalid_(linkedin|x|instagram|facebook|tiktok|youtube)$/.test(code);
+        status.textContent = T.invalid[code] || (socialCode ? T.invalid.social : null) || (code === 'invalid_booking_url' ? T.invalid.invalid_url : null)
+          || (/photo/.test(code) ? T.invalid.photo : null)
           || (code.startsWith('missing_') ? T.invalid.missing : T.error);
         return;
       }

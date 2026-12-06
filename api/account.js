@@ -52,7 +52,7 @@ export default {
       // (la tarjeta muestra una página intermedia) y el equipo recibe un aviso.
       const extra = await blockedDomains();
       const review = classifyDestination(dest, extra);
-      if (review === 'blocked' || (use === 'visita' && data.other_url && classifyDestination(data.other_url, extra) === 'blocked')) {
+      if (review === 'blocked' || (use === 'visita' && [data.other_url, data.booking_url].some((u) => u && classifyDestination(u, extra) === 'blocked'))) {
         return Response.json({ error: 'blocked_destination' }, { status: 400, headers: noStore });
       }
       // Foto de la ficha: sin «photo» se conserva la actual; null la quita; una data URL la cambia.

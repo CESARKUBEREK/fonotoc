@@ -6,7 +6,7 @@
 // pasan por una página intermedia que enseña el dominio; los bloqueados no redirigen
 // (ver lib/destinos-control.js).
 import { getPublicCard, blockedDomains } from '../lib/db.js';
-import { destinationFor, vcard, safeUrl, personName, profileLinks } from '../lib/destinations.js';
+import { destinationFor, vcard, safeUrl, personName, socialLinks } from '../lib/destinations.js';
 import { photoForVcard } from '../lib/fotos.js';
 import { classifyDestination, hostOf } from '../lib/destinos-control.js';
 
@@ -15,7 +15,7 @@ const T = {
     missing: ['Esta tarjeta todavía no está activa', 'Si acaba de recibirla, puede tardar unos minutos. Si el problema sigue, escríbanos a contact@fonotap.com.'],
     off: ['Esta tarjeta está desactivada', 'Su dueño la ha desactivado.'],
     call: 'Llamar', whatsapp: 'WhatsApp', email: 'Email', web: 'Web', save: 'Guardar contacto', by: 'Tarjeta NFC de',
-    phone: 'Teléfono', linkedin: 'LinkedIn', instagram: 'Instagram', link: 'Enlace', madeWith: 'Tarjeta creada con',
+    phone: 'Móvil', phone2: 'Teléfono', location: 'Ubicación', social: 'Redes sociales', booking: 'Citas', book: 'Pedir cita', madeWith: 'Tarjeta creada con',
     blocked: ['Este enlace no está disponible', 'El destino de esta tarjeta se ha bloqueado por seguridad. Si es su tarjeta, escríbanos a contact@fonotap.com.'],
     leaving: 'Va a salir de Fonotap', leavingText: 'Esta tarjeta abre una página de otro sitio web:', go: 'Continuar a', back: 'No continuar',
     leavingNote: 'Fonotap no controla el contenido de ese sitio. Si le parece sospechoso, no introduzca datos y denúncielo.',
@@ -28,7 +28,7 @@ const T = {
     missing: ['Cette carte n’est pas encore active', 'Si vous venez de la recevoir, cela peut prendre quelques minutes. Sinon, écrivez-nous à contact@fonotap.com.'],
     off: ['Cette carte est désactivée', 'Son propriétaire l’a désactivée.'],
     call: 'Appeler', whatsapp: 'WhatsApp', email: 'E-mail', web: 'Site web', save: 'Enregistrer le contact', by: 'Carte NFC',
-    phone: 'Téléphone', linkedin: 'LinkedIn', instagram: 'Instagram', link: 'Lien', madeWith: 'Carte créée avec',
+    phone: 'Mobile', phone2: 'Téléphone', location: 'Adresse', social: 'Réseaux sociaux', booking: 'Rendez-vous', book: 'Prendre rendez-vous', madeWith: 'Carte créée avec',
     blocked: ['Ce lien n’est pas disponible', 'La destination de cette carte a été bloquée par sécurité. Si c’est votre carte, écrivez-nous à contact@fonotap.com.'],
     leaving: 'Vous quittez Fonotap', leavingText: 'Cette carte ouvre une page d’un autre site :', go: 'Continuer vers', back: 'Ne pas continuer',
     leavingNote: 'Fonotap ne contrôle pas le contenu de ce site. S’il vous semble suspect, ne saisissez aucune donnée et signalez-le.',
@@ -92,6 +92,13 @@ const ICON = {
   email: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/>',
   linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
   instagram: '<rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/>',
+  x: '<path d="M4 4l16 16M20 4L4 20"/>',
+  facebook: '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/>',
+  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3a5 5 0 0 0 5 5"/>',
+  youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  cal: '<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+  fixed: '<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/>',
   other: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
   save: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
   chev: '<path d="m9 18 6-6-6-6"/>',
@@ -117,14 +124,18 @@ function contactPage(lang, code, d) {
     email && `<a href="mailto:${esc(email)}">${icon('email')}${esc(t.email)}</a>`,
   ].filter(Boolean);
   const row = (kind, label, value, href, ext) => `<a class="row" href="${esc(href)}"${ext ? ' rel="noopener" target="_blank"' : ''}><span class="ic">${icon(kind)}</span><span class="tx"><small>${esc(label)}</small><span>${esc(value)}</span></span>${icon('chev', 'chev')}</a>`;
-  const rows = [
+  const digits2 = String(d.phone2 || '').replace(/[^\d+]/g, '');
+  const place = [d.city, d.country].filter(Boolean).join(', ');
+  const contact = [
     digits && row('phone', t.phone, d.phone, `tel:${digits}`),
+    digits2 && row('fixed', t.phone2, d.phone2, `tel:${digits2}`),
     email && row('email', t.email, email, `mailto:${email}`),
-    ...profileLinks(d).map(([kind, label, url]) => kind === 'linkedin' ? row('linkedin', t.linkedin, short(url).replace(/^linkedin\.com\/in\//, ''), url, true)
-      : kind === 'instagram' ? row('instagram', t.instagram, label, url, true)
-      : row('other', label || t.link, short(url), url, true)),
+    place && row('pin', t.location, place, 'https://www.google.com/maps/search/' + encodeURIComponent(place), true),
   ].filter(Boolean);
-
+  const social = socialLinks(d).map(([kind, name, show, url]) => row(kind, name, show, url, true));
+  const booking = safeUrl(d.booking_url);
+  const bookingHost = booking ? new URL(booking).hostname.replace(/^www\./, '') : '';
+  if (booking) quick.push(`<a href="${esc(booking)}" rel="noopener" target="_blank">${icon('cal')}${esc(t.booking)}</a>`);
   const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#D53A1F"><title>${esc(p.full || 'Fonotap')}</title>
@@ -151,10 +162,14 @@ main{max-width:440px;margin:0 auto;padding-bottom:120px}
 .ph span{font-size:40px;font-weight:700;color:var(--tap);letter-spacing:-.02em}
 h1{font-size:clamp(28px,8vw,34px);line-height:1.08;letter-spacing:-.025em;margin:16px 0 6px;text-wrap:balance;overflow-wrap:anywhere}
 .role{margin:0;color:var(--mute);font-size:17px}.role strong{color:var(--ink);font-weight:500}
-.quick{display:grid;grid-template-columns:repeat(${Math.max(1, quick.length)},minmax(0,1fr));gap:10px;padding:24px 20px 4px}
-.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;background:var(--card);border:1px solid var(--line);border-radius:18px;font-size:14px;font-weight:500}
+.quick{display:grid;grid-template-columns:repeat(${Math.max(1, quick.length)},minmax(0,1fr));gap:${quick.length > 3 ? 8 : 10}px;padding:24px 20px 10px}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;font-size:14px;font-weight:500}
 .quick svg{width:22px;height:22px;color:var(--tap)}
-.list{margin:18px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+h2{font-size:15px;font-weight:700;margin:26px 24px 0;letter-spacing:-.005em}
+.book{display:flex;align-items:center;gap:14px;margin:10px 20px 0;padding:16px;border-radius:22px;background:var(--ink);color:var(--bg);min-height:72px}
+.book>svg:first-child{flex:none;width:26px;height:26px;color:var(--tap)}
+.book b{font-size:17px}.book small{color:inherit;opacity:.7}.book .chev{color:inherit;opacity:.6}
+.list{margin:10px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .row{display:flex;align-items:center;gap:14px;padding:12px 16px;min-height:66px;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}.row:hover{background:var(--hover)}
 .ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--soft);color:var(--tap)}
@@ -179,7 +194,9 @@ footer{display:flex;flex-direction:column;align-items:center;gap:8px;margin:32px
 <h1>${esc(p.full)}</h1>${role ? `<p class="role">${role}</p>` : ''}
 </section>
 ${quick.length ? `<nav class="quick" aria-label="${esc(t.save)}">${quick.join('')}</nav>` : ''}
-${rows.length ? `<section class="list">${rows.join('')}</section>` : ''}
+${contact.length ? `<section class="list">${contact.join('')}</section>` : ''}
+${social.length ? `<h2>${esc(t.social)}</h2><section class="list">${social.join('')}</section>` : ''}
+${booking ? `<h2>${esc(t.booking)}</h2><a class="book" href="${esc(booking)}" rel="noopener" target="_blank">${icon('cal')}<span class="tx"><b>${esc(t.book)}</b><small>${esc(bookingHost)}</small></span>${icon('chev', 'chev')}</a>` : ''}
 <footer><span>${esc(t.madeWith)}</span><a href="https://fonotap.com/${lang === 'fr' ? 'fr/' : ''}">${LOGO}</a>
 <a class="report" href="/t/${code}?denunciar=1&amp;lang=${lang}">${esc(t.report)}</a></footer>
 </main>

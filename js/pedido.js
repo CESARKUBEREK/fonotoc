@@ -18,9 +18,13 @@
         url: ['Enlace'], network: ['Red'], networks: { Instagram: 'Instagram', TikTok: 'TikTok', Facebook: 'Facebook', Otra: 'Otra' },
         name: ['Nombre y apellidos'], role: ['Cargo (opcional)'], company: ['Empresa (opcional)'], email: ['Email (opcional)'], web: ['Web (opcional)'],
         first_name: ['Nombre'], last_name: ['Apellido'],
-        linkedin: ['LinkedIn (opcional)', 'Enlace del perfil o usuario, por ejemplo linkedin.com/in/ana-perez.'],
-        instagram: ['Instagram (opcional)', 'Usuario, por ejemplo @estudio.norte.'],
-        other_label: ['Nombre del otro enlace (opcional)', 'Por ejemplo: Web, Portfolio, Reservas.'], other_url: ['Otro enlace (opcional)'],
+        position: ['Puesto (opcional)'], mobile: ['Móvil', 'Con prefijo, por ejemplo +34 600 000 000.'], phone2: ['Teléfono fijo (opcional)'],
+        city: ['Ciudad (opcional)'], country: ['País (opcional)'],
+        social: ['Redes sociales', 'Todas opcionales. Puede poner el usuario (@ejemplo) o el enlace del perfil.'],
+        linkedin: ['LinkedIn'], x: ['X (Twitter)'], instagram: ['Instagram'], facebook: ['Facebook'], tiktok: ['TikTok'], youtube: ['YouTube'],
+        booking: ['Citas', 'Si sus clientes reservan cita en línea, la página muestra el botón «Pedir cita».'],
+        printed: ['La tarjeta'],
+        booking_url: ['Enlace para pedir cita (opcional)', 'Calendly, Doctolib, Google Calendar, Planity, Treatwell…'],
         photo: ['Foto (opcional)', 'Aparece en su página y en el contacto que guardan. Se recorta en cuadrado, centrada.'],
         specialty: ['Especialidad', 'Por ejemplo: Odontóloga · Madrid'], event: ['Nombre del evento'], date: ['Fecha del evento'],
         notes: ['Notas para nosotros (opcional)'],
@@ -36,9 +40,8 @@
         many: 'Demasiados intentos seguidos. Espere unos minutos y vuelva a probar.',
         photo: 'No hemos podido usar esa foto. Pruebe con otra (JPG o PNG) o continúe sin foto.',
         photoUpload: 'No hemos podido guardar la foto. Inténtelo de nuevo o continúe sin foto.',
-        linkedin: 'Revise el enlace de LinkedIn: ponga el enlace de su perfil o su usuario.',
-        instagram: 'Revise el usuario de Instagram: solo letras, números, puntos y guiones bajos.',
-        url: 'Revise el otro enlace: debe ser una dirección web completa.', email: 'Revise el email: debe tener la forma nombre@dominio.com.' },
+        social: 'Revise las redes sociales: ponga el usuario (@ejemplo) o el enlace del perfil de cada red.',
+        url: 'Revise el enlace para pedir cita: debe ser una dirección web completa.', email: 'Revise el email: debe tener la forma nombre@dominio.com.' },
     },
     fr: {
       uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', propinas: 'Pourboires', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement' },
@@ -52,9 +55,13 @@
         url: ['Lien'], network: ['Réseau'], networks: { Instagram: 'Instagram', TikTok: 'TikTok', Facebook: 'Facebook', Otra: 'Autre' },
         name: ['Prénom et nom'], role: ['Fonction (facultatif)'], company: ['Entreprise (facultatif)'], email: ['E-mail (facultatif)'], web: ['Site web (facultatif)'],
         first_name: ['Prénom'], last_name: ['Nom'],
-        linkedin: ['LinkedIn (facultatif)', 'Lien du profil ou identifiant, par exemple linkedin.com/in/anne-martin.'],
-        instagram: ['Instagram (facultatif)', 'Nom du compte, par exemple @studio.nord.'],
-        other_label: ['Nom de l’autre lien (facultatif)', 'Par exemple : Site, Portfolio, Réservations.'], other_url: ['Autre lien (facultatif)'],
+        position: ['Poste (facultatif)'], mobile: ['Mobile', 'Avec l’indicatif, par exemple +33 6 00 00 00 00.'], phone2: ['Téléphone fixe (facultatif)'],
+        city: ['Ville (facultatif)'], country: ['Pays (facultatif)'],
+        social: ['Réseaux sociaux', 'Tous facultatifs. Indiquez l’identifiant (@exemple) ou le lien du profil.'],
+        linkedin: ['LinkedIn'], x: ['X (Twitter)'], instagram: ['Instagram'], facebook: ['Facebook'], tiktok: ['TikTok'], youtube: ['YouTube'],
+        booking: ['Rendez-vous', 'Si vos clients prennent rendez-vous en ligne, la page affiche le bouton « Prendre rendez-vous ».'],
+        printed: ['La carte'],
+        booking_url: ['Lien de prise de rendez-vous (facultatif)', 'Calendly, Doctolib, Google Agenda, Planity, Treatwell…'],
         photo: ['Photo (facultatif)', 'Elle apparaît sur votre page et dans le contact enregistré. Recadrée en carré, au centre.'],
         specialty: ['Spécialité', 'Par exemple : Psychologue · Lyon'], event: ['Nom de l’événement'], date: ['Date de l’événement'],
         notes: ['Notes pour nous (facultatif)'],
@@ -70,9 +77,8 @@
         many: 'Trop de tentatives d’affilée. Patientez quelques minutes avant de réessayer.',
         photo: 'Nous n’avons pas pu utiliser cette photo. Essayez-en une autre (JPG ou PNG) ou continuez sans photo.',
         photoUpload: 'Nous n’avons pas pu enregistrer la photo. Réessayez ou continuez sans photo.',
-        linkedin: 'Vérifiez le lien LinkedIn : indiquez le lien de votre profil ou votre identifiant.',
-        instagram: 'Vérifiez le compte Instagram : lettres, chiffres, points et tirets bas uniquement.',
-        url: 'Vérifiez l’autre lien : il doit s’agir d’une adresse web complète.', email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.' },
+        social: 'Vérifiez les réseaux sociaux : indiquez l’identifiant (@exemple) ou le lien du profil de chaque réseau.',
+        url: 'Vérifiez le lien de prise de rendez-vous : il doit s’agir d’une adresse web complète.', email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.' },
     },
   }[lang];
 
@@ -95,8 +101,10 @@
     redes: [['network', 'select', 0, 'networks'], ['url', 'text', 1]],
     // Tarjeta de visita: lo que muestra su página /t/<código> y lo que lleva el contacto (vCard).
     visita: [['photo', 'photo', 0], ['first_name', 'text', 1, null, 'given-name'], ['last_name', 'text', 1, null, 'family-name'],
-      ['role', 'text', 0, null, 'organization-title'], ['company', 'text', 0, null, 'organization'], ['email', 'email', 0, null, 'email'],
-      ['phone', 'tel', 1, null, 'tel'], ['linkedin', 'text', 0], ['instagram', 'text', 0], ['other_label', 'text', 0], ['other_url', 'url', 0]],
+      ['role', 'text', 0, null, 'organization-title', 'position'], ['company', 'text', 0, null, 'organization'], ['email', 'email', 0, null, 'email'],
+      ['phone', 'tel', 1, null, 'tel', 'mobile'], ['phone2', 'tel', 0], ['city', 'text', 0, null, 'address-level2'], ['country', 'text', 0, null, 'country-name'],
+      ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
+      ['booking', 'heading'], ['booking_url', 'url', 0]],
     citas: [['name', 'text', 1], ['specialty', 'text', 1], ['url', 'url', 1]],
     evento: [['event', 'text', 1], ['date', 'date', 1], ['url', 'url', 1]],
     propinas: [['url', 'url', 1], ['name', 'text', 0]],
@@ -203,9 +211,13 @@
       el('small', { class: 'ft-hint', text: hint }), error);
   }
 
-  function fieldNode(cardIdx, use, [name, type, required, optionsKey, autocomplete]) {
+  function fieldNode(cardIdx, use, [name, type, required, optionsKey, autocomplete, labelKey]) {
     if (type === 'photo') return photoNode(cardIdx);
-    const [label, hint] = T.fields[name];
+    if (type === 'heading') {
+      const [title, text] = T.fields[name];
+      return el('div', { class: 'order-subhead' }, el('h3', { text: title }), text ? el('small', { class: 'ft-hint', text }) : null);
+    }
+    const [label, hint] = T.fields[labelKey || name];
     const id = `c${cardIdx}-${use}-${name}`;
     const shownLabel = name === 'url' && T.urlFor[use] ? T.urlFor[use] : (name === 'name' && T.nameFor[use]) || label;
     let input;
@@ -240,6 +252,7 @@
       }
       // «Contacto en el chip» no tiene página: sin foto.
       FIELDS[use].filter((f) => !(f[1] === 'photo' && spec.variant === 'chip')).forEach((f) => box.append(fieldNode(i, use, f)));
+      if (use === 'visita') box.append(fieldNode(i, use, ['printed', 'heading']));
       if (HAS_COLOR(product, use)) {
         const sel = el('select', { name: 'color', id: `c${i}-color` });
         Object.entries(T.colors).forEach(([v, t]) => sel.append(el('option', { value: v, text: t })));
@@ -331,7 +344,8 @@
     } catch (err) {
       const known = { config: T.errors.config, shipping_zone: T.errors.zone, shipping_country: T.errors.zone, invalid_postal_code: T.errors.postal, blocked_destination: T.errors.blocked, too_many_requests: T.errors.many,
         invalid_photo: T.errors.photo, photo_too_large: T.errors.photo, photo_upload_failed: T.errors.photoUpload,
-        invalid_linkedin: T.errors.linkedin, invalid_instagram: T.errors.instagram, invalid_url: T.errors.url, invalid_email: T.errors.email };
+        invalid_linkedin: T.errors.social, invalid_x: T.errors.social, invalid_instagram: T.errors.social, invalid_facebook: T.errors.social,
+        invalid_tiktok: T.errors.social, invalid_youtube: T.errors.social, invalid_booking_url: T.errors.url, invalid_url: T.errors.url, invalid_email: T.errors.email };
       errorBox.textContent = known[err.message] || T.errors.generic;
       errorBox.hidden = false;
       payBtn.disabled = false; payBtn.textContent = T.pay;

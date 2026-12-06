@@ -149,3 +149,32 @@ test('/t/: las fichas antiguas (name y web) se siguen viendo', async () => {
   assert.match(html, /https:\/\/juan\.es\//);
   assert.match(vcard({ name: 'Juan Gómez' }), /N:Gómez;Juan;;;/);
 });
+
+test('visita: orden nuevo con móvil y fijo, ciudad y país, seis redes y enlace de citas', async () => {
+  const d = cardData('visita', { first_name: 'Ana', last_name: 'Pérez', phone: '+34 600 11 22 33', phone2: '+34 910 00 00 00', city: 'Madrid', country: 'España',
+    linkedin: 'linkedin.com/in/ana-perez', x: 'https://twitter.com/ana_p', instagram: '@estudio.norte', facebook: 'estudionorte',
+    tiktok: 'https://www.tiktok.com/@ana.p', youtube: '@AnaPerez', booking_url: 'calendly.com/ana/30min' });
+  assert.equal(d.x, 'ana_p');
+  assert.equal(d.facebook, 'https://www.facebook.com/estudionorte');
+  assert.equal(d.tiktok, 'ana.p');
+  assert.equal(d.youtube, 'https://www.youtube.com/@AnaPerez');
+  assert.equal(d.booking_url, 'https://calendly.com/ana/30min');
+  for (const [k, v] of [['x', 'https://evil.example/ana'], ['facebook', 'https://evil.example/fb'], ['youtube', 'https://evil.example/@a'], ['tiktok', 'no vale'], ['booking_url', 'javascript:alert(1)']]) {
+    assert.throws(() => cardData('visita', { first_name: 'A', last_name: 'B', phone: '1', [k]: v }), new RegExp('invalid_' + k));
+  }
+
+  mockFetch([['/rpc/fonotap_card_public', { body: { use: 'visita', data: { ...d, variant: 'pagina' }, active: true, lang: 'es' } }]]);
+  const html = await (await t.fetch(new Request('https://fonotap.test/api/t?code=abcd2345'))).text();
+  const order = ['Móvil', 'Teléfono', 'Madrid, España', 'Redes sociales', 'linkedin.com/in/ana-perez', 'https://x.com/ana_p', 'instagram.com/estudio.norte',
+    'facebook.com/estudionorte', 'tiktok.com/@ana.p', 'youtube.com/@AnaPerez', '<h2>Citas</h2>', 'Pedir cita', 'calendly.com'];
+  let last = -1;
+  for (const s of order) { const i = html.indexOf(s, last + 1); assert.ok(i > last, s); last = i; }
+  assert.match(html, /tel:\+34910000000/);
+
+  const v = vcard(d);
+  assert.match(v, /TEL;TYPE=WORK,VOICE:\+34 910 00 00 00/);
+  assert.match(v, /ADR;TYPE=WORK:;;;Madrid;;;España/);
+  assert.match(v, /X-SOCIALPROFILE;TYPE=twitter:https:\/\/x\.com\/ana_p/);
+  assert.match(v, /X-SOCIALPROFILE;TYPE=youtube:/);
+  assert.match(v, /item7\.URL:https:\/\/calendly\.com\/ana\/30min\r\nitem7\.X-ABLabel:Citas/);
+});
