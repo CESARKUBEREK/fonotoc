@@ -9,7 +9,7 @@ FPS = 30
 async def main():
     os.makedirs(OUTDIR, exist_ok=True)
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
         pg = await b.new_page(viewport={'width': 1920, 'height': 1080})
         await pg.goto(f'file://{HTML}')
         await pg.evaluate('document.fonts.ready')
