@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Brico;src:url(BricolageGrotesque-Bold.ttf);font-weight:700}
+@font-face{font-family:DMS;src:url(DMSans.ttf);font-weight:100 900}
+:root{--cream:#FBF6EE;--ink:#1A1714;--muted:#6B6258;--toc:#D53A1F;--sol:#FFC23D;--line:#E4D9C8;--sand:#F1E8DA}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--cream);font-family:DMS,sans-serif;color:var(--ink)}
+.abs{position:absolute}
+#stage{position:absolute;inset:0}
+h1,.cap{font-family:Brico;font-weight:700;letter-spacing:-.02em}
+#title{left:150px;top:330px;font-size:104px;line-height:1.05}
+#title .red{color:var(--toc)}
+#title small{display:block;margin-top:36px;font:500 36px/1.3 DMS;color:var(--muted);letter-spacing:0}
+#bigwaves{right:120px;top:-40px;width:260px;fill:none;stroke:var(--toc);stroke-width:22;stroke-linecap:round}
+/* card */
+#card{left:150px;top:300px;width:856px;height:540px;border-radius:40px;background:#fff;box-shadow:0 4px 10px rgba(26,23,20,.08),0 40px 90px rgba(26,23,20,.16);padding:62px 0 0 72px;transform-origin:50% 50%}
+#card .lab{display:flex;align-items:center;gap:12px;color:var(--toc);font:600 26px/1 DMS;letter-spacing:.06em}
+#card .lab svg{width:34px;height:34px;fill:none;stroke:var(--toc);stroke-width:2.2;stroke-linecap:round}
+#card .nm{font:700 64px/1.1 Brico;margin-top:18px;letter-spacing:-.01em}
+#card .co{font:500 28px/1.3 DMS;color:var(--muted);margin-top:6px}
+#card .sv{font:400 28px/1.3 DMS;margin-top:22px}
+#card .tap{position:absolute;left:72px;top:330px;font:700 50px/1 Brico;color:var(--toc);display:flex;align-items:center;gap:4px}
+#card .tap svg{width:30px;height:40px;fill:none;stroke:var(--toc);stroke-width:5;stroke-linecap:round}
+#card .ac{position:absolute;left:72px;top:396px;font:600 28px/1.2 DMS}
+#card .qrt{position:absolute;left:72px;top:432px;font:400 22px/1.2 DMS;color:var(--muted)}
+#card .url{position:absolute;left:72px;top:478px;font:400 22px/1 DMS;color:var(--muted)}
+#card .qr{position:absolute;right:56px;top:170px;width:250px;height:250px;border:2px solid var(--line);border-radius:22px;padding:24px;background:#fff}
+#card .qr img{width:100%;height:100%;display:block}
+/* phone */
+#phone{left:1210px;top:150px;width:390px;height:800px;border-radius:64px;background:var(--ink);padding:16px;box-shadow:0 6px 14px rgba(26,23,20,.12),0 50px 100px rgba(26,23,20,.22);transform-origin:50% 50%}
+#screen{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#fff}
+#lock{position:absolute;inset:0;background:linear-gradient(160deg,#3a332d,#1A1714);color:#fff;text-align:center;padding-top:120px;font:600 76px/1 DMS;z-index:3}
+#lock small{display:block;font:400 22px/1 DMS;margin-top:14px;opacity:.75}
+#page{position:absolute;inset:0;background:var(--cream);padding:70px 22px 0;text-align:center}
+#page .ava{width:118px;height:118px;border-radius:50%;margin:0 auto;background:#FBDCD3;color:var(--toc);font:700 44px/118px Brico}
+#page .pn{font:700 38px/1.1 Brico;margin-top:20px}
+#page .pc{font:500 21px/1.3 DMS;color:var(--muted);margin-top:6px}
+#save{margin-top:28px;height:66px;border-radius:999px;background:var(--toc);color:#fff;font:600 23px/66px DMS;transform-origin:50% 50%}
+.row{display:flex;align-items:center;gap:16px;height:66px;margin-top:12px;padding:0 22px;border-radius:18px;background:#fff;border:1.5px solid var(--line);font:500 21px/1 DMS;text-align:left}
+.row i{width:34px;height:34px;border-radius:50%;background:var(--sand);flex:none}
+.row span{flex:1}
+#tel{position:relative;flex:1;height:22px}
+#tel b{position:absolute;left:0;top:0;font-weight:500;white-space:nowrap}
+#upd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:600 14px/1 DMS;color:#1F7A4D;background:#DDF2E6;border-radius:999px;padding:5px 8px}
+#toast{position:absolute;left:24px;right:24px;bottom:34px;height:74px;border-radius:20px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:0 22px;font:600 22px/1 DMS;z-index:4}
+#toast .ok{width:34px;height:34px;border-radius:50%;background:#1F7A4D;display:grid;place-items:center}
+#toast .ok svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#waves{left:0;top:0;width:110px;fill:none;stroke:var(--toc);stroke-width:8;stroke-linecap:round}
+.cap{left:150px;top:120px;font-size:64px;line-height:1.1}
+.sub{left:150px;top:200px;font:500 34px/1.3 DMS;color:var(--muted)}
+#qrnote{left:150px;top:900px;font:500 28px/1.3 DMS;color:var(--muted)}
+#qrnote b{color:var(--ink)}
+/* end card */
+#end{inset:0;background:var(--ink);color:#fff;padding:250px 0 0 160px}
+#end img{width:440px;display:block}
+#end h2{font:700 74px/1.1 Brico;margin-top:60px;letter-spacing:-.02em}
+#end .p{font:600 38px/1 DMS;color:var(--sol);margin-top:46px}
+#end .g{font:500 34px/1 DMS;margin-top:28px}
+#end .u{font:600 38px/1 DMS;color:var(--toc);margin-top:52px}
+</style></head><body>
+<div id="stage">
+  <svg id="bigwaves" class="abs" viewBox="0 0 200 260"><path d="M40 90a52 52 0 0 1 0 80"/><path d="M90 50a110 110 0 0 1 0 160"/><path d="M140 10a170 170 0 0 1 0 240"/></svg>
+  <h1 id="title" class="abs">Su tarjeta de visita,<br><span class="red">guardada en un toque.</span><small>Tarjeta de visita NFC + QR · Fonotap</small></h1>
+
+  <p id="cap1" class="abs cap">Un toque y se abre su ficha.</p>
+  <p id="cap2" class="abs cap">Se guarda sin escribir nada.</p>
+  <p id="cap3" class="abs cap">¿Cambian los datos?</p>
+  <p id="sub3" class="abs sub">Se actualizan gratis, sin cambiar de tarjeta.</p>
+  <p id="qrnote" class="abs"><b>¿Teléfono sin NFC?</b> Se escanea el QR con la cámara.</p>
+
+  <div id="card" class="abs">
+    <div class="lab"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg>CONTACTO</div>
+    <div class="nm">Ana García</div>
+    <div class="co">Peluquería Lumière</div>
+    <div class="sv">Guárdelo sin escribir nada</div>
+    <div class="tap">tap<svg viewBox="0 0 30 40"><path d="M6 12a12 12 0 0 1 0 16"/><path d="M16 5a22 22 0 0 1 0 30"/></svg></div>
+    <div class="ac">Acerque su teléfono</div>
+    <div class="qrt">o escanee el QR</div>
+    <div class="url">fonotap.com</div>
+    <div class="qr"><img src="qr.svg" alt=""></div>
+  </div>
+  <svg id="waves" class="abs" viewBox="0 0 60 100"><path d="M10 30a28 28 0 0 1 0 40"/><path d="M24 18a46 46 0 0 1 0 64"/><path d="M38 6a64 64 0 0 1 0 88"/></svg>
+
+  <div id="phone" class="abs"><div id="screen">
+    <div id="lock">12:30<small>domingo, 6 de diciembre</small></div>
+    <div id="page">
+      <div class="ava">AG</div>
+      <div class="pn">Ana García</div>
+      <div class="pc">Peluquería Lumière · Madrid</div>
+      <div id="save">Guardar contacto</div>
+      <div class="row" style="position:relative"><i></i><div id="tel"><b id="tel1">612 345 678</b><b id="tel2">699 876 543</b></div><span id="upd">Actualizado</span></div>
+      <div class="row"><i></i><span>WhatsApp</span></div>
+      <div class="row"><i></i><span>Instagram</span></div>
+      <div class="row"><i></i><span>Pedir cita</span></div>
+    </div>
+    <div id="toast"><span class="ok"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span>Contacto guardado</div>
+  </div></div>
+
+  <div id="end" class="abs">
+    <img src="logo-reverse.svg" alt="">
+    <h2>Tarjeta de visita NFC + QR.<br>Configurada y lista en 24 h.</h2>
+    <p class="p">24,90 € · Pago único · Envío incluido</p>
+    <p class="g">✓ Los datos se cambian gratis</p>
+    <p class="u">fonotap.com</p>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const out=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+// p(t,a,b): progreso 0..1 entre a y b, suavizado
+const p=(t,a,b,f=ease)=>f((t-a)/(b-a));
+const fade=(t,a,b,c,d)=>Math.min(p(t,a,b,out), 1-p(t,c,d,out)); // entra a-b, sale c-d
+function set(id,o,tr){const e=$(id);e.style.opacity=o;if(tr!==undefined)e.style.transform=tr;}
+window.render=function(t){
+  // Escena 1: título (0–3)
+  const t1=fade(t,0.1,0.8,2.5,3.1);
+  set('title',t1,`translateY(${(1-p(t,0.1,0.8,out))*30}px)`);
+  set('bigwaves',fade(t,0.3,1.0,2.5,3.1),`scale(${0.9+0.1*p(t,0.3,1.0,out)})`);
+  // Tarjeta y teléfono (3–15.6)
+  const scene=fade(t,2.9,3.6,15.0,15.6);
+  const cin=p(t,2.9,3.7,out);
+  set('card',scene,`translateX(${(1-cin)*-80}px) rotate(-3deg)`);
+  // teléfono: entra 3.4–4.2; toca 4.6–5.3; vuelve 6.0–6.8
+  const pin=p(t,3.4,4.3,out);
+  const go=p(t,4.6,5.3), back=p(t,6.0,6.9);
+  const k=go-back;               // 0 reposo, 1 tocando
+  const press=Math.sin(cl((t-5.3)/0.35)*Math.PI)*0.025;
+  const px=(1-pin)*500 + k*(-430), py=k*70, rot=7-10*k;
+  set('phone',scene,`translate(${px}px,${py}px) rotate(${rot}deg) scale(${1-press})`);
+  // ondas en el punto de contacto
+  const w=cl((t-5.25)/0.9);
+  set('waves',w>0&&w<1?Math.sin(w*Math.PI):0,`translate(690px,500px) scaleX(-1) scale(${0.8+0.7*w})`);
+  // pantallas
+  $('lock').style.opacity=t<5.45?1:1-p(t,5.45,5.75,out);
+  // botón guardar: pulsado 8.2–8.5
+  const bp=Math.sin(cl((t-8.2)/0.3)*Math.PI);
+  $('save').style.transform=`scale(${1-0.05*bp})`;
+  $('save').style.filter=`brightness(${1-0.15*bp})`;
+  set('toast',fade(t,8.5,8.8,10.6,11.0),`translateY(${(1-p(t,8.5,8.8,out))*40}px)`);
+  // teléfono actualizado 12.6–13.2
+  const u=p(t,12.6,13.2,out);
+  set('tel1',1-u,`translateY(${-u*14}px)`); set('tel2',u,`translateY(${(1-u)*14}px)`);
+  set('upd',fade(t,13.0,13.3,15.0,15.6),`translateY(-50%) scale(${0.8+0.2*p(t,13.0,13.3,out)})`);
+  $('tel').parentElement.style.borderColor = u>0&&t<15 ? `rgba(31,122,77,${0.9*Math.min(u,1-p(t,14.6,15,out))})` : '';
+  // textos
+  set('cap1',fade(t,4.0,4.6,7.6,8.0),`translateY(${(1-p(t,4.0,4.6,out))*20}px)`);
+  set('cap2',fade(t,8.0,8.5,11.2,11.6),`translateY(${(1-p(t,8.0,8.5,out))*20}px)`);
+  set('cap3',fade(t,11.6,12.1,15.0,15.6),`translateY(${(1-p(t,11.6,12.1,out))*20}px)`);
+  set('sub3',fade(t,12.0,12.5,15.0,15.6),`translateY(${(1-p(t,12.0,12.5,out))*20}px)`);
+  set('qrnote',fade(t,6.4,7.0,15.0,15.6));
+  // final 15.4–20
+  const e=p(t,15.4,16.0,out);
+  $('end').style.opacity=e;
+  [...$('end').children].forEach((c,i)=>{const q=p(t,15.7+i*0.25,16.3+i*0.25,out);c.style.opacity=q;c.style.transform=`translateY(${(1-q)*24}px)`;});
+};
+window.render(0);
+</script>
+</body></html>

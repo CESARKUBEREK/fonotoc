@@ -460,3 +460,7 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
 .pro-links{display:grid;gap:var(--space-2)}.pro-link-row{display:grid;grid-template-columns:1fr 2fr auto;gap:var(--space-2)}
 .pro-check{display:flex;align-items:center;gap:var(--space-2)}
 @media(max-width:600px){.pro-link-row{grid-template-columns:1fr}}
+/* Vídeo de producto dentro de .ft-photo */
+.ft-video{align-self:center}
+.ft-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--sand)}
+.ft-video figcaption{padding:12px 16px;font:400 14px/20px var(--font-sans);color:var(--ink-muted);background:var(--surface-raised)}
