@@ -23,6 +23,13 @@
       scans: (n) => n === 1 ? '1 lectura' : `${n} lecturas`, opens: 'Abre', open: 'Abrir', back: '← Mis tarjetas', units: (n) => `${n} unidades iguales`,
       editTitle: 'Cambiar el destino', save: 'Guardar', saving: 'Guardando…', saved: 'Guardado. La tarjeta ya abre el destino nuevo.',
       ownPage: 'Ver mi ficha', fromOrder: 'Del pedido',
+      contacts: {
+        title: 'Contactos recibidos', lead: 'Las personas que le dejaron sus datos con «Enviar mis datos» en su tarjeta de visita. También le llegan por email. Se borran solos a los 12 meses.',
+        link: 'Contactos recibidos', linkHint: 'Quién le dejó sus datos desde su tarjeta', back: '← Mi espacio cliente',
+        none: 'Todavía no ha recibido ninguno. Cuando alguien toque «Enviar mis datos» en su tarjeta, aparecerá aquí.',
+        csv: 'Descargar todos (Excel, CSV)', vcf: 'Guardar todos en el teléfono (.vcf)', save: 'Guardar contacto', del: 'Borrar',
+        confirm: '¿Borrar este contacto? No se puede deshacer.', via: 'Desde', loading: 'Cargando…',
+      },
       fixed: {
         wifi: 'La red y la clave van grabadas en el chip y en el QR, no pasan por nuestra web. Si cambia la clave, puede regrabar el chip siguiendo la guía o pedirnos una tarjeta nueva por 9,90 €.',
         visita: 'Su contacto va grabado en el chip y en el QR («contacto en el chip»), no pasa por nuestra web. Para cambiarlo, siga la guía o pídanos una tarjeta nueva por 9,90 €.',
@@ -40,7 +47,7 @@
         phone: 'Teléfono, con prefijo', message: 'Mensaje inicial (opcional)', url: 'Enlace', network: 'Red',
         name: 'Nombre y apellidos', role: 'Cargo (opcional)', company: 'Empresa (opcional)', email: 'Email (opcional)', web: 'Web (opcional)',
         first_name: 'Nombre', last_name: 'Apellido', photo: 'Foto', position: 'Puesto', mobile: 'Móvil, con prefijo',
-        phone2: 'Teléfono fijo', city: 'Ciudad', country: 'País',
+        phone2: 'Teléfono fijo', website: 'Web', address: 'Dirección (calle y número)', postal_code: 'Código postal', city: 'Ciudad', country: 'País',
         social: 'Redes sociales', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
         booking: 'Citas', booking_url: 'Enlace para pedir cita',
         exchange_h: 'Intercambio de contacto',
@@ -69,6 +76,13 @@
       scans: (n) => n === 1 ? '1 lecture' : `${n} lectures`, opens: 'Ouvre', open: 'Ouvrir', back: '← Mes cartes', units: (n) => `${n} unités identiques`,
       editTitle: 'Changer la destination', save: 'Enregistrer', saving: 'Enregistrement…', saved: 'Enregistré. La carte ouvre déjà la nouvelle destination.',
       ownPage: 'Voir ma fiche', fromOrder: 'Commande',
+      contacts: {
+        title: 'Contacts reçus', lead: 'Les personnes qui vous ont laissé leurs coordonnées avec « Envoyer mes coordonnées » sur votre carte de visite. Vous les recevez aussi par e-mail. Ils sont effacés automatiquement après 12 mois.',
+        link: 'Contacts reçus', linkHint: 'Qui vous a laissé ses coordonnées depuis votre carte', back: '← Mon espace client',
+        none: 'Vous n’en avez pas encore reçu. Quand quelqu’un touchera « Envoyer mes coordonnées » sur votre carte, il apparaîtra ici.',
+        csv: 'Tout télécharger (Excel, CSV)', vcf: 'Tout enregistrer sur le téléphone (.vcf)', save: 'Enregistrer le contact', del: 'Supprimer',
+        confirm: 'Supprimer ce contact ? Cette action est définitive.', via: 'Depuis', loading: 'Chargement…',
+      },
       fixed: {
         wifi: 'Le réseau et le mot de passe sont enregistrés dans la puce et le QR, sans passer par notre site. S’il change, vous pouvez réécrire la puce avec le guide ou nous demander une nouvelle carte pour 9,90 €.',
         visita: 'Votre contact est enregistré dans la puce et le QR (« contact dans la puce »), sans passer par notre site. Pour le modifier, suivez le guide ou demandez-nous une nouvelle carte pour 9,90 €.',
@@ -86,7 +100,7 @@
         phone: 'Téléphone, avec l’indicatif', message: 'Premier message (facultatif)', url: 'Lien', network: 'Réseau',
         name: 'Prénom et nom', role: 'Fonction (facultatif)', company: 'Entreprise (facultatif)', email: 'E-mail (facultatif)', web: 'Site web (facultatif)',
         first_name: 'Prénom', last_name: 'Nom', photo: 'Photo', position: 'Poste', mobile: 'Mobile, avec l’indicatif',
-        phone2: 'Téléphone fixe', city: 'Ville', country: 'Pays',
+        phone2: 'Téléphone fixe', website: 'Site web', address: 'Adresse (numéro et rue)', postal_code: 'Code postal', city: 'Ville', country: 'Pays',
         social: 'Réseaux sociaux', linkedin: 'LinkedIn', x: 'X (Twitter)', instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube',
         booking: 'Rendez-vous', booking_url: 'Lien de prise de rendez-vous',
         exchange_h: 'Échange de contact',
@@ -108,7 +122,8 @@
     redes: [['network', 'select', 0], ['url', 'text', 1]],
     // Mismo orden que el pedido (js/pedido.js). [nombre, tipo, obligatorio, etiqueta]
     visita: [['photo', 'photo', 0], ['first_name', 'text', 0], ['last_name', 'text', 0], ['role', 'text', 0, 'position'], ['company', 'text', 0],
-      ['email', 'email', 0], ['phone', 'tel', 0, 'mobile'], ['phone2', 'tel', 0], ['city', 'text', 0], ['country', 'text', 0],
+      ['email', 'email', 0], ['phone', 'tel', 0, 'mobile'], ['phone2', 'tel', 0],
+      ['website', 'url', 0], ['address', 'text', 0], ['postal_code', 'text', 0], ['city', 'text', 0], ['country', 'text', 0],
       ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
       ['booking', 'heading'], ['booking_url', 'url', 0],
       ['exchange_h', 'heading'], ['exchange', 'check', 0]],
@@ -490,8 +505,11 @@
         el('td', {}, o.status === 'refunded' ? T.refunded : T.fulfil[o.fulfillment_status] || o.fulfillment_status,
           o.tracking_number ? el('small', { class: 'ft-hint', text: ` · ${T.tracking}: ${o.tracking_number}` }) : null),
         el('td', { text: money(o.amount_total, o.currency) })))))) : null;
+    const hasPage = account.cards.some((c) => c.use === 'visita' && c.editable);
+    const contactsLink = hasPage ? el('div', { class: 'account-cards' }, el('a', { class: 'account-card', href: '#contactos' },
+      el('b', { text: T.contacts.link }), el('span', { class: 'account-card-dest', text: T.contacts.linkHint }))) : null;
     show(head, proBox(),
-      el('h2', { class: 'ft-h2 account-h2', text: T.cardsTitle }), el('p', { class: 'ft-lead', text: T.cardsLead }), cards,
+      el('h2', { class: 'ft-h2 account-h2', text: T.cardsTitle }), el('p', { class: 'ft-lead', text: T.cardsLead }), cards, contactsLink,
       orders && el('h2', { class: 'ft-h2 account-h2', text: T.ordersTitle }), orders);
   }
 
@@ -509,6 +527,7 @@
       info.append(el('p', { text: T.fixed[c.use] || '' }), el('p', {}, el('a', { href: T.guideHref, text: T.guide })));
       if (c.data && c.data.ssid) info.append(el('p', { class: 'ft-hint', text: `Wi‑Fi: ${c.data.ssid}` }));
     }
+    if (c.use === 'visita' && c.editable) info.append(el('p', {}, el('a', { href: '#contactos', text: T.contacts.link + ' →' })));
     const parts = [back, info];
     if (c.editable && FIELDS[c.use]) parts.push(editForm(c));
     if (c.editable && !['visita', 'wifi'].includes(c.use)) parts.push(scheduleEditor(c));
@@ -626,7 +645,7 @@
         status.className = 'order-error';
         const code = String(r.data.error || '');
         const socialCode = /^invalid_(linkedin|x|instagram|facebook|tiktok|youtube)$/.test(code);
-        status.textContent = T.invalid[code] || (socialCode ? T.invalid.social : null) || (code === 'invalid_booking_url' ? T.invalid.invalid_url : null)
+        status.textContent = T.invalid[code] || (socialCode ? T.invalid.social : null) || (code === 'invalid_booking_url' || code === 'invalid_website' ? T.invalid.invalid_url : null)
           || (/photo/.test(code) ? T.invalid.photo : null)
           || (code.startsWith('missing_') ? T.invalid.missing : T.error);
         return;
@@ -639,6 +658,45 @@
     return form;
   }
 
+  // Contactos recibidos con «Enviar mis datos» (api/account.js?contactos=…).
+  async function contactsView() {
+    const C = T.contacts;
+    const back = el('a', { class: 'ft-btn-link', href: '#', text: C.back });
+    show(back, el('h1', { class: 'ft-h1', text: C.title }), el('p', { class: 'ft-hint', text: C.loading }));
+    const r = await api('/api/account?contactos=json');
+    if (r.status === 401) { loginView(); return; }
+    if (!r.ok) { show(back, el('p', { class: 'order-error', role: 'alert', text: T.error })); return; }
+    const list = r.data.contacts || [];
+    const head = [back, el('h1', { class: 'ft-h1', text: C.title }), el('p', { class: 'ft-lead', text: C.lead })];
+    if (!list.length) { show(...head, el('p', { class: 'note', text: C.none })); return; }
+    const q = `&lang=${lang}`;
+    const tools = el('div', { class: 'contacts-tools' },
+      el('a', { class: 'ft-btn ft-btn-sm', href: `/api/account?contactos=csv${q}`, download: '', text: C.csv }),
+      el('a', { class: 'ft-btn ft-btn-sm', href: `/api/account?contactos=vcf${q}`, download: '', text: C.vcf }));
+    const items = list.map((e) => {
+      const name = [e.first_name, e.last_name].filter(Boolean).join(' ') || e.email || e.phone;
+      const del = el('button', { class: 'ft-btn-link contacts-del', type: 'button', text: C.del });
+      const item = el('article', { class: 'card contact-item' },
+        el('div', { class: 'contact-top' }, el('b', { text: name }), el('small', { class: 'ft-hint', text: `${day(e.created_at)} · ${C.via} ${e.card}` })),
+        (e.role || e.company) ? el('p', { class: 'ft-hint', text: [e.role, e.company].filter(Boolean).join(' · ') }) : null,
+        el('p', { class: 'contact-links' },
+          e.email ? el('a', { href: `mailto:${e.email}`, text: e.email }) : null,
+          e.phone ? el('a', { href: `tel:${e.phone.replace(/[^\d+]/g, '')}`, text: e.phone }) : null),
+        e.message ? el('blockquote', { class: 'contact-msg', text: e.message }) : null,
+        el('div', { class: 'contact-actions' },
+          el('a', { class: 'ft-btn ft-btn-sm', href: `/api/account?contactos=vcf&id=${e.id}${q}`, download: '', text: C.save }), del));
+      del.addEventListener('click', async () => {
+        if (!window.confirm(C.confirm)) return;
+        del.disabled = true;
+        const d = await api('/api/account', { delete_exchange: e.id });
+        if (d.status === 401) { loginView(); return; }
+        if (d.ok) item.remove(); else { del.disabled = false; window.alert(T.error); }
+      });
+      return item;
+    });
+    show(...head, tools, el('div', { class: 'contacts-list' }, items));
+  }
+
   function logoutButton() {
     const b = el('button', { class: 'ft-btn ft-btn-sm', type: 'button', text: T.logout });
     b.addEventListener('click', async () => { await api('/api/auth/logout', {}); account = null; history.replaceState(null, '', location.pathname); loginView(); });
@@ -649,6 +707,7 @@
     if (!account) return;
     if (location.hash === '#pro') { statsView(); return; }
     if (location.hash === '#pagina') { pageView(); return; }
+    if (location.hash === '#contactos') { contactsView(); return; }
     const m = location.hash.match(/^#tarjeta-([a-z2-9]{8})$/);
     const card = m && account.cards.find((c) => c.code === m[1]);
     if (card) cardView(card); else listView();

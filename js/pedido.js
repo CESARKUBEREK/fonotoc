@@ -20,6 +20,7 @@
         name: ['Nombre y apellidos'], role: ['Cargo'], company: ['Empresa'], email: ['Email'], web: ['Web (opcional)'],
         first_name: ['Nombre'], last_name: ['Apellido'],
         position: ['Puesto'], mobile: ['Móvil', 'Con prefijo, por ejemplo +34 600 000 000.'], phone2: ['Teléfono fijo'],
+        website: ['Web', 'Por ejemplo: www.sunegocio.es'], address: ['Dirección', 'Calle y número. La página muestra el botón «Cómo llegar».'], postal_code: ['Código postal'],
         city: ['Ciudad'], country: ['País'],
         social: ['Redes sociales', 'Puede poner el usuario (@ejemplo) o el enlace del perfil.'],
         linkedin: ['LinkedIn'], x: ['X (Twitter)'], instagram: ['Instagram'], facebook: ['Facebook'], tiktok: ['TikTok'], youtube: ['YouTube'],
@@ -44,7 +45,7 @@
         photoUpload: 'No hemos podido guardar la foto. Inténtelo de nuevo o continúe sin foto.',
         visitaEmpty: 'Rellene al menos un dato de la tarjeta de visita (por ejemplo, su nombre o su teléfono).',
         social: 'Revise las redes sociales: ponga el usuario (@ejemplo) o el enlace del perfil de cada red.',
-        url: 'Revise el enlace para pedir cita: debe ser una dirección web completa.', email: 'Revise el email: debe tener la forma nombre@dominio.com.' },
+        url: 'Revise el enlace para pedir cita: debe ser una dirección web completa.', email: 'Revise el email: debe tener la forma nombre@dominio.com.', website: 'Revise la web: debe ser una dirección como www.sunegocio.es.' },
     },
     fr: {
       uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', propinas: 'Pourboires', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement' },
@@ -60,6 +61,7 @@
         name: ['Prénom et nom'], role: ['Fonction'], company: ['Entreprise'], email: ['E-mail'], web: ['Site web (facultatif)'],
         first_name: ['Prénom'], last_name: ['Nom'],
         position: ['Poste'], mobile: ['Mobile', 'Avec l’indicatif, par exemple +33 6 00 00 00 00.'], phone2: ['Téléphone fixe'],
+        website: ['Site web', 'Par exemple : www.votre-entreprise.fr'], address: ['Adresse', 'Numéro et rue. La page affiche le bouton « Itinéraire ».'], postal_code: ['Code postal'],
         city: ['Ville'], country: ['Pays'],
         social: ['Réseaux sociaux', 'Indiquez l’identifiant (@exemple) ou le lien du profil.'],
         linkedin: ['LinkedIn'], x: ['X (Twitter)'], instagram: ['Instagram'], facebook: ['Facebook'], tiktok: ['TikTok'], youtube: ['YouTube'],
@@ -84,7 +86,7 @@
         photoUpload: 'Nous n’avons pas pu enregistrer la photo. Réessayez ou continuez sans photo.',
         visitaEmpty: 'Remplissez au moins une information de la carte de visite (par exemple votre nom ou votre téléphone).',
         social: 'Vérifiez les réseaux sociaux : indiquez l’identifiant (@exemple) ou le lien du profil de chaque réseau.',
-        url: 'Vérifiez le lien de prise de rendez-vous : il doit s’agir d’une adresse web complète.', email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.' },
+        url: 'Vérifiez le lien de prise de rendez-vous : il doit s’agir d’une adresse web complète.', email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.', website: 'Vérifiez le site web : il doit s’agir d’une adresse comme www.votre-entreprise.fr.' },
     },
   }[lang];
 
@@ -110,7 +112,8 @@
     // Todo opcional: la página solo muestra lo que el cliente rellena (el servidor pide al menos un dato).
     visita: [['intro', 'heading'], ['photo', 'photo', 0], ['first_name', 'text', 0, null, 'given-name'], ['last_name', 'text', 0, null, 'family-name'],
       ['role', 'text', 0, null, 'organization-title', 'position'], ['company', 'text', 0, null, 'organization'], ['email', 'email', 0, null, 'email'],
-      ['phone', 'tel', 0, null, 'tel', 'mobile'], ['phone2', 'tel', 0], ['city', 'text', 0, null, 'address-level2'], ['country', 'text', 0, null, 'country-name'],
+      ['phone', 'tel', 0, null, 'tel', 'mobile'], ['phone2', 'tel', 0], ['website', 'url', 0, null, 'url'],
+      ['address', 'text', 0, null, 'address-line1'], ['postal_code', 'text', 0, null, 'postal-code'], ['city', 'text', 0, null, 'address-level2'], ['country', 'text', 0, null, 'country-name'],
       ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
       ['booking', 'heading'], ['booking_url', 'url', 0]],
     citas: [['name', 'text', 1], ['specialty', 'text', 1], ['url', 'url', 1]],
@@ -368,7 +371,7 @@
       const known = { config: T.errors.config, shipping_zone: T.errors.zone, shipping_country: T.errors.zone, invalid_postal_code: T.errors.postal, blocked_destination: T.errors.blocked, too_many_requests: T.errors.many,
         invalid_photo: T.errors.photo, photo_too_large: T.errors.photo, photo_upload_failed: T.errors.photoUpload,
         invalid_linkedin: T.errors.social, invalid_x: T.errors.social, invalid_instagram: T.errors.social, invalid_facebook: T.errors.social,
-        invalid_tiktok: T.errors.social, invalid_youtube: T.errors.social, invalid_booking_url: T.errors.url, missing_visita_data: T.errors.visitaEmpty, missing_staff: T.errors.missing, invalid_url: T.errors.url, invalid_email: T.errors.email };
+        invalid_tiktok: T.errors.social, invalid_youtube: T.errors.social, invalid_booking_url: T.errors.url, invalid_website: T.errors.website, missing_visita_data: T.errors.visitaEmpty, missing_staff: T.errors.missing, invalid_url: T.errors.url, invalid_email: T.errors.email };
       errorBox.textContent = known[err.message] || T.errors.generic;
       errorBox.hidden = false;
       payBtn.disabled = false; payBtn.textContent = T.pay;

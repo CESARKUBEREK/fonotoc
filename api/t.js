@@ -13,7 +13,7 @@ import { photoForVcard } from '../lib/fotos.js';
 import { classifyDestination, hostOf } from '../lib/destinos-control.js';
 import { scanContext } from '../lib/pro.js';
 import { createExchange, markExchangeEmailed } from '../lib/db.js';
-import { parseExchange, recipient, exchangeEmail } from '../lib/intercambio.js';
+import { parseExchange, recipient, exchangeEmail, copyEmail } from '../lib/intercambio.js';
 import { sendEmail } from '../lib/email.js';
 import { sameOrigin } from '../lib/auth.js';
 import { allow, ipHash } from '../lib/ratelimit.js';
@@ -23,7 +23,7 @@ const T = {
     missing: ['Esta tarjeta todavía no está activa', 'Si acaba de recibirla, puede tardar unos minutos. Si el problema sigue, escríbanos a contact@fonotap.com.'],
     off: ['Esta tarjeta está desactivada', 'Su dueño la ha desactivado.'],
     call: 'Llamar', whatsapp: 'WhatsApp', email: 'Email', web: 'Web', save: 'Guardar contacto', by: 'Tarjeta NFC de',
-    phone: 'Móvil', phone2: 'Teléfono', location: 'Ubicación', social: 'Redes sociales', booking: 'Citas', book: 'Pedir cita', madeWith: 'Tarjeta creada con',
+    phone: 'Móvil', phone2: 'Teléfono', location: 'Ubicación', directions: 'Cómo llegar', social: 'Redes sociales', booking: 'Citas', book: 'Pedir cita', madeWith: 'Tarjeta creada con',
     blocked: ['Este enlace no está disponible', 'El destino de esta tarjeta se ha bloqueado por seguridad. Si es su tarjeta, escríbanos a contact@fonotap.com.'],
     leaving: 'Va a salir de Fonotap', leavingText: 'Esta tarjeta abre una página de otro sitio web:', go: 'Continuar a', back: 'No continuar',
     leavingNote: 'Fonotap no controla el contenido de ese sitio. Si le parece sospechoso, no introduzca datos y denúncielo.',
@@ -37,6 +37,8 @@ const T = {
       first_name: 'Nombre', last_name: 'Apellido', email: 'Email', phone: 'Teléfono', company: 'Empresa (opcional)', role: 'Puesto (opcional)', message: 'Mensaje (opcional)',
       either: 'Email o teléfono: al menos uno.',
       consent: (n) => `Acepto que Fonotap envíe estos datos a ${n || 'el dueño de esta tarjeta'} y los guarde 12 meses solo para entregárselos.`,
+      copy: (n) => `Recibir también por email el contacto de ${n || 'esta tarjeta'}`,
+      copied: (e) => `También le hemos enviado su contacto a ${e}.`,
       privacy: 'Privacidad', send: 'Enviar mis datos',
       sent: (n) => [`Datos enviados`, `${n || 'El dueño de la tarjeta'} ha recibido sus datos por email.`],
       saveToo: 'Guardar su contacto', back: 'Volver a la tarjeta',
@@ -56,7 +58,7 @@ const T = {
     missing: ['Cette carte n’est pas encore active', 'Si vous venez de la recevoir, cela peut prendre quelques minutes. Sinon, écrivez-nous à contact@fonotap.com.'],
     off: ['Cette carte est désactivée', 'Son propriétaire l’a désactivée.'],
     call: 'Appeler', whatsapp: 'WhatsApp', email: 'E-mail', web: 'Site web', save: 'Enregistrer le contact', by: 'Carte NFC',
-    phone: 'Mobile', phone2: 'Téléphone', location: 'Adresse', social: 'Réseaux sociaux', booking: 'Rendez-vous', book: 'Prendre rendez-vous', madeWith: 'Carte créée avec',
+    phone: 'Mobile', phone2: 'Téléphone', location: 'Adresse', directions: 'Itinéraire', social: 'Réseaux sociaux', booking: 'Rendez-vous', book: 'Prendre rendez-vous', madeWith: 'Carte créée avec',
     blocked: ['Ce lien n’est pas disponible', 'La destination de cette carte a été bloquée par sécurité. Si c’est votre carte, écrivez-nous à contact@fonotap.com.'],
     leaving: 'Vous quittez Fonotap', leavingText: 'Cette carte ouvre une page d’un autre site :', go: 'Continuer vers', back: 'Ne pas continuer',
     leavingNote: 'Fonotap ne contrôle pas le contenu de ce site. S’il vous semble suspect, ne saisissez aucune donnée et signalez-le.',
@@ -70,6 +72,8 @@ const T = {
       first_name: 'Prénom', last_name: 'Nom', email: 'E-mail', phone: 'Téléphone', company: 'Entreprise (facultatif)', role: 'Poste (facultatif)', message: 'Message (facultatif)',
       either: 'E-mail ou téléphone : au moins l’un des deux.',
       consent: (n) => `J’accepte que Fonotap transmette ces données à ${n || 'la personne titulaire de cette carte'} et les conserve 12 mois uniquement pour les lui remettre.`,
+      copy: (n) => `Recevoir aussi par e-mail le contact de ${n || 'cette carte'}`,
+      copied: (e) => `Nous vous avons aussi envoyé son contact à ${e}.`,
       privacy: 'Confidentialité', send: 'Envoyer mes coordonnées',
       sent: (n) => ['Coordonnées envoyées', `${n || 'La personne titulaire de la carte'} a reçu vos coordonnées par e-mail.`],
       saveToo: 'Enregistrer son contact', back: 'Retour à la carte',
@@ -148,6 +152,8 @@ const ICON = {
   pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   cal: '<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
   fixed: '<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/>',
+  globe: '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/>',
+  route: '<path d="M3 11l18-8-8 18-2-8z"/>',
   other: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
   save: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
   chev: '<path d="m9 18 6-6-6-6"/>',
@@ -172,6 +178,7 @@ ${input('phone', 'tel', 'tel', ' maxlength="40" inputmode="tel"')}
 <div class="ex-2">${input('company', 'text', 'organization', ' maxlength="120"')}${input('role', 'text', 'organization-title', ' maxlength="120"')}</div>
 <label>${esc(t.message)}<textarea name="message" rows="3" maxlength="500" autocomplete="off"></textarea></label>
 <label class="ex-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<label class="ex-ok"><input type="checkbox" name="copy" value="si" checked><span>${esc(t.copy(personName(d).full || d.company))}</span></label>
 <label class="ex-ok"><input type="checkbox" name="consent" value="si" required><span>${esc(t.consent(personName(d).full || d.company))} <a href="https://fonotap.com/${lang === 'fr' ? 'fr/politique-de-confidentialite.html' : 'politica-de-privacidad.html'}#intercambio" target="_blank" rel="noopener">${esc(t.privacy)}</a></span></label>
 <button type="submit">${esc(t.send)}</button></form></section>`;
 }
@@ -199,18 +206,25 @@ function contactPage(lang, code, d) {
   ].filter(Boolean);
   const row = (kind, label, value, href, ext) => `<a class="row" href="${esc(href)}"${ext ? ' rel="noopener" target="_blank"' : ''}><span class="ic">${icon(kind)}</span><span class="tx"><small>${esc(label)}</small><span>${esc(value)}</span></span>${icon('chev', 'chev')}</a>`;
   const digits2 = String(d.phone2 || '').replace(/[^\d+]/g, '');
-  const place = [d.city, d.country].filter(Boolean).join(', ');
+  // Dirección: calle, código postal + ciudad, país. Con calle, «Cómo llegar» abre la ruta en Google Maps
+  // (también en iPhone, en la app o en el navegador); solo con ciudad o país, una búsqueda en el mapa.
+  const place = [d.address, [d.postal_code, d.city].filter(Boolean).join(' '), d.country].filter(Boolean).join(', ');
+  const mapUrl = d.address ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(place)
+    : 'https://www.google.com/maps/search/' + encodeURIComponent(place);
+  const website = safeUrl(d.website);
   const contact = [
     digits && row('phone', t.phone, d.phone, `tel:${digits}`),
     digits2 && row('fixed', t.phone2, d.phone2, `tel:${digits2}`),
     email && row('email', t.email, email, `mailto:${email}`),
-    place && row('pin', t.location, place, 'https://www.google.com/maps/search/' + encodeURIComponent(place), true),
+    website && row('globe', t.web, short(website), website, true),
+    place && row('pin', d.address ? `${t.location} · ${t.directions}` : t.location, place, mapUrl, true),
   ].filter(Boolean);
   const social = socialLinks(d).map(([kind, name, show, url]) => row(kind, name, show, url, true));
   const booking = safeUrl(d.booking_url);
   const bookingHost = booking ? new URL(booking).hostname.replace(/^www\./, '') : '';
   const exchange = exchangeEnabled(d);
   if (booking) quick.push(`<a href="${esc(booking)}" rel="noopener" target="_blank">${icon('cal')}${esc(t.booking)}</a>`);
+  if (d.address && quick.length < 4) quick.push(`<a href="${esc(mapUrl)}" rel="noopener" target="_blank">${icon('route')}${esc(t.directions)}</a>`);
   const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#D53A1F"><title>${esc(title || 'Fonotap')}</title>
@@ -330,7 +344,7 @@ function exchangeAnswer(lang, code, [title, text], status, buttons) {
 // No cuenta como lectura de la tarjeta. Si el email falla, los datos quedan guardados
 // (fonotap.contact_exchanges con emailed = false) para reenviarlos a mano.
 export async function handleExchange(request, code, deps = {}) {
-  const db = { createExchange, markExchangeEmailed, sendEmail, allow, ipHash, ...deps };
+  const db = { createExchange, markExchangeEmailed, sendEmail, allow, ipHash, photoForVcard, ...deps };
   let body = {};
   try { body = Object.fromEntries(new URLSearchParams(await request.text())); } catch { body = {}; }
   const lang = body.lang === 'fr' ? 'fr' : 'es';
@@ -363,7 +377,19 @@ export async function handleExchange(request, code, deps = {}) {
   } else {
     console.error('exchange_no_recipient', card.id);
   }
-  return exchangeAnswer(lang, code, t.sent(owner), 200,
+  // Copia para el visitante: el contacto del dueño (con su foto), a su propio email.
+  let copied = false;
+  if (data.copy && data.email && card.data) {
+    try {
+      const photo = await db.photoForVcard(photoUrl(card.data.photo));
+      await db.sendEmail({ to: data.email, ...copyEmail(lang, card.data, `https://fonotap.com/t/${code}?lang=${lang}`, photo) });
+      copied = true;
+    } catch (e) {
+      console.error('exchange_copy_failed', card.id, e.message);
+    }
+  }
+  const [title, text] = t.sent(owner);
+  return exchangeAnswer(lang, code, [title, copied ? `${text} ${t.copied(data.email)}` : text], 200,
     `<a class="main" href="/t/${code}?vcf=1" download>${esc(t.saveToo)}</a>${back.replace('#intercambio', '')}`);
 }
 

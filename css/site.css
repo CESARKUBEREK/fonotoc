@@ -526,3 +526,13 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
 .tm-note{margin:var(--space-6) 0 0;font-size:13px;line-height:19px;color:var(--ink-muted);max-width:720px}
 .tm-piloto{margin:0;font-size:13px;line-height:18px;color:var(--ink-muted)}
 .form label.check-row{display:flex;gap:10px;align-items:flex-start;font-weight:400}.form label.check-row input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--toc)}
+/* Contactos recibidos (espacio cliente) */
+.contacts-tools{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-4) 0}
+.contacts-list{display:grid;gap:var(--space-3)}
+.contact-item{display:grid;gap:6px;padding:var(--space-4) var(--space-6)}
+.contact-item p{margin:0}
+.contact-top{display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;align-items:baseline}
+.contact-links{display:flex;flex-wrap:wrap;gap:4px 16px;overflow-wrap:anywhere}
+.contact-msg{margin:4px 0 0;padding-left:12px;border-left:3px solid var(--line);white-space:pre-wrap;color:var(--ink-muted)}
+.contact-actions{display:flex;gap:var(--space-4);align-items:center;margin-top:6px}
+.contacts-del{color:var(--ink-muted)}
