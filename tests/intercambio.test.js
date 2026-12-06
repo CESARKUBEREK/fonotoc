@@ -136,3 +136,85 @@ test('espacio cliente: exchange solo admite «no»', () => {
   assert.equal(cardData('visita', { ...ANA, exchange: 'si' }).exchange, undefined);
   assert.throws(() => cardData('visita', { exchange: 'no' }), /missing_visita_data/);
 });
+
+// ===== Mejoras del 6/12/2026, tarde: web y dirección, copia para el visitante, contactos recibidos =====
+import { vcard } from '../lib/destinations.js';
+import { copyEmail, exchangesCsv, exchangesVcf } from '../lib/intercambio.js';
+import account from '../api/account.js';
+
+test('web y dirección: se validan, salen en la ficha con «Cómo llegar» y en el vCard', async () => {
+  const d = cardData('visita', { ...ANA, website: 'www.estudio.es', address: 'Calle Mayor 5', postal_code: '28013', city: 'Madrid', country: 'España' });
+  assert.equal(d.website, 'https://www.estudio.es/');
+  assert.throws(() => cardData('visita', { ...ANA, website: 'javascript:alert(1)' }), /invalid_website/);
+  const v = vcard(d);
+  assert.match(v, /ADR;TYPE=WORK:;;Calle Mayor 5;Madrid;;28013;España/);
+  assert.match(v, /URL;TYPE=WORK:https:\/\/www.estudio.es\//);
+  globalThis.fetch = async () => new Response(JSON.stringify({ use: 'visita', data: { ...d, variant: 'pagina' }, active: true, lang: 'es' }));
+  const html = await (await t.fetch(new Request('https://fonotap.com/api/t?code=abcd2345'))).text();
+  assert.match(html, /google.com\/maps\/dir\/\?api=1&amp;destination=Calle%20Mayor%205%2C%2028013%20Madrid%2C%20Espa%C3%B1a/);
+  assert.match(html, /Ubicación · Cómo llegar/);
+  assert.match(html, />estudio.es</);
+  // Solo ciudad: búsqueda, sin «Cómo llegar».
+  globalThis.fetch = async () => new Response(JSON.stringify({ use: 'visita', data: { ...ANA, city: 'Madrid', variant: 'pagina' }, active: true, lang: 'es' }));
+  const html2 = await (await t.fetch(new Request('https://fonotap.com/api/t?code=abcd2345'))).text();
+  assert.match(html2, /maps\/search\/Madrid/);
+  assert.doesNotMatch(html2, /Cómo llegar/);
+});
+
+test('copia: el visitante recibe el contacto del dueño si lo pide', async () => {
+  const owner = { ...ANA, phone: '+34 600 11 22 33' };
+  const { log, deps: d } = deps({ id: 'x3', lang: 'es', card_email: 'ana@estudio.es', first_name: 'Ana', data: owner }, { photoForVcard: async () => null });
+  const res = await handleExchange(post({ ...OK, copy: 'si' }), 'abcd2345', d);
+  const html = await res.text();
+  assert.equal(log.sent.length, 2);
+  assert.equal(log.sent[1].to, 'luis@taller.es');
+  assert.match(log.sent[1].subject, /El contacto de Ana Pérez/);
+  assert.equal(log.sent[1].replyTo, 'ana@estudio.es');
+  assert.match(Buffer.from(log.sent[1].attachments[0].content, 'base64').toString(), /FN:Ana Pérez/);
+  assert.match(html, /También le hemos enviado su contacto a luis@taller.es/);
+  // Sin la casilla, o sin email, no hay copia.
+  const b = deps({ id: 'x4', lang: 'es', card_email: 'ana@estudio.es', data: owner }, { photoForVcard: async () => null });
+  await handleExchange(post(OK), 'abcd2345', b.deps);
+  await handleExchange(post({ ...OK, copy: 'si', email: '' }), 'abcd2345', b.deps);
+  assert.equal(b.log.sent.length, 2, 'solo los dos avisos al dueño');
+  assert.match(exchangeForm('es', 'abcd2345', ANA), /name="copy" value="si" checked/);
+  assert.match(copyEmail('fr', owner, 'https://fonotap.com/t/abcd2345').subject, /Le contact de Ana Pérez/);
+});
+
+test('contactos recibidos: CSV sin fórmulas y .vcf con todos', () => {
+  const list = [
+    { created_at: '2026-12-06T18:00:00Z', first_name: 'Luis', last_name: 'García', email: 'luis@taller.es', phone: '+34 611 22 33 44', company: '=HYPERLINK("x")', message: 'Hola; "qué tal"', card: 'Ana Pérez' },
+    { created_at: '2026-12-05T10:00:00Z', first_name: 'Marie', phone: '+33 6 11 22 33 44', card: 'Ana Pérez' },
+  ];
+  const csv = exchangesCsv(list, 'es');
+  assert.ok(csv.startsWith('﻿Fecha;Nombre;'));
+  assert.match(csv, /;\+34 611 22 33 44;/, 'el teléfono no se toca');
+  assert.match(csv, /;'=HYPERLINK\(""x""\)|;"'=HYPERLINK\(""x""\)"/);
+  assert.match(csv, /"Hola; ""qué tal"""/);
+  const vcf = exchangesVcf(list);
+  assert.equal((vcf.match(/BEGIN:VCARD/g) || []).length, 2);
+});
+
+test('contactos recibidos: API con sesión (lista, CSV, borrar)', async () => {
+  const cookie = { cookie: 'ft_session=' + 's'.repeat(43) };
+  const calls = [];
+  globalThis.fetch = async (url, opts = {}) => {
+    calls.push({ url: String(url), body: opts.body });
+    if (String(url).includes('fonotap_session_email')) return new Response(JSON.stringify('ana@example.com'));
+    if (String(url).includes('fonotap_exchanges_list')) return new Response(JSON.stringify([{ id: '11111111-1111-1111-1111-111111111111', first_name: 'Luis', email: 'luis@taller.es', created_at: '2026-12-06T18:00:00Z', card: 'Ana' }]));
+    if (String(url).includes('fonotap_exchange_delete')) return new Response('true');
+    return new Response('{}', { status: 404 });
+  };
+  let res = await account.fetch(new Request('https://fonotap.test/api/account?contactos=json', { headers: cookie }));
+  assert.equal((await res.json()).contacts[0].first_name, 'Luis');
+  res = await account.fetch(new Request('https://fonotap.test/api/account?contactos=csv&lang=fr', { headers: cookie }));
+  assert.match(res.headers.get('content-disposition'), /contactos-fonotap-.*\.csv/);
+  assert.match(await res.text(), /Prénom/);
+  res = await account.fetch(new Request('https://fonotap.test/api/account?contactos=vcf&id=11111111-1111-1111-1111-111111111111', { headers: cookie }));
+  assert.match(await res.text(), /FN:Luis/);
+  res = await account.fetch(new Request('https://fonotap.test/api/account', { method: 'POST', headers: { ...cookie, 'content-type': 'application/json', origin: 'https://fonotap.test' }, body: JSON.stringify({ delete_exchange: '11111111-1111-1111-1111-111111111111' }) }));
+  assert.equal(res.status, 200);
+  assert.match(calls.at(-1).body, /"p_email":"ana@example.com"/, 'solo los contactos de su cuenta');
+  res = await account.fetch(new Request('https://fonotap.test/api/account?contactos=json'));
+  assert.equal(res.status, 401, 'sin sesión no hay contactos');
+});

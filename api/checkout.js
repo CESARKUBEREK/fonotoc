@@ -32,7 +32,7 @@ export default {
       return Response.json({ error: e.code || 'invalid_body' }, { status: 400 });
     }
     const extra = await blockedDomains();
-    const destinations = order.cards.flatMap((c) => [destinationFor(c.use, c.data), ...(c.use === 'visita' ? [c.data.other_url, c.data.booking_url] : [])]);
+    const destinations = order.cards.flatMap((c) => [destinationFor(c.use, c.data), ...(c.use === 'visita' ? [c.data.other_url, c.data.booking_url, c.data.website] : [])]);
     if (destinations.some((d) => d && classifyDestination(d, extra) === 'blocked')) {
       return Response.json({ error: 'blocked_destination' }, { status: 400 });
     }
