@@ -16,6 +16,7 @@ Sitio estático (HTML + CSS) de Fonotap: tarjetas NFC + QR configuradas y listas
 ```
 
 - **Precios: una sola fuente, `lib/catalogo-datos.js`.** La usan el servidor (`lib/catalog.js`, que calcula el importe del pago), la página de pedido (`js/catalogo.js`, generado) y todas las páginas (marcas `{{precio:3}}`, `{{unidad:3}}`, `{{ahorro:3}}`, `{{ahorro-pct:3}}`, `{{separado:3}}`, `{{diferencia:3:1}}`, `{{importe:1}}` para JSON-LD, `{{extra:reposicion}}`). La lista completa está al principio de `scripts/build.mjs`. Una marca desconocida detiene el generador.
+- **Testimonios: `lib/testimonios-datos.js`.** Solo clientes reales con autorización firmada y capturas de Google en `img/testimonios/`. La marca `{{testimonios:es}}` / `{{testimonios:fr}}` (inicio y página de reseñas) no escribe nada hasta que haya 3 publicados; el generador se detiene si a uno le falta la autorización, una captura o las cifras no cuadran con las fechas.
 - **Caché:** el generador añade `?v=<huella del archivo>` a cada CSS, JS e imagen propios, así que `css/`, `js/` e `img/` se sirven con caché de un año (`immutable`). Ya no hay que cambiar números de versión a mano.
 - **CSP:** los `<script>` en línea se permiten por su huella SHA-256, que el generador recalcula en `vercel.json`. Si se añade un script en línea, basta con `npm run generar`.
 - El script se llama `generar` y no `build` a propósito: si `package.json` tuviera un script `build`, Vercel lo ejecutaría y esperaría una carpeta `public`, y el despliegue fallaría.

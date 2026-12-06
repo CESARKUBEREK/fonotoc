@@ -21,12 +21,16 @@
 //   {{ahorro-pct:CÓDIGO}}     41                 ahorro en %, redondeado hacia abajo (nunca se exagera)
 //   {{diferencia:A:B}}        15 €               precio de A − precio de B
 //   {{extra:NOMBRE}}          9,90 €             EXTRAS del catálogo
+//   {{testimonios:es|fr}}     <section>…         sección de testimonios (lib/testimonios-datos.js);
+//                                                vacía mientras haya menos de MIN_TESTIMONIOS publicados
 // Una marca desconocida detiene el generador.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative, resolve, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRODUCTOS, EXTRAS, ENVIO } from '../lib/catalogo-datos.js';
+import { TESTIMONIOS, MIN_TESTIMONIOS, MAX_TESTIMONIOS } from '../lib/testimonios-datos.js';
+import { seccionTestimonios } from '../lib/testimonios.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -67,8 +71,12 @@ const MARCAS = {
   },
 };
 
-export function applyMarks(text, file = '') {
+export function applyMarks(text, file = '', testimonios = TESTIMONIOS) {
   return text.replace(/\{\{([a-z-]+):([^}]+)\}\}/g, (m, kind, args) => {
+    if (kind === 'testimonios') {
+      const prefijo = '../'.repeat(file.split('/').length - 1);
+      return seccionTestimonios(testimonios, { lang: args, min: MIN_TESTIMONIOS, max: MAX_TESTIMONIOS, root: ROOT, prefijo });
+    }
     const fn = MARCAS[kind];
     if (!fn) throw new Error(`${file}: marca desconocida ${m}`);
     return fn(...args.split(':'));
