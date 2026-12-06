@@ -101,6 +101,10 @@
     {
       "source": "/t/:code",
       "destination": "/api/t?code=:code"
+    },
+    {
+      "source": "/n/:slug",
+      "destination": "/api/n?slug=:slug"
     }
   ]
 }

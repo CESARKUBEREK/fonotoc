@@ -131,9 +131,310 @@
     try { data = await res.json(); } catch { /* vacío */ }
     return { ok: res.ok, status: res.status, data };
   };
-  const show = (...nodes) => { root.replaceChildren(...nodes); window.scrollTo(0, 0); };
+  const show = (...nodes) => { root.replaceChildren(...nodes.filter((n) => n != null && n !== false)); window.scrollTo(0, 0); };
 
   let account = null;
+
+  // ---------- Fonotap Pro ----------
+  const PRICE = { pro_mensual: root.dataset.proMes || '9,90 €', pro_anual: root.dataset.proAnio || '99 €' };
+  const P = {
+    es: {
+      title: 'Fonotap Pro', lead: 'Vea cuántas lecturas consigue cada tarjeta y cada empleado, cambie el destino según la hora y tenga una página para su negocio.',
+      features: ['Lecturas por día, hora, NFC o QR y tipo de teléfono', 'Ranking por empleado con el kit por empleado', 'Destino según la hora: menú del día, carta, reservas…', 'Mini-página del negocio en fonotap.com/n/…'],
+      trial: 'Probar 3 meses gratis', trialNote: 'Sin tarjeta y sin cobro automático: al terminar, usted decide.',
+      monthly: (p) => `${p} al mes`, yearly: (p) => `${p} al año`, yearlyNote: 'dos meses gratis', optional: 'Opcional y sin permanencia. Sus tarjetas funcionan igual sin Pro.',
+      going: 'Abriendo el pago…', manage: 'Gestionar la suscripción', stats: 'Ver estadísticas', page: 'Mi mini-página',
+      st: { trial: (d) => `Prueba gratis hasta el ${d}`, active: (d) => d ? `Activo · se renueva el ${d}` : 'Activo', canceling: (d) => `Activo hasta el ${d} · no se renovará`,
+        past_due: 'Pago pendiente: actualice su tarjeta para no perder Pro', canceled: 'Pro cancelado' },
+      subscribe: 'Contratar Pro', thanks: 'Gracias. Pro se activa en unos segundos.',
+      statsTitle: 'Estadísticas', range: { 7: '7 días', 30: '30 días', 90: '3 meses', 365: '12 meses' },
+      total: 'Lecturas', channel: { nfc: 'Con NFC', qr: 'Con el QR', desconocido: 'Sin distinguir' }, device: { ios: 'iPhone', android: 'Android', otro: 'Otros' },
+      byDay: 'Lecturas por día', byHour: 'Por hora del día (hora de Francia y España)', byCard: 'Por tarjeta y por empleado', noData: 'Todavía no hay lecturas en este periodo.',
+      channelNote: 'Las tarjetas grabadas antes de Pro no distinguen NFC y QR: cuentan como «sin distinguir».',
+      card: 'Tarjeta', reads: 'Lecturas',
+      schedTitle: 'Destino según la hora', schedLead: 'En estas franjas la tarjeta abre otro destino; fuera de ellas, el de siempre. Hora de Francia y España.',
+      schedPromo: 'Con Fonotap Pro, esta tarjeta puede abrir un destino distinto según la hora: el menú del día a mediodía, la carta por la noche…',
+      days: ['L', 'M', 'X', 'J', 'V', 'S', 'D'], daysLong: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'],
+      from: 'De', to: 'a', url: 'Abre', add: 'Añadir una franja', remove: 'Quitar', saveSched: 'Guardar las franjas', savedSched: 'Guardado. La tarjeta ya sigue estas franjas.',
+      pendingSched: 'Destino nuevo: lo revisamos antes de usarlo; mientras, se muestra un aviso antes de salir.',
+      pageTitle: 'Mi mini-página', pageLead: 'Una página sencilla para su negocio: horario, dirección, teléfono y botones para reservar o dejar una reseña.',
+      pagePromo: 'Con Fonotap Pro tiene una mini-página para su negocio en fonotap.com/n/…, que puede abrir cualquiera de sus tarjetas.',
+      f: { slug: 'Dirección de la página', name: 'Nombre del negocio', tagline: 'Frase corta (opcional)', hours: 'Horario (opcional)', address: 'Dirección (opcional)',
+        phone: 'Teléfono (opcional)', whatsapp: 'WhatsApp (opcional)', email: 'Email (opcional)', review_url: 'Enlace para dejar una reseña en Google (opcional)',
+        booking_url: 'Enlace para reservar (opcional)', menu_url: 'Enlace de la carta (opcional)', instagram_url: 'Instagram (opcional)',
+        links: 'Otros enlaces (hasta 6)', label: 'Texto del botón', lang: 'Idioma de la página', published: 'Publicada (visible para todos)' },
+      langs: { es: 'Español', fr: 'Francés' }, useReview: 'Usar el de mi tarjeta de reseñas', addLink: 'Añadir un enlace',
+      savePage: 'Guardar la página', savedPage: 'Guardado.', viewPage: 'Ver mi página', views: (n) => n === 1 ? '1 visita' : `${n} visitas`,
+      pageHint: 'Para que una tarjeta la abra, ponga esta dirección como destino de la tarjeta.',
+      err: { slug_taken: 'Esa dirección ya la usa otro negocio. Pruebe otra.', invalid_slug: 'La dirección solo puede tener letras sin acentos, números y guiones (3 a 40).',
+        missing_name: 'Escriba el nombre del negocio.', invalid_url: 'Revise los enlaces: deben ser direcciones web completas.', invalid_email: 'Revise el email.',
+        missing_label: 'Cada enlace necesita un texto.', blocked_destination: 'Uno de los enlaces no se puede usar en Fonotap.', invalid_time: 'Revise las horas.',
+        missing_weekdays: 'Marque al menos un día en cada franja.', too_many: 'Como máximo 6.', not_pro: 'Esta función necesita Fonotap Pro.', trial_unavailable: 'La prueba gratis ya no está disponible para esta cuenta.' },
+    },
+    fr: {
+      title: 'Fonotap Pro', lead: 'Voyez combien de lectures obtient chaque carte et chaque employé, changez la destination selon l’heure et ayez une page pour votre établissement.',
+      features: ['Lectures par jour, heure, NFC ou QR et type de téléphone', 'Classement par employé avec le kit par employé', 'Destination selon l’heure : menu du jour, carte, réservations…', 'Mini-page de l’établissement sur fonotap.com/n/…'],
+      trial: 'Essayer 3 mois gratuits', trialNote: 'Sans carte bancaire ni prélèvement automatique : à la fin, vous décidez.',
+      monthly: (p) => `${p} par mois`, yearly: (p) => `${p} par an`, yearlyNote: 'deux mois offerts', optional: 'En option et sans engagement. Vos cartes fonctionnent de la même façon sans Pro.',
+      going: 'Ouverture du paiement…', manage: 'Gérer l’abonnement', stats: 'Voir les statistiques', page: 'Ma mini-page',
+      st: { trial: (d) => `Essai gratuit jusqu’au ${d}`, active: (d) => d ? `Actif · renouvelé le ${d}` : 'Actif', canceling: (d) => `Actif jusqu’au ${d} · ne sera pas renouvelé`,
+        past_due: 'Paiement en attente : mettez à jour votre carte pour garder Pro', canceled: 'Pro résilié' },
+      subscribe: 'S’abonner à Pro', thanks: 'Merci. Pro s’active dans quelques secondes.',
+      statsTitle: 'Statistiques', range: { 7: '7 jours', 30: '30 jours', 90: '3 mois', 365: '12 mois' },
+      total: 'Lectures', channel: { nfc: 'En NFC', qr: 'Avec le QR', desconocido: 'Non distinguées' }, device: { ios: 'iPhone', android: 'Android', otro: 'Autres' },
+      byDay: 'Lectures par jour', byHour: 'Par heure de la journée (heure de Paris)', byCard: 'Par carte et par employé', noData: 'Pas encore de lecture sur cette période.',
+      channelNote: 'Les cartes gravées avant Pro ne distinguent pas NFC et QR : elles comptent comme « non distinguées ».',
+      card: 'Carte', reads: 'Lectures',
+      schedTitle: 'Destination selon l’heure', schedLead: 'Pendant ces plages, la carte ouvre une autre destination ; en dehors, la destination habituelle. Heure de Paris.',
+      schedPromo: 'Avec Fonotap Pro, cette carte peut ouvrir une destination différente selon l’heure : le menu du jour à midi, la carte le soir…',
+      days: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], daysLong: ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'],
+      from: 'De', to: 'à', url: 'Ouvre', add: 'Ajouter une plage', remove: 'Retirer', saveSched: 'Enregistrer les plages', savedSched: 'Enregistré. La carte suit déjà ces plages.',
+      pendingSched: 'Nouvelle destination : nous la vérifions avant de l’utiliser ; en attendant, un avertissement s’affiche avant de quitter le site.',
+      pageTitle: 'Ma mini-page', pageLead: 'Une page simple pour votre établissement : horaires, adresse, téléphone et boutons pour réserver ou laisser un avis.',
+      pagePromo: 'Avec Fonotap Pro, vous avez une mini-page pour votre établissement sur fonotap.com/n/…, que n’importe laquelle de vos cartes peut ouvrir.',
+      f: { slug: 'Adresse de la page', name: 'Nom de l’établissement', tagline: 'Phrase courte (facultatif)', hours: 'Horaires (facultatif)', address: 'Adresse (facultatif)',
+        phone: 'Téléphone (facultatif)', whatsapp: 'WhatsApp (facultatif)', email: 'E-mail (facultatif)', review_url: 'Lien pour laisser un avis Google (facultatif)',
+        booking_url: 'Lien de réservation (facultatif)', menu_url: 'Lien de la carte (facultatif)', instagram_url: 'Instagram (facultatif)',
+        links: 'Autres liens (6 au maximum)', label: 'Texte du bouton', lang: 'Langue de la page', published: 'Publiée (visible par tous)' },
+      langs: { es: 'Espagnol', fr: 'Français' }, useReview: 'Utiliser celui de ma carte d’avis', addLink: 'Ajouter un lien',
+      savePage: 'Enregistrer la page', savedPage: 'Enregistré.', viewPage: 'Voir ma page', views: (n) => n === 1 ? '1 visite' : `${n} visites`,
+      pageHint: 'Pour qu’une carte l’ouvre, indiquez cette adresse comme destination de la carte.',
+      err: { slug_taken: 'Cette adresse est déjà utilisée. Essayez-en une autre.', invalid_slug: 'L’adresse ne peut contenir que des lettres sans accent, des chiffres et des tirets (3 à 40).',
+        missing_name: 'Indiquez le nom de l’établissement.', invalid_url: 'Vérifiez les liens : ce doivent être des adresses web complètes.', invalid_email: 'Vérifiez l’e-mail.',
+        missing_label: 'Chaque lien a besoin d’un texte.', blocked_destination: 'L’un des liens ne peut pas être utilisé sur Fonotap.', invalid_time: 'Vérifiez les heures.',
+        missing_weekdays: 'Cochez au moins un jour par plage.', too_many: '6 au maximum.', not_pro: 'Cette fonction nécessite Fonotap Pro.', trial_unavailable: 'L’essai gratuit n’est plus disponible pour ce compte.' },
+    },
+  }[lang];
+  const errText = (code) => P.err[code] || T.error;
+  let pro = null; // { status, stats }
+  let statsDays = 30;
+
+  async function loadPro(days = statsDays) {
+    const r = await api(`/api/pro?days=${days}`);
+    if (r.ok) { pro = r.data; statsDays = days; }
+    return r;
+  }
+
+  function goCheckout(plan, btn, status) {
+    return async () => {
+      btn.disabled = true; const label = btn.textContent; btn.textContent = P.going;
+      const r = await api('/api/pro', { action: 'checkout', plan, lang });
+      if (r.ok && r.data.url) { location.href = r.data.url; return; }
+      btn.disabled = false; btn.textContent = label; status.textContent = errText(r.data.error);
+    };
+  }
+
+  function statusLine(s) {
+    if (s.status === 'trial' && s.pro) return P.st.trial(day(s.trial_ends_at));
+    if (s.status === 'active') return s.cancel_at_period_end && s.current_period_end ? P.st.canceling(day(s.current_period_end)) : P.st.active(s.current_period_end ? day(s.current_period_end) : '');
+    if (s.status === 'past_due') return P.st.past_due;
+    if (s.status === 'canceled') return P.st.canceled;
+    return '';
+  }
+
+  // Recuadro de Pro: estado y accesos si lo tiene; si no, qué incluye, la prueba y los precios.
+  function proBox() {
+    if (!pro) return null;
+    const s = pro.status;
+    const status = el('p', { class: 'order-error', role: 'status' });
+    const box = el('div', { class: 'card pro-box', id: 'pro-box' }, el('h2', { class: 'ft-h3', text: P.title }));
+    const buy = () => {
+      const m = el('button', { class: 'ft-btn ft-btn-primary', type: 'button', text: P.monthly(PRICE.pro_mensual) });
+      const y = el('button', { class: 'ft-btn', type: 'button', text: P.yearly(PRICE.pro_anual) });
+      m.addEventListener('click', goCheckout('pro_mensual', m, status));
+      y.addEventListener('click', goCheckout('pro_anual', y, status));
+      return el('div', { class: 'pro-actions' }, m, y, el('small', { class: 'ft-hint', text: P.yearlyNote }));
+    };
+    if (s.pro) {
+      box.append(el('p', { class: 'pro-status', text: statusLine(s) }),
+        el('div', { class: 'pro-actions' }, el('a', { class: 'ft-btn ft-btn-primary', href: '#pro', text: P.stats }), el('a', { class: 'ft-btn', href: '#pagina', text: P.page })));
+      if (s.status === 'trial') box.append(el('p', { class: 'ft-hint', text: P.subscribe }), buy());
+    } else {
+      box.append(el('p', { text: P.lead }), el('ul', { class: 'pro-features' }, P.features.map((f) => el('li', { text: f }))));
+      if (s.status === 'canceled' || s.status === 'past_due') box.append(el('p', { class: 'pro-status', text: statusLine(s) }));
+      if (s.trial_available) {
+        const t = el('button', { class: 'ft-btn ft-btn-primary', type: 'button', text: P.trial });
+        t.addEventListener('click', async () => {
+          t.disabled = true;
+          const r = await api('/api/pro', { action: 'trial', lang });
+          if (!r.ok) { t.disabled = false; status.textContent = errText(r.data.error); return; }
+          await loadPro(); location.hash = '#pro'; route();
+        });
+        box.append(el('div', { class: 'pro-actions' }, t), el('small', { class: 'ft-hint', text: P.trialNote }));
+      }
+      box.append(buy());
+      box.append(el('small', { class: 'ft-hint', text: P.optional }));
+    }
+    if (s.has_customer) {
+      const m = el('button', { class: 'ft-btn-link', type: 'button', text: P.manage });
+      m.addEventListener('click', async () => {
+        m.disabled = true;
+        const r = await api('/api/pro', { action: 'portal', lang });
+        if (r.ok && r.data.url) { location.href = r.data.url; return; }
+        m.disabled = false; status.textContent = errText(r.data.error);
+      });
+      box.append(m);
+    }
+    box.append(status);
+    return box;
+  }
+
+  // Barras simples en HTML (sin librerías: la CSP no deja cargar scripts de fuera).
+  function bars(rows, labelOf) {
+    const max = Math.max(1, ...rows.map((r) => r[1]));
+    return el('div', { class: 'pro-bars', role: 'img', 'aria-label': rows.map((r) => `${labelOf(r[0])}: ${r[1]}`).join(', ') },
+      rows.map(([k, n]) => el('div', { class: 'pro-bar', title: `${labelOf(k)}: ${n}` },
+        el('span', { class: 'pro-bar-fill', style: `height:${Math.round((n / max) * 100)}%` }), el('small', { text: labelOf(k) }))));
+  }
+
+  function shareList(obj, names) {
+    const total = Object.values(obj).reduce((a, b) => a + b, 0) || 1;
+    return el('ul', { class: 'pro-share' }, Object.entries(names).filter(([k]) => obj[k]).map(([k, label]) =>
+      el('li', {}, el('span', { text: label }), el('b', { text: `${obj[k]} · ${Math.round((obj[k] / total) * 100)} %` }))));
+  }
+
+  function statsView() {
+    const back = el('a', { class: 'ft-btn-link', href: '#', text: T.back });
+    if (!pro || !pro.status.pro) { show(back, el('h1', { class: 'ft-h1', text: P.title }), proBox()); return; }
+    const st = pro.stats || { total: 0, by_day: [], by_hour: [], by_card: [], by_channel: {}, by_device: {} };
+    const range = el('div', { class: 'pro-range', role: 'group' }, Object.entries(P.range).map(([d, label]) => {
+      const b = el('button', { type: 'button', class: Number(d) === statsDays ? 'ft-btn ft-btn-sm ft-btn-primary' : 'ft-btn ft-btn-sm', text: label, 'aria-pressed': String(Number(d) === statsDays) });
+      b.addEventListener('click', async () => { await loadPro(Number(d)); statsView(); });
+      return b;
+    }));
+    // Días sin lecturas también, para que la serie no engañe.
+    const days = [];
+    const counts = Object.fromEntries(st.by_day.map(([d, n]) => [d, n]));
+    for (let i = Math.min(statsDays, 90) - 1; i >= 0; i--) {
+      const d = new Date(Date.now() - i * 86400000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+      days.push([d, counts[d] || 0]);
+    }
+    const hours = Array.from({ length: 24 }, (_, h) => [h, (st.by_hour.find((x) => x[0] === h) || [h, 0])[1]]);
+    const cardName = (c) => {
+      const full = account.cards.find((x) => x.code === c.code);
+      return [c.staff, c.label || (full && cardLabel(full)), T.uses[c.use] || c.use].filter(Boolean)[0] + (c.staff ? ` · ${T.uses[c.use] || c.use}` : '');
+    };
+    const body = st.total ? [
+      el('div', { class: 'pro-kpis' }, el('div', {}, el('b', { text: String(st.total) }), el('small', { text: P.total })),
+        shareList(st.by_channel, P.channel), shareList(st.by_device, P.device)),
+      st.by_channel.desconocido ? el('p', { class: 'ft-hint', text: P.channelNote }) : null,
+      statsDays <= 90 ? el('h2', { class: 'ft-h3', text: P.byDay }) : null,
+      statsDays <= 90 ? bars(days, (d) => d.slice(8)) : null,
+      el('h2', { class: 'ft-h3', text: P.byHour }), bars(hours, (h) => String(h)),
+      el('h2', { class: 'ft-h3', text: P.byCard }),
+      el('div', { class: 'table-wrap' }, el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col', text: P.card }), el('th', { scope: 'col', text: P.reads }))),
+        el('tbody', {}, st.by_card.map((c) => el('tr', {}, el('th', { scope: 'row' }, el('a', { href: `#tarjeta-${c.code}`, text: cardName(c) })), el('td', { text: String(c.scans) })))))),
+    ] : [el('p', { class: 'note', text: P.noData })];
+    show(back, el('h1', { class: 'ft-h1', text: P.statsTitle }), proBox(), range, ...body);
+  }
+
+  function scheduleEditor(c) {
+    const wrap = el('div', { class: 'card account-edit pro-sched' }, el('h2', { class: 'ft-h3', text: P.schedTitle }));
+    if (!pro || !pro.status.pro) { wrap.append(el('p', { text: P.schedPromo }), el('a', { class: 'ft-btn ft-btn-sm', href: '#pro', text: P.title })); return wrap; }
+    wrap.append(el('p', { class: 'ft-hint', text: P.schedLead }));
+    const list = el('div', { class: 'pro-sched-list' });
+    const status = el('p', { class: 'order-error', role: 'status' });
+    const addRow = (it = { weekdays: [1, 2, 3, 4, 5], start: '12:00', end: '16:00', url: '' }) => {
+      const row = el('fieldset', { class: 'pro-sched-row' });
+      const days = el('div', { class: 'pro-days' }, P.days.map((d, i) => el('label', { title: P.daysLong[i] },
+        el('input', { type: 'checkbox', value: String(i + 1), checked: it.weekdays.includes(i + 1) ? '' : false, 'aria-label': P.daysLong[i] }), d)));
+      const start = el('input', { type: 'time', value: it.start, required: '' });
+      const end = el('input', { type: 'time', value: it.end, required: '' });
+      const url = el('input', { type: 'url', value: it.url, required: '', maxlength: '600', placeholder: 'https://' });
+      const rm = el('button', { class: 'ft-btn-link', type: 'button', text: P.remove });
+      rm.addEventListener('click', () => row.remove());
+      row.append(days, el('div', { class: 'pro-times' }, el('label', {}, P.from, start), el('label', {}, P.to, end)), el('label', {}, P.url, url),
+        it.review_status === 'pending' ? el('small', { class: 'ft-hint', text: P.pendingSched }) : null, rm);
+      row.read = () => ({ weekdays: [...days.querySelectorAll('input:checked')].map((x) => Number(x.value)), start: start.value, end: end.value, url: url.value.trim() });
+      list.append(row);
+    };
+    const add = el('button', { class: 'ft-btn ft-btn-sm', type: 'button', text: P.add });
+    add.addEventListener('click', () => { if (list.children.length < 6) addRow(); });
+    const save = el('button', { class: 'ft-btn ft-btn-primary', type: 'button', text: P.saveSched });
+    save.addEventListener('click', async () => {
+      save.disabled = true; status.className = 'order-error'; status.textContent = '';
+      const r = await api('/api/pro', { action: 'schedules_set', code: c.code, items: [...list.children].map((row) => row.read()) });
+      save.disabled = false;
+      if (!r.ok) { status.textContent = errText(r.data.error); return; }
+      list.replaceChildren(); r.data.items.forEach(addRow);
+      status.className = 'account-ok'; status.textContent = P.savedSched;
+    });
+    wrap.append(list, add, status, save);
+    api('/api/pro', { action: 'schedules_get', code: c.code }).then((r) => { if (r.ok) r.data.items.forEach(addRow); });
+    return wrap;
+  }
+
+  async function pageView() {
+    const back = el('a', { class: 'ft-btn-link', href: '#', text: T.back });
+    if (!pro || !pro.status.pro) { show(back, el('h1', { class: 'ft-h1', text: P.pageTitle }), el('p', { class: 'ft-lead', text: P.pagePromo }), proBox()); return; }
+    const r = await api('/api/pro', { action: 'page_get' });
+    const page = (r.ok && r.data.page) || { slug: '', content: { lang }, published: false };
+    const c = page.content || {};
+    const inputs = {};
+    const field = (name, type = 'text', attrs = {}) => {
+      const input = type === 'textarea' ? el('textarea', { name, rows: '4', maxlength: '600', ...attrs }) : el('input', { name, type, maxlength: '600', ...attrs });
+      input.value = c[name] || '';
+      inputs[name] = input;
+      return el('label', {}, P.f[name], input);
+    };
+    const slug = el('input', { name: 'slug', type: 'text', required: '', maxlength: '40', pattern: '[a-z0-9][a-z0-9-]{1,38}[a-z0-9]', value: page.slug || '' });
+    const nameField = field('name', 'text', { required: '', maxlength: '80' });
+    inputs.name.addEventListener('input', () => { if (!page.slug) slug.value = inputs.name.value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40); });
+    const reviewField = field('review_url', 'url');
+    const reviewCard = account.cards.find((x) => x.use === 'resenas' && x.destination);
+    if (reviewCard) {
+      const b = el('button', { class: 'ft-btn-link', type: 'button', text: P.useReview });
+      b.addEventListener('click', () => { inputs.review_url.value = reviewCard.destination; });
+      reviewField.append(b);
+    }
+    const langSel = el('select', { name: 'lang' }, Object.entries(P.langs).map(([v, t]) => el('option', { value: v, text: t, selected: (c.lang || lang) === v ? '' : false })));
+    const published = el('input', { type: 'checkbox', checked: page.published ? '' : false });
+    const links = el('div', { class: 'pro-links' });
+    const addLink = (l = { label: '', url: '' }) => {
+      const label = el('input', { type: 'text', maxlength: '60', value: l.label, 'aria-label': P.f.label, placeholder: P.f.label });
+      const url = el('input', { type: 'url', maxlength: '600', value: l.url, placeholder: 'https://' });
+      const rm = el('button', { class: 'ft-btn-link', type: 'button', text: P.remove });
+      const row = el('div', { class: 'pro-link-row' }, label, url, rm);
+      rm.addEventListener('click', () => row.remove());
+      row.read = () => ({ label: label.value.trim(), url: url.value.trim() });
+      links.append(row);
+    };
+    (c.links || []).forEach(addLink);
+    const more = el('button', { class: 'ft-btn ft-btn-sm', type: 'button', text: P.addLink });
+    more.addEventListener('click', () => { if (links.children.length < 6) addLink(); });
+    const status = el('p', { class: 'order-error', role: 'status' });
+    const view = el('p', {});
+    const paintView = (p) => {
+      view.replaceChildren();
+      if (p && p.slug) {
+        const href = `https://fonotap.com/n/${p.slug}`;
+        view.append(el('a', { href, target: '_blank', rel: 'noopener', text: `${P.viewPage}: fonotap.com/n/${p.slug}` }),
+          el('small', { class: 'ft-hint', text: ` · ${P.views(p.views || 0)}` }), el('br'), el('small', { class: 'ft-hint', text: P.pageHint }));
+      }
+    };
+    paintView(page.slug ? page : null);
+    const save = el('button', { class: 'ft-btn ft-btn-primary', type: 'submit', text: P.savePage });
+    const form = el('form', { class: 'form card account-edit', novalidate: '' },
+      el('label', {}, P.f.slug, el('span', { class: 'pro-slug' }, el('span', { text: 'fonotap.com/n/' }), slug)),
+      nameField, field('tagline'), field('hours', 'textarea'), field('address'), field('phone', 'tel'), field('whatsapp', 'tel'), field('email', 'email'),
+      reviewField, field('booking_url', 'url'), field('menu_url', 'url'), field('instagram_url', 'url'),
+      el('div', { class: 'order-subhead' }, el('h3', { text: P.f.links })), links, more,
+      el('label', {}, P.f.lang, langSel), el('label', { class: 'pro-check' }, published, P.f.published), status, save, view);
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      save.disabled = true; status.className = 'order-error'; status.textContent = '';
+      const content = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value.trim()]));
+      content.links = [...links.children].map((row) => row.read()).filter((l) => l.label || l.url);
+      content.lang = langSel.value;
+      const res = await api('/api/pro', { action: 'page_set', slug: slug.value.trim().toLowerCase(), published: published.checked, content });
+      save.disabled = false;
+      if (!res.ok) { status.textContent = errText(res.data.error); return; }
+      Object.assign(page, res.data.page);
+      status.className = 'account-ok'; status.textContent = P.savedPage;
+      paintView(res.data.page);
+    });
+    show(back, el('h1', { class: 'ft-h1', text: P.pageTitle }), el('p', { class: 'ft-lead', text: P.pageLead }), form);
+  }
 
   // ---------- Acceso ----------
   function loginView(msg) {
@@ -184,7 +485,7 @@
         el('td', {}, o.status === 'refunded' ? T.refunded : T.fulfil[o.fulfillment_status] || o.fulfillment_status,
           o.tracking_number ? el('small', { class: 'ft-hint', text: ` · ${T.tracking}: ${o.tracking_number}` }) : null),
         el('td', { text: money(o.amount_total, o.currency) })))))) : null;
-    show(head,
+    show(head, proBox(),
       el('h2', { class: 'ft-h2 account-h2', text: T.cardsTitle }), el('p', { class: 'ft-lead', text: T.cardsLead }), cards,
       orders && el('h2', { class: 'ft-h2 account-h2', text: T.ordersTitle }), orders);
   }
@@ -205,6 +506,7 @@
     }
     const parts = [back, info];
     if (c.editable && FIELDS[c.use]) parts.push(editForm(c));
+    if (c.editable && !['visita', 'wifi'].includes(c.use)) parts.push(scheduleEditor(c));
     show(...parts);
   }
 
@@ -334,6 +636,8 @@
 
   function route() {
     if (!account) return;
+    if (location.hash === '#pro') { statsView(); return; }
+    if (location.hash === '#pagina') { pageView(); return; }
     const m = location.hash.match(/^#tarjeta-([a-z2-9]{8})$/);
     const card = m && account.cards.find((c) => c.code === m[1]);
     if (card) cardView(card); else listView();
@@ -345,7 +649,16 @@
     if (r.status === 401) { loginView(); return; }
     if (!r.ok) { show(el('p', { class: 'order-error', role: 'alert', text: T.error })); return; }
     account = r.data;
+    await loadPro();
     route();
+    // Vuelta del pago de Stripe: el webhook puede tardar unos segundos en activar Pro.
+    if (new URLSearchParams(location.search).get('pro') === 'ok') {
+      history.replaceState(null, '', location.pathname + location.hash);
+      const note = el('p', { class: 'account-ok', role: 'status', text: P.thanks });
+      root.prepend(note);
+      for (let i = 0; i < 5 && !(pro && pro.status.status === 'active'); i++) { await new Promise((ok) => setTimeout(ok, 2000)); await loadPro(); }
+      route(); root.prepend(note);
+    }
   }
 
   async function start() {

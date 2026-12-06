@@ -145,3 +145,17 @@ Sin el bucket, los pedidos con foto fallan con «No hemos podido guardar la foto
   como perfil social), el enlace de citas y la foto incrustada. Líneas plegadas a 75 octetos.
 - **Fichas anteriores** (solo `name` y `web`, u «otro enlace»): se siguen mostrando; al editarlas en el espacio cliente,
   el nombre se separa en nombre y apellido y la web o el otro enlace siguen editables.
+
+## Fonotap Pro (diciembre 2026)
+
+Suscripción opcional de 9,90 €/mes o 99 €/año (`EXTRAS.pro_mes` y `EXTRAS.pro_anio` en `lib/catalogo-datos.js`). Migración `supabase/migrations/20261207090000_fonotap_pro.sql`, aplicada el 6/12/2026 en DOrkesta (solo el esquema `fonotap`).
+
+- **Qué incluye:** estadísticas de lectura (día, hora, NFC o QR, tipo de teléfono, por tarjeta y por empleado), destino según la hora y mini-página del negocio en `fonotap.com/n/<dirección>` (`api/n.js`). Todo se gestiona en el espacio cliente (`#pro`, `#pagina` y la ficha de cada tarjeta). API: `api/pro.js`.
+- **Prueba de 3 meses:** una vez por cuenta, para quien tiene alguna tarjeta de reseñas pagada. No pide tarjeta bancaria y al terminar no se cobra nada.
+- **Grabado de las tarjetas, desde ahora:** el chip con `https://fonotap.com/t/<código>?n=1` y el QR con `https://fonotap.com/t/<código>?q=1`. Así las estadísticas separan NFC y QR; las tarjetas grabadas antes cuentan como «sin distinguir».
+- **Lecturas:** `fonotap.scan_events`, sin IP ni cookies. Cada noche (pg_cron `fonotap-rollup-scans`, 04:40 UTC), las lecturas de más de 90 días pasan a un recuento diario (`scan_daily`), que se guarda 24 meses.
+- **Stripe (hacer una vez, primero en modo de prueba):**
+  1. Developers → Webhooks → el endpoint `https://fonotap.com/api/stripe-webhook`: añadir los eventos `customer.subscription.created`, `customer.subscription.updated` y `customer.subscription.deleted`. `checkout.session.completed` ya está.
+  2. Settings → Billing → Customer portal: guardar la configuración (permitir cancelar, cambiar el medio de pago y ver facturas). Sin esto, «Gestionar la suscripción» da error.
+  3. Probar con la tarjeta `4242 4242 4242 4242` desde `mi-cuenta.html#pro`.
+- Para el equipo: `select * from fonotap.subscriptions;` y, para aprobar un destino programado pendiente, `update fonotap.card_schedules set review_status = 'approved' where card_id = (select id from fonotap.cards where code = '<código>');`.

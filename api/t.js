@@ -9,6 +9,7 @@ import { getPublicCard, blockedDomains } from '../lib/db.js';
 import { destinationFor, vcard, safeUrl, personName, socialLinks } from '../lib/destinations.js';
 import { photoForVcard } from '../lib/fotos.js';
 import { classifyDestination, hostOf } from '../lib/destinos-control.js';
+import { scanContext } from '../lib/pro.js';
 
 const T = {
   es: {
@@ -238,7 +239,7 @@ export default {
     if (!/^[a-z2-9]{8}$/.test(code)) return message(guess, T[guess].missing, 404);
     let card;
     try {
-      card = await getPublicCard(code);
+      card = await getPublicCard(code, scanContext(url, request.headers));
     } catch (e) {
       console.error('card_lookup_failed', e.message);
       return message(guess, T[guess].missing, 503);
@@ -261,13 +262,17 @@ export default {
       return contactPage(lang, code, card.data);
     }
     if (!dest) return message(lang, T[lang].missing, 404);
-    const review = classifyDestination(dest, await blockedDomains());
+    // Fonotap Pro: destino programado para la franja actual (la base solo lo devuelve con Pro vigente).
+    const sched = card.scheduled;
+    const target = sched && sched.url && sched.review_status !== 'blocked' ? sched.url : dest;
+    const review = classifyDestination(target, await blockedDomains());
     if (review === 'blocked') return message(lang, T[lang].blocked, 451, code);
     // 'pending' en la base: dominio nuevo o tarjeta denunciada, aún sin revisar. Sin estado (base
     // sin la migración de revisión): se decide solo por el dominio.
-    if (card.review_status === 'pending' || (card.review_status == null && review === 'pending')) {
-      return leavingPage(lang, code, dest);
+    const pending = card.review_status === 'pending' || (target !== dest && sched.review_status === 'pending');
+    if (pending || (card.review_status == null && review === 'pending')) {
+      return leavingPage(lang, code, target);
     }
-    return new Response(null, { status: 302, headers: { ...headers, Location: dest } });
+    return new Response(null, { status: 302, headers: { ...headers, Location: target } });
   },
 };
