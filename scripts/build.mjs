@@ -10,7 +10,8 @@
 //   3. Pone ?v=<huella del archivo> a cada CSS, JS e imagen propios, para que puedan guardarse
 //      en caché un año sin que nadie vea versiones viejas.
 //   4. Escribe js/catalogo.js (los productos para la página de pedido).
-//   5. Calcula las huellas SHA-256 de los <script> en línea y las pone en la CSP de vercel.json.
+//   5. Compila y agrupa js/analitica.js desde src/js/analitica.js con @vercel/analytics.
+//   6. Calcula las huellas SHA-256 de los <script> en línea y las pone en la CSP de vercel.json.
 //
 // MARCAS (en cualquier parte de la plantilla, también en <title>, <meta> y JSON-LD):
 //   {{precio:CÓDIGO}}         19,90 €            precio del producto
@@ -26,6 +27,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import { dirname, join, relative, resolve, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildSync } from 'esbuild';
 import { PRODUCTOS, EXTRAS, ENVIO } from '../lib/catalogo-datos.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -123,6 +125,29 @@ function catalogoJs() {
     `window.FONOTAP_ENVIO = ${JSON.stringify(ENVIO)};\n`;
 }
 
+function bundleAnalitica() {
+  const srcPath = join(SRC, 'js', 'analitica.js');
+  if (!existsSync(srcPath)) {
+    throw new Error('No se encuentra src/js/analitica.js');
+  }
+  
+  const result = buildSync({
+    entryPoints: [srcPath],
+    bundle: true,
+    minify: true,
+    format: 'iife',
+    platform: 'browser',
+    target: 'es2020',
+    write: false,
+  });
+  
+  if (result.errors.length > 0) {
+    throw new Error(`Error al compilar analitica.js: ${result.errors[0].text}`);
+  }
+  
+  return result.outputFiles[0].text;
+}
+
 const INLINE_SCRIPT = /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g;
 
 function scriptHashes(pages) {
@@ -141,7 +166,7 @@ export function csp(hashes) {
     "font-src 'self' https://fonts.gstatic.com",
     "img-src 'self' data: blob: https://*.stripe.com https://*.supabase.co",
     "media-src 'self'",
-    "connect-src 'self' https://api.stripe.com https://*.stripe.com https://*.js.stripe.com",
+    "connect-src 'self' https://api.stripe.com https://*.stripe.com https://*.js.stripe.com https://*.vercel-analytics.com",
     "frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://*.stripe.com https://*.paypal.com",
     "form-action 'self'",
     "base-uri 'self'",
@@ -167,6 +192,10 @@ export function build({ check = false, log = console.log } = {}) {
   // Primero los JS/CSS generados: sus huellas se usan en las páginas.
   outputs.set('js/catalogo.js', catalogoJs());
   writeIfChanged('js/catalogo.js', outputs.get('js/catalogo.js'), check);
+  
+  // Compilar analitica.js desde src/js/analitica.js
+  outputs.set('js/analitica.js', bundleAnalitica());
+  writeIfChanged('js/analitica.js', outputs.get('js/analitica.js'), check);
 
   const rendered = [];
   for (const abs of listHtml(SRC)) {

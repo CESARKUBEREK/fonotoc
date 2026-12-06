@@ -58,18 +58,53 @@ test('analítica: en todas las páginas, sin cookies y sin parámetros de la dir
   for (const p of pages()) assert.match(read(p), /js\/analitica\.js\?v=[0-9a-f]+" defer/, p);
   const calls = [];
   const appended = [];
-  const ctx = { URL, location: { hostname: 'fonotap.com' }, document: { createElement: () => ({}), head: { append: (s) => appended.push(s) } } };
+  const scriptElements = [];
+  const createElement = (tag) => {
+    const el = { 
+      dataset: {}, 
+      defer: false, 
+      src: '', 
+      onerror: null,
+      addEventListener: () => {}
+    };
+    if (tag === 'script') scriptElements.push(el);
+    return el;
+  };
+  const ctx = { 
+    URL, 
+    location: { hostname: 'fonotap.com' }, 
+    document: { 
+      createElement,
+      head: { 
+        append: (s) => appended.push(s),
+        appendChild: (s) => appended.push(s),
+        querySelector: () => null
+      } 
+    },
+    console: { log: () => {} }
+  };
   ctx.window = ctx;
   vm.runInNewContext(read('js/analitica.js'), ctx);
-  ctx.vaq.forEach((a) => calls.push(a));
-  const [, beforeSend] = calls.find(([kind]) => kind === 'beforeSend');
+  
+  // Check that beforeSend was registered
+  const [, beforeSend] = (ctx.vaq || []).find(([kind]) => kind === 'beforeSend') || [null, null];
+  assert.ok(beforeSend, 'beforeSend debe estar registrado');
+  
+  // Test beforeSend functionality
   const out = beforeSend({ url: 'https://fonotap.com/pedido-confirmado.html?session_id=cs_live_123&utm_source=ig#x' });
   assert.equal(out.url, 'https://fonotap.com/pedido-confirmado.html?utm_source=ig');
   assert.equal(beforeSend({ url: 'https://fonotap.com/mi-cuenta.html?acceso=secreto' }).url, 'https://fonotap.com/mi-cuenta.html');
-  assert.equal(appended[0].src, '/_vercel/insights/script.js');
+  
+  // Check that the script was added
+  assert.ok(scriptElements.length > 0, 'El script de analytics debe haberse agregado');
+  assert.match(scriptElements[0].src, /\/_vercel\/insights\/script\.js|vercel-scripts\.com/, 'El script debe apuntar a Vercel Analytics');
+  
+  // Test fonotapEvent
   ctx.fonotapEvent('Continuar al pago', { producto: '3', idioma: 'es' });
   const ev = ctx.vaq.at(-1);
   assert.equal(ev[0], 'event');
   assert.equal(ev[1].name, 'Continuar al pago');
+  
+  // Check no cookies or localStorage
   assert.doesNotMatch(read('js/analitica.js'), /document\.cookie|localStorage/);
 });
