@@ -464,3 +464,5 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
 .ft-video{align-self:center}
 .ft-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--sand)}
 .ft-video figcaption{padding:12px 16px;font:400 14px/20px var(--font-sans);color:var(--ink-muted);background:var(--surface-raised)}
+.ft-media-stack{display:grid;gap:var(--space-4);align-self:center}
+.ft-media-stack .ft-video{align-self:auto}
