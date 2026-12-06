@@ -65,7 +65,7 @@ form{text-align:left;display:grid;gap:14px;margin-top:20px}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
 select,textarea,input{font:inherit;padding:12px;border:1.5px solid #E6DED2;border-radius:12px;background:#fff;color:#1A1714}
 button{font:inherit;font-weight:600;padding:14px;border-radius:999px;border:0;background:#D53A1F;color:#fff;cursor:pointer}
-:root{--lf:#1A1714}footer{display:flex;flex-direction:column;align-items:center;gap:8px}footer a{color:inherit;text-decoration:none}.logo{width:96px;height:20px;display:block}
+:root{--lf:#1A1714}footer{display:flex;flex-direction:column;align-items:center;gap:8px}footer a{color:inherit;text-decoration:none}.logo{width:100px;height:22.5px;display:block}
 </style></head><body><main>${inner}<footer>${esc(T[lang].by)}<a class="brand" href="https://fonotap.com/${lang === 'fr' ? 'fr/' : ''}">${LOGO}</a>${code ? `<a class="report" href="/t/${code}?denunciar=1">${esc(T[lang].report)}</a>` : ''}</footer></main></body></html>`,
   { status: 200, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } });
 }
@@ -85,7 +85,8 @@ function photoUrl(value) {
 }
 
 // Logo oficial de Fonotap (manual de marca, opción F): «fono» en --lf, «tap» y las dos ondas en rojo.
-const LOGO = `<svg class="logo" viewBox="0 0.8 388 80" role="img" aria-label="fonotap"><g fill="none" stroke="var(--lf)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.25 58 V17 A11 11 0 0 1 24.25 6 H28.25 M5.25 24 H27.25"/><path d="M43.75 41 A17 17 0 1 0 77.75 41 A17 17 0 1 0 43.75 41"/><path d="M99.25 24 V58 M99.25 41 A17 17 0 0 1 133.25 41 V58"/><path d="M154.75 41 A17 17 0 1 0 188.75 41 A17 17 0 1 0 154.75 41"/></g><g fill="none" stroke="#D53A1F" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"><path d="M213.25 12 V46 A12 12 0 0 0 225.25 58 H228.25 M205.25 24 H227.25"/><path d="M243.75 41 A17 17 0 1 0 277.75 41 A17 17 0 1 0 243.75 41 M277.75 24 V58"/><path d="M299.25 41 A17 17 0 1 1 333.25 41 A17 17 0 1 1 299.25 41 M299.25 24 V74"/></g><g fill="none" stroke="#D53A1F" stroke-width="8.5" stroke-linecap="round"><path d="M354.76 20.43 A32 32 0 0 1 354.76 61.57"/><path d="M366.25 10.79 A47 47 0 0 1 366.25 71.21"/></g></svg>`;
+const LOGO = `<svg class="logo" viewBox="0 -5 399 90" role="img" aria-label="fonotap"><g fill="none" stroke="var(--lf)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.25 58 V17 A11 11 0 0 1 24.25 6 H28.25 M5.25 24 H27.25"/><path d="M43.75 41 A17 17 0 1 0 77.75 41 A17 17 0 1 0 43.75 41"/><path d="M99.25 24 V58 M99.25 41 A17 17 0 0 1 133.25 41 V58"/><path d="M154.75 41 A17 17 0 1 0 188.75 41 A17 17 0 1 0 154.75 41"/></g><g transform="matrix(1.1 0 0 1.1 -20 -5.8)" fill="none" stroke="#D53A1F" stroke-width="9.545" stroke-linecap="round" stroke-linejoin="round"><path d="M213.25 12 V46 A12 12 0 0 0 225.25 58 H228.25 M205.25 24 H227.25"/><path d="M243.75 41 A17 17 0 1 0 277.75 41 A17 17 0 1 0 243.75 41 M277.75 24 V58"/><path d="M299.25 41 A17 17 0 1 1 333.25 41 A17 17 0 1 1 299.25 41 M299.25 24 V74"/></g><g fill="none" stroke="#D53A1F" stroke-width="8.5" stroke-linecap="round"><path d="M355.61 18.73 A32 32 0 0 1 355.61 59.87"/><path d="M367.1 9.09 A47 47 0 0 1 367.1 69.51"/><path d="M378.59 -0.55 A62 62 0 0 1 378.59 79.15"/></g>
+</svg>`;
 
 const ICON = {
   phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
@@ -184,7 +185,7 @@ h2{font-size:15px;font-weight:700;margin:26px 24px 0;letter-spacing:-.005em}
 .tx span{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chev{flex:none;width:18px;height:18px;color:var(--mute)}
 footer{display:flex;flex-direction:column;align-items:center;gap:8px;margin:32px 20px 0;font-size:13px;color:var(--mute)}
-.logo{width:96px;height:20px;display:block}
+.logo{width:100px;height:22.5px;display:block}
 .report{color:var(--mute);font-size:13px;margin-top:8px;text-decoration:underline}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 65%,transparent);display:flex;justify-content:center}
 .save{width:100%;max-width:400px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;background:var(--tap);color:#fff;font-size:17px;font-weight:700;min-height:56px;box-shadow:0 10px 24px rgba(213,58,31,.35)}
