@@ -12,6 +12,7 @@
       fields: {
         google: ['Enlace de su ficha de Google', 'Si no lo tiene, escriba el nombre del negocio y la ciudad: lo buscamos nosotros.'],
         format: ['Formato'], formats: { horizontal: 'Horizontal', vertical: 'Vertical (para el mostrador)' },
+        staff: ['Nombre del empleado', 'Se imprime en la tarjeta. En su espacio cliente verá cuántas lecturas consigue cada una.'],
         ssid: ['Nombre de la red Wi‑Fi'], password: ['Contraseña del Wi‑Fi'], security: ['Seguridad'],
         securities: { WPA: 'WPA/WPA2 (la más habitual)', WPA3: 'WPA3', nopass: 'Sin contraseña' },
         phone: ['Teléfono', 'Con prefijo, por ejemplo +34 600 000 000.'], message: ['Mensaje inicial (opcional)', 'Por ejemplo: «Hola, quiero reservar…»'],
@@ -51,6 +52,7 @@
       fields: {
         google: ['Lien de votre fiche Google', 'Si vous ne l’avez pas, indiquez le nom de l’établissement et la ville : nous le trouvons pour vous.'],
         format: ['Format'], formats: { horizontal: 'Horizontale', vertical: 'Verticale (pour le comptoir)' },
+        staff: ['Prénom de l’employé', 'Imprimé sur la carte. Dans votre espace client, vous verrez combien de lectures obtient chacune.'],
         ssid: ['Nom du réseau Wi‑Fi'], password: ['Mot de passe du Wi‑Fi'], security: ['Sécurité'],
         securities: { WPA: 'WPA/WPA2 (la plus courante)', WPA3: 'WPA3', nopass: 'Sans mot de passe' },
         phone: ['Téléphone', 'Avec l’indicatif, par exemple +33 6 00 00 00 00.'], message: ['Premier message (facultatif)', 'Par exemple : « Bonjour, je voudrais réserver… »'],
@@ -98,7 +100,8 @@
     return !ENVIO.paises.includes(c) || (ENVIO.excluidos[c] || []).some((p) => code.startsWith(p));
   };
   const FIELDS = {
-    resenas: [['google', 'text', 1], ['format', 'select', 0, 'formats']],
+    // staff: solo en el kit por empleado (P[producto].staff), y ahí es obligatorio.
+    resenas: [['staff', 'text', 0], ['google', 'text', 1], ['format', 'select', 0, 'formats']],
     wifi: [['ssid', 'text', 1], ['password', 'text', 1], ['security', 'select', 0, 'securities']],
     whatsapp: [['phone', 'tel', 1], ['message', 'text', 0]],
     reservas: [['url', 'url', 1]],
@@ -142,7 +145,7 @@
   const initialUse = params.get('uso');
   form.elements.product.value = initial;
 
-  // Si el producto llega elegido desde otra página (?pack=…), no se vuelven a enseñar las 11 opciones:
+  // Si el producto llega elegido desde otra página (?pack=…), no se vuelven a enseñar todas las opciones:
   // se muestra «Su tarjeta: Una tarjeta · 19,90 € — Cambiar» y el pedido empieza en «Qué debe abrir».
   const picker = root.querySelector('[data-picker]');
   const chosen = root.querySelector('[data-chosen]');
@@ -256,7 +259,8 @@
         box.append(el('label', {}, T.use, sel));
       }
       // «Contacto en el chip» no tiene página: sin foto.
-      FIELDS[use].filter((f) => !(f[1] === 'photo' && spec.variant === 'chip')).forEach((f) => box.append(fieldNode(i, use, f)));
+      FIELDS[use].filter((f) => !(f[1] === 'photo' && spec.variant === 'chip') && !(f[0] === 'staff' && !spec.staff))
+        .map((f) => (f[0] === 'staff' ? ['staff', 'text', 1] : f)).forEach((f) => box.append(fieldNode(i, use, f)));
       if (use === 'visita') box.append(fieldNode(i, use, ['printed', 'heading']));
       if (HAS_COLOR(product, use)) {
         const sel = el('select', { name: 'color', id: `c${i}-color` });
@@ -269,7 +273,21 @@
       cardsBox.append(box);
     }
     customNote.hidden = !spec.custom;
+    if (spec.staff) copyGoogleLink();
     updateSummary();
+  }
+
+  // Kit por empleado: todas las tarjetas suelen llevar la misma ficha de Google. Lo que se escribe en la
+  // primera se copia en las demás mientras sigan vacías o iguales a lo que se copió antes.
+  function copyGoogleLink() {
+    const inputs = [...cardsBox.querySelectorAll('input[name=google]')];
+    const first = inputs[0];
+    if (!first) return;
+    let last = first.value;
+    first.addEventListener('input', () => {
+      inputs.slice(1).forEach((inp) => { if (!inp.value || inp.value === last) inp.value = first.value; });
+      last = first.value;
+    });
   }
 
   function collect() {
@@ -350,7 +368,7 @@
       const known = { config: T.errors.config, shipping_zone: T.errors.zone, shipping_country: T.errors.zone, invalid_postal_code: T.errors.postal, blocked_destination: T.errors.blocked, too_many_requests: T.errors.many,
         invalid_photo: T.errors.photo, photo_too_large: T.errors.photo, photo_upload_failed: T.errors.photoUpload,
         invalid_linkedin: T.errors.social, invalid_x: T.errors.social, invalid_instagram: T.errors.social, invalid_facebook: T.errors.social,
-        invalid_tiktok: T.errors.social, invalid_youtube: T.errors.social, invalid_booking_url: T.errors.url, missing_visita_data: T.errors.visitaEmpty, invalid_url: T.errors.url, invalid_email: T.errors.email };
+        invalid_tiktok: T.errors.social, invalid_youtube: T.errors.social, invalid_booking_url: T.errors.url, missing_visita_data: T.errors.visitaEmpty, missing_staff: T.errors.missing, invalid_url: T.errors.url, invalid_email: T.errors.email };
       errorBox.textContent = known[err.message] || T.errors.generic;
       errorBox.hidden = false;
       payBtn.disabled = false; payBtn.textContent = T.pay;
