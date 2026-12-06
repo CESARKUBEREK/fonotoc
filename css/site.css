@@ -536,3 +536,7 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
 .contact-msg{margin:4px 0 0;padding-left:12px;border-left:3px solid var(--line);white-space:pre-wrap;color:var(--ink-muted)}
 .contact-actions{display:flex;gap:var(--space-4);align-items:center;margin-top:6px}
 .contacts-del{color:var(--ink-muted)}
+/* «La tarjeta no solo da el contacto: también lo consigue» */
+.ft-claim{margin:var(--space-4) 0;padding:var(--space-4) var(--space-4) var(--space-4) var(--space-6);border-left:4px solid var(--toc);border-radius:0 var(--radius-md) var(--radius-md) 0;background:var(--toc-soft);font-size:16px;line-height:24px}
+.ft-claim b{display:block;font-size:18px;line-height:24px;margin-bottom:4px;color:var(--ink)}
+.ft-claim-sm{font-size:15px;line-height:22px}.ft-claim-sm b{font-size:16px}
