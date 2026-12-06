@@ -466,3 +466,46 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
 .ft-video figcaption{padding:12px 16px;font:400 14px/20px var(--font-sans);color:var(--ink-muted);background:var(--surface-raised)}
 .ft-media-stack{display:grid;gap:var(--space-4);align-self:center}
 .ft-media-stack .ft-video{align-self:auto}
+
+/* --- Hero: demostración del toque (teléfono → tarjeta → reseña) --- */
+.ft-hero-assure{margin:var(--space-3) 0 0;font:500 14px/20px var(--font-sans);color:var(--ink-muted)}
+.ft-demo-cap{margin:var(--space-3) 0 0;font:400 14px/20px var(--font-sans);color:var(--ink-muted);text-align:center}
+.ft-demo-cap b{color:var(--ink)}
+.td{container-type:inline-size;--t:7s}
+.ft-stage.td>.td-card{position:absolute;inset:auto;left:13%;top:9%;width:auto;height:82%;object-fit:contain;transform:rotate(-4deg);border-radius:3.5%;box-shadow:var(--shadow-lift)}
+.td-waves{position:absolute;left:20%;top:48%;width:8%;z-index:1;fill:none;stroke:var(--toc);stroke-width:7;stroke-linecap:round;opacity:0;animation:td-waves var(--t) ease-out infinite}
+.td-phone{position:absolute;left:58%;top:7%;width:31%;aspect-ratio:9/19;padding:1.4cqw;border-radius:5.5cqw;background:var(--ink);box-shadow:var(--shadow-lift);transform:rotate(7deg);animation:td-phone var(--t) cubic-bezier(.45,0,.25,1) infinite}
+.td-screen{position:relative;height:100%;border-radius:4.4cqw;overflow:hidden;background:#fff}
+.td-lock{position:absolute;inset:0;z-index:2;display:flex;justify-content:center;padding-top:22%;background:linear-gradient(160deg,#3a332d,#1A1714);color:#fff;font:600 6cqw/1 var(--font-sans);animation:td-lock var(--t) step-end infinite}
+.td-review{position:absolute;inset:0;padding:12% 9% 0;display:flex;flex-direction:column;gap:5%;font-family:var(--font-sans);color:var(--ink)}
+.td-biz{display:flex;align-items:center;gap:6%;font-size:2.9cqw;line-height:1.2}
+.td-ava{flex:none;width:6cqw;height:6cqw;border-radius:50%;background:var(--toc-soft)}
+.td-write{margin:4% 0 0;font:700 3.3cqw/1.2 var(--font-display)}
+.td-stars{position:relative;width:88%}
+.td-stars svg{display:block;width:100%;height:auto}
+.td-s0{fill:#E4D9C8}
+.td-s1{position:absolute;inset:0;fill:#F5B400;clip-path:inset(0 100% 0 0);animation:td-stars var(--t) linear infinite}
+.td-text{display:flex;flex-direction:column;gap:1.1cqw;padding:5% 6%;border:1px solid var(--line);border-radius:2cqw;min-height:17cqw}
+.td-text i{display:block;height:1.2cqw;border-radius:1cqw;background:#D9CFC1;transform-origin:left;transform:scaleX(0);animation:td-type var(--t) ease-out infinite}
+.td-text i:nth-child(2){width:82%;animation-name:td-type2}
+.td-text i:nth-child(3){width:55%;animation-name:td-type3}
+.td-pub{align-self:flex-end;padding:1.6cqw 4cqw;border-radius:999px;background:var(--ink);color:#fff;font:600 2.6cqw/1 var(--font-sans);animation:td-pub var(--t) ease-out infinite}
+@keyframes td-phone{0%,10%{transform:translate(0,0) rotate(7deg)}26%,38%{transform:translate(-85%,22%) rotate(-3deg)}31%{transform:translate(-86%,23%) rotate(-3deg) scale(.98)}54%,100%{transform:translate(0,0) rotate(7deg)}}
+@keyframes td-waves{0%,27%{opacity:0;transform:scaleX(-1) scale(.6)}31%{opacity:1;transform:scaleX(-1) scale(1)}42%,100%{opacity:0;transform:scaleX(-1) scale(1.4)}}
+@keyframes td-lock{0%{visibility:visible}33%{visibility:hidden}96%{visibility:visible}}
+@keyframes td-stars{0%,56%{clip-path:inset(0 100% 0 0)}66%,96%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
+@keyframes td-type{0%,68%{transform:scaleX(0)}73%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes td-type2{0%,72%{transform:scaleX(0)}77%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes td-type3{0%,76%{transform:scaleX(0)}80%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes td-pub{0%,83%{transform:scale(1);opacity:.45}86%{transform:scale(.92);opacity:1}89%,96%{transform:scale(1);opacity:1}100%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){
+  .td-phone,.td-waves,.td-lock,.td-s1,.td-text i,.td-pub{animation:none}
+  .td-lock{visibility:hidden}.td-s1{clip-path:none}.td-text i{transform:none}.td-pub{opacity:1}
+}
+/* Móvil/tableta: la demo justo debajo del titular, antes de precios y botones */
+@media(max-width:859px){
+  .ft-hero{gap:0}
+  .ft-hero>div:first-child{display:contents}
+  .ft-hero-media{order:1;margin-top:24px}
+  .ft-hero-list,.ft-hero-from,.ft-pick-title,.ft-pick,.ft-hero-ctas,.ft-hero-assure{order:2}
+}
