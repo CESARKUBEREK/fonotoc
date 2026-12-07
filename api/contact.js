@@ -14,7 +14,7 @@ export const TOPICS = {
 
 // Formulario de presupuesto (para-empresas.html y fr/entreprises.html): campos extra opcionales.
 export const TRAMOS = { '10': '10–24 tarjetas', '25': '25–49 tarjetas', '50': '50–99 tarjetas', '100': '100 tarjetas o más' };
-export const USOS = { visita: 'Tarjeta de visita por persona', resenas: 'Reseñas Google', wifi: 'Wi‑Fi para invitados', whatsapp: 'WhatsApp', reservas: 'Reservas y citas', redes: 'Redes sociales', eventos: 'Eventos' };
+export const USOS = { visita: 'Tarjeta de visita por persona', resenas: 'Reseñas Google', wifi: 'Wi‑Fi para invitados', whatsapp: 'WhatsApp', reservas: 'Reservas y citas', redes: 'Redes sociales', propinas: 'Propinas', eventos: 'Eventos' };
 
 const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max) : '');
 
