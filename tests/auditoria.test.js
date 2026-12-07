@@ -90,6 +90,17 @@ test('páginas: ni borradores, ni teléfonos de relleno, ni otro email que conta
 
 // ===== Contacto =====
 
+test('contacto: presupuesto de empresa con tramo, usos y logo', () => {
+  const r = parseContact({ nombre: 'Ana', email: 'a@b.es', mensaje: '', asunto: 'pregunta', cantidad: '25', usos: ['visita', 'wifi', 'visita', 'nada'], logo: true });
+  assert.equal(r.ok, true);
+  assert.equal(r.msg.topic, 'equipo');
+  assert.deepEqual(r.msg.quote, { tramo: '25', usos: ['visita', 'wifi'], logo: true });
+  assert.match(r.msg.message, /^\[Presupuesto\] 25–49 tarjetas · Usos: Tarjeta de visita por persona, Wi‑Fi para invitados · Logo impreso: sí$/);
+  const conMensaje = parseContact({ nombre: 'Ana', email: 'a@b.es', mensaje: 'Somos 30', cantidad: '100' });
+  assert.match(conMensaje.msg.message, /^\[Presupuesto\] 100 tarjetas o más · Usos: sin indicar · Logo impreso: no\n\nSomos 30$/);
+  assert.equal(parseContact({ nombre: 'Ana', email: 'a@b.es', mensaje: '', cantidad: '7' }).error, 'missing_message');
+});
+
 test('contacto: valida, descarta robots y envía a contact@fonotap.com con respuesta al cliente', async () => {
   assert.equal(parseContact({ nombre: '', email: 'a@b.es', mensaje: 'hola' }).error, 'missing_name');
   assert.equal(parseContact({ nombre: 'Ana', email: 'no', mensaje: 'hola' }).error, 'invalid_email');

@@ -1,4 +1,4 @@
-// Formulario de contacto (contacto.html y fr/contact.html) → POST /api/contact.
+// Formularios de contacto (contacto.html, fr/contact.html) y de presupuesto (para-empresas.html, fr/entreprises.html) → POST /api/contact.
 (() => {
   const form = document.querySelector('form[data-contact]');
   if (!form) return;
@@ -14,7 +14,7 @@
   // contacto.html?pack=equipo (enlaces «Pedir presupuesto») o ?pack=eventos… → asunto preseleccionado.
   const pack = new URLSearchParams(location.search).get('pack') || '';
   const topic = pack === 'equipo' ? 'equipo' : pack.startsWith('eventos') ? 'eventos' : null;
-  if (topic) form.elements.asunto.value = topic;
+  if (topic && form.elements.asunto) form.elements.asunto.value = topic;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -23,11 +23,18 @@
     const label = btn.textContent;
     btn.disabled = true; btn.textContent = T.sending;
     const body = { lang };
-    for (const name of ['nombre', 'email', 'negocio', 'telefono', 'asunto', 'mensaje', 'web']) body[name] = form.elements[name].value;
+    for (const name of ['nombre', 'email', 'negocio', 'telefono', 'asunto', 'mensaje', 'web']) if (form.elements[name]) body[name] = form.elements[name].value;
+    // Formulario de presupuesto (para-empresas.html): tramo, usos y logo.
+    if (form.elements.cantidad) {
+      body.cantidad = form.elements.cantidad.value;
+      body.usos = [...form.querySelectorAll('input[name="usos"]:checked')].map((i) => i.value);
+      body.logo = !!form.elements.logo?.checked;
+      body.asunto = 'equipo';
+    }
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       if (!res.ok) throw new Error(res.status === 429 ? 'many' : 'error');
-      window.fonotapEvent?.('Mensaje de contacto', { asunto: body.asunto, idioma: lang });
+      window.fonotapEvent?.(body.cantidad ? 'Presupuesto de empresa' : 'Mensaje de contacto', body.cantidad ? { cantidad: body.cantidad, idioma: lang } : { asunto: body.asunto, idioma: lang });
       form.hidden = true;
       sent.hidden = false;
       sent.focus();
