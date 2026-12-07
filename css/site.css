@@ -603,3 +603,12 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
 @media(prefers-color-scheme:dark){.vd-compare .vd-us{background:#2C2620;border-color:#2C2620}}
 @media(min-width:960px){.vd-blocks{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .vd-blocks .ft-use{padding:var(--space-4)}
+/* Página «Para empresas»: formulario de presupuesto */
+.wrap.narrow{max-width:760px}
+.emp-field{border:0;margin:0;padding:0;min-width:0}
+.emp-field legend{font-weight:700;font-size:15px;padding:0;margin-bottom:10px}
+.emp-tramos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:600px){.emp-tramos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.form .emp-tramos .order-opt{margin:0;font-weight:600}
+.emp-usos{display:grid;gap:8px 16px}
+@media(min-width:600px){.emp-usos{grid-template-columns:1fr 1fr}}
