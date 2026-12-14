@@ -87,5 +87,5 @@ test('el selector ES/FR guarda la elección en la cookie que lee el middleware',
   assert.match(js, /a\[hreflang\]\[lang\]/);
   assert.match(js, /ft_idioma=/);
   const fr = readFileSync(new URL('../fr/index.html', import.meta.url), 'utf8');
-  assert.match(fr, /<a class="lang" href="\.\.\/index\.html" hreflang="es" lang="es"/);
+  assert.match(fr, /<a class="lang" href="\.\.\/" hreflang="es" lang="es"/);
 });
