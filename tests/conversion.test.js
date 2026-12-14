@@ -11,6 +11,7 @@ const pages = (dir = ROOT, out = []) => {
   for (const n of readdirSync(dir)) {
     const p = join(dir, n);
     if (['src', 'node_modules', '.git', 'tests', 'scripts', 'supabase', '.vercel'].includes(n)) continue;
+    if (/^google[0-9a-f]+\.html$/.test(n)) continue; // verificación de Search Console: una sola línea, no es una página
     if (statSync(p).isDirectory()) pages(p, out); else if (n.endsWith('.html')) out.push(p.slice(ROOT.length));
   }
   return out;
