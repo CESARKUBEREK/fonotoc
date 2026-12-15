@@ -18,14 +18,14 @@ const pages = (dir = ROOT, out = []) => {
 };
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
-test('envío: «24 h» siempre como salida; no se promete entrega en 24 h', () => {
+test('envío: «24 h» es la preparación; no se promete entrega en 24 h', () => {
   for (const p of pages()) {
     const html = read(p);
     assert.doesNotMatch(html, /[Ee]nviad[ao]s? en 24 h/, p);
     assert.doesNotMatch(html, /Testée et expédiée sous 24 h/, p);
   }
-  assert.match(read('index.html'), /llegan? en 2–5 días/);
-  assert.match(read('fr/index.html'), /livrées? en 3 jours/);
+  assert.match(read('index.html'), /Entrega en 2–5 días hábiles tras el envío/);
+  assert.match(read('fr/index.html'), /Livraison en 3 jours ouvrés environ après l’envoi/);
 });
 
 test('«Seguir mi pedido» lleva al espacio cliente y explica qué envíos no llevan seguimiento', () => {
