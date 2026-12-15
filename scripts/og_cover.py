@@ -46,6 +46,8 @@ TEXT = {
            "scene": "img/tarjetas/escena-factura-es.webp", "out": "img/og/factura-es.jpg"},
     "factura-fr": {"title": "La facture, sans épeler le SIREN", "sub": "Carte de facturation · En préparation",
            "scene": "img/tarjetas/escena-factura-fr.webp", "out": "img/og/factura-fr.jpg"},
+    "argentina-es": {"title": "Próximamente en Argentina", "sub": "Tarjetas NFC + QR · En preparación",
+           "scene": "img/tarjetas/escena-whatsapp-es.webp", "out": "img/og/argentina-es.jpg"},
 }
 
 

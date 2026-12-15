@@ -10,6 +10,17 @@
     document.cookie = 'ft_idioma=' + lang + '; Path=/; Max-Age=31536000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
   });
 })();
+// Visitas desde Argentina (por la zona horaria del navegador, sin IP, cookies ni peticiones): todavía no
+// se envía allí, así que la franja superior cambia «Envío incluido» por el aviso de argentina.html.
+(function () {
+  var zona = '';
+  try { zona = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return; }
+  if (!/^America\/(Argentina\/.+|Buenos_Aires|Catamarca|Cordoba|Jujuy|Mendoza|Rosario)$/.test(zona)) return;
+  if (document.documentElement.lang !== 'es' || /\/argentina\.html$/.test(location.pathname)) return;
+  var franja = document.querySelector('.ft-promo');
+  if (!franja) return;
+  franja.innerHTML = '<span><b>Próximamente en Argentina</b><span class="hide-sm"> · Todavía no enviamos allí</span></span> <a href="/argentina.html">Avísenme</a>';
+})();
 (function () {
   var menus = Array.prototype.slice.call(document.querySelectorAll('.nav-dd'));
   if (!menus.length) return;

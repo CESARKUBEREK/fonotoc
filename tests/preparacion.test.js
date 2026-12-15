@@ -10,6 +10,7 @@ const PAGINAS = {
   vuelvo: ['vuelvo-enseguida.html', 'fr/je-reviens.html'],
   siempre: ['lo-de-siempre.html', 'fr/comme-d-habitude.html'],
   factura: ['tarjeta-de-facturacion.html', 'fr/carte-de-facturation.html'],
+  argentina: ['argentina.html'],
 };
 
 test('aviso: guarda el producto y pone el asunto «interes»', () => {
