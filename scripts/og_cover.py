@@ -29,12 +29,29 @@ TEXT = {
            "scene": "img/tarjetas/escena-pack-es.webp", "out": "img/og-cover.jpg"},
     "fr": {"title": "La carte d’avis qui arrive prête à l’emploi", "sub": "NFC + QR · {precio} · livraison incluse",
            "scene": "img/tarjetas/escena-pack-fr.webp", "out": "img/og-cover-fr.jpg"},
+    # Portadas propias de las páginas de aplicaciones (15/12/2026).
+    "visitas-es": {"title": "Cada visita le deja un contacto", "sub": "Visitas y puertas abiertas · {visita}",
+           "scene": "img/tarjetas/escena-visitas-es.webp", "out": "img/og/visitas-es.jpg"},
+    "visitas-fr": {"title": "Chaque visite vous laisse un contact", "sub": "Visites et portes ouvertes · {visita}",
+           "scene": "img/tarjetas/escena-visitas-fr.webp", "out": "img/og/visitas-fr.jpg"},
+    "vuelvo-es": {"title": "La hora de regreso, en su puerta", "sub": "Vuelvo enseguida · En preparación",
+           "scene": "img/tarjetas/escena-vuelvo-es.webp", "out": "img/og/vuelvo-es.jpg"},
+    "vuelvo-fr": {"title": "L’heure de retour, sur votre porte", "sub": "Je reviens · En préparation",
+           "scene": "img/tarjetas/escena-vuelvo-fr.webp", "out": "img/og/vuelvo-fr.jpg"},
+    "siempre-es": {"title": "Lo de siempre, con un toque", "sub": "Para clientes habituales · En preparación",
+           "scene": "img/tarjetas/escena-siempre-es.webp", "out": "img/og/siempre-es.jpg"},
+    "siempre-fr": {"title": "Comme d’habitude, en un geste", "sub": "Pour vos habitués · En préparation",
+           "scene": "img/tarjetas/escena-siempre-fr.webp", "out": "img/og/siempre-fr.jpg"},
+    "factura-es": {"title": "La factura, sin deletrear el NIF", "sub": "Tarjeta de facturación · En preparación",
+           "scene": "img/tarjetas/escena-factura-es.webp", "out": "img/og/factura-es.jpg"},
+    "factura-fr": {"title": "La facture, sans épeler le SIREN", "sub": "Carte de facturation · En préparation",
+           "scene": "img/tarjetas/escena-factura-fr.webp", "out": "img/og/factura-fr.jpg"},
 }
 
 
-def precio_tarjeta():
-    """Precio de la tarjeta suelta, leído de la única fuente de precios."""
-    js = "import('./lib/catalogo-datos.js').then(m => console.log(m.PRODUCTOS['1'].precio))"
+def precio_tarjeta(codigo="1"):
+    """Precio de un producto, leído de la única fuente de precios."""
+    js = f"import('./lib/catalogo-datos.js').then(m => console.log(m.PRODUCTOS['{codigo}'].precio))"
     cents = int(subprocess.check_output(["node", "-e", js], cwd=ROOT, text=True).strip())
     whole, rest = divmod(cents, 100)
     return (f"{whole},{rest:02d}" if rest else str(whole)) + " €"
@@ -55,8 +72,8 @@ def page_html(lang, fonts):
     ])
     logo = data_uri(ROOT / "img/logo.svg", "image/svg+xml")
     scene = data_uri(ROOT / t["scene"], "image/webp")
-    sub = t["sub"].format(precio=precio_tarjeta())
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><style>
+    sub = t["sub"].format(precio=precio_tarjeta(), visita=precio_tarjeta("visita"))
+    return f"""<!doctype html><html lang="{lang[-2:]}"><head><meta charset="utf-8"><style>
 {css_fonts}
 *{{box-sizing:border-box;margin:0}}
 body{{width:1200px;height:630px;overflow:hidden;background:#FBF6EE;font-family:'DM Sans',sans-serif;color:#1A1714}}
@@ -86,6 +103,7 @@ def main():
             page.evaluate("document.fonts.ready")
             png = page.screenshot(type="png")
             out = ROOT / t["out"]
+            out.parent.mkdir(exist_ok=True)
             Image.open(io.BytesIO(png)).convert("RGB").save(out, "JPEG", quality=86, optimize=True, progressive=True)
             print(f"{t['out']}: {out.stat().st_size // 1024} KB")
         browser.close()
