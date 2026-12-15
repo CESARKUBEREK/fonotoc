@@ -126,8 +126,21 @@ export function applyLayout(html, pagePath) {
     (kind === 'cabecera' ? cabecera : pie)(lang, pagePath, html));
 }
 
+// Enlaces relativos → ruta completa desde la raíz («tarifs.html» en fr/ → «/fr/tarifs.html»).
+// Vercel sirve las portadas sin barra final (/fr, /blog, /fr/blog; «trailingSlash»: false en vercel.json).
+// Desde /fr, un enlace relativo «blog/» llevaría a /blog, el español. Con la ruta completa no depende de la barra.
+export function rutasAbsolutas(html, pagePath) {
+  const base = new URL(pagePath, SITE + '/');
+  return html.replace(/(<[a-z][^>]*?\s(?:href|src|poster)=")([^"]*)(")/gi, (m, antes, url, despues) => {
+    if (!url || /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(url)) return m;
+    const u = new URL(url.replace(/&amp;/g, '&'), base);
+    const ruta = u.pathname.replace(/\/index\.html$/, '/').replace(/(.)\/$/, '$1');
+    return antes + ruta + u.search.replace(/&/g, '&amp;') + u.hash + despues;
+  });
+}
+
 export function renderPage(src, pagePath, warn) {
-  return versionAssets(applyMarks(applyLayout(src, pagePath), pagePath), pagePath, warn);
+  return versionAssets(rutasAbsolutas(applyMarks(applyLayout(src, pagePath), pagePath), pagePath), pagePath, warn);
 }
 
 function catalogoJs() {

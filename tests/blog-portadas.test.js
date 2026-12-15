@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
-const ruta = (src) => src.replace(/^https:\/\/fonotap\.com\//, '').replace(/^(\.\.\/)+/, '').replace(/\?.*$/, '');
+const ruta = (src) => src.replace(/^https:\/\/fonotap\.com\//, '').replace(/^(\.\.\/)+|^\//, '').replace(/\?.*$/, '');
 const huella = (p) => createHash('sha256').update(readFileSync(new URL(p, root))).digest('hex');
 const DIRS = ['blog/', 'fr/blog/'];
 const articulos = DIRS.flatMap((d) => readdirSync(new URL(d, root)).filter((f) => f.endsWith('.html') && f !== 'index.html').map((f) => d + f));

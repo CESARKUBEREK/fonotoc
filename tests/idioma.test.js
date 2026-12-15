@@ -45,9 +45,9 @@ test('cookie: lee el valor por nombre', () => {
 
 test('portada: visitante francés nuevo va a /fr/ con cookie y conserva la query', () => {
   const d = decidir(req('/?utm_source=ig', { 'accept-language': 'fr-FR,fr;q=0.9' }));
-  assert.equal(d.location, '/fr/?utm_source=ig');
+  assert.equal(d.location, '/fr?utm_source=ig');
   assert.match(d.cookie, /^ft_idioma=fr; Path=\/; Max-Age=31536000; SameSite=Lax; Secure$/);
-  assert.equal(decidir(req('/index.html', { 'accept-language': 'en', 'x-vercel-ip-country': 'BE' })).location, '/fr/');
+  assert.equal(decidir(req('/index.html', { 'accept-language': 'en', 'x-vercel-ip-country': 'BE' })).location, '/fr');
 });
 
 test('portada: no redirige a hispanohablantes, robots, ni desde otra página del sitio', () => {
@@ -62,7 +62,7 @@ test('portada: no redirige a hispanohablantes, robots, ni desde otra página del
 test('la elección guardada manda sobre navegador y país', () => {
   assert.equal(decidir(req('/', { 'accept-language': 'fr-FR', 'x-vercel-ip-country': 'FR', cookie: 'ft_idioma=es' })), null);
   const d = decidir(req('/', { 'accept-language': 'es-ES', cookie: 'ft_idioma=fr' }));
-  assert.equal(d.location, '/fr/');
+  assert.equal(d.location, '/fr');
   assert.equal(d.cookie, null); // ya la tiene
 });
 
@@ -75,7 +75,7 @@ test('solo la portada: el resto de páginas no se toca', () => {
 test('middleware: 307 sin caché o continuar con la página estática', () => {
   const r = middleware(req('/', { 'accept-language': 'fr' }));
   assert.equal(r.status, 307);
-  assert.equal(r.headers.get('location'), '/fr/');
+  assert.equal(r.headers.get('location'), '/fr');
   assert.equal(r.headers.get('cache-control'), 'private, no-store');
   assert.match(r.headers.get('set-cookie'), /^ft_idioma=fr;/);
   const s = middleware(req('/', { 'accept-language': 'es' }));
@@ -87,5 +87,5 @@ test('el selector ES/FR guarda la elección en la cookie que lee el middleware',
   assert.match(js, /a\[hreflang\]\[lang\]/);
   assert.match(js, /ft_idioma=/);
   const fr = readFileSync(new URL('../fr/index.html', import.meta.url), 'utf8');
-  assert.match(fr, /<a class="lang" href="\.\.\/" hreflang="es" lang="es"/);
+  assert.match(fr, /<a class="lang" href="\/" hreflang="es" lang="es"/);
 });
