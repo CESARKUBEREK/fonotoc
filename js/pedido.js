@@ -7,8 +7,8 @@
 
   const T = {
     es: {
-      uses: { resenas: 'Reseñas Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Reservas', redes: 'Redes sociales', propinas: 'Propinas', visita: 'Tarjeta de visita', citas: 'Citas', evento: 'Evento' },
-      card: 'Tarjeta', use: 'Uso de la tarjeta', color: 'Color', colors: { negro: 'Negro', blanco: 'Blanco' },
+      uses: { resenas: 'Reseñas Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Reservas', redes: 'Redes sociales', propinas: 'Propinas', visita: 'Tarjeta de visita', citas: 'Citas', evento: 'Evento', factura: 'Facturación' },
+      card: 'Tarjeta', shared: 'Los datos de la empresa son los mismos en todas las tarjetas: se escriben una sola vez, en la primera.', use: 'Uso de la tarjeta', color: 'Color', colors: { negro: 'Negro', blanco: 'Blanco' },
       fields: {
         google: ['Enlace de su ficha de Google', 'Si no lo tiene, escriba el nombre del negocio y la ciudad: lo buscamos nosotros.'],
         format: ['Formato'], formats: { horizontal: 'Horizontal', vertical: 'Vertical (para el mostrador)' },
@@ -29,6 +29,7 @@
         intro: ['Sus datos', 'Rellene solo lo que quiera mostrar: su página enseña únicamente lo que complete. Puede cambiarlo después, gratis, desde su espacio cliente.'],
         booking_url: ['Enlace para pedir cita', 'Calendly, Doctolib, Google Calendar, Planity, Treatwell…'],
         photo: ['Foto', 'Aparece en su página y en el contacto que guardan. Se recorta en cuadrado, centrada.'],
+        company_h: ['Datos de la empresa', 'Son los que el comercio copia para hacer la factura. Puede cambiarlos después, gratis, desde su espacio cliente.'], holder_h: ['El empleado', 'Opcional. Se imprime en la tarjeta y aparece en la página. Asegúrese de contar con su acuerdo.'], tax_country: ['País de la empresa'], countries: { ES: 'España', FR: 'Francia' }, tax_company: ['Razón social', 'Se imprime en la tarjeta.'], tax_id: ['NIF (España) o SIREN (Francia)', 'Se imprime en la tarjeta. Para Francia también vale el SIRET.'], siret: ['SIRET (opcional, solo Francia)'], vat: ['NIF-IVA intracomunitario (opcional)', 'Por ejemplo: ESB12345674 o FR32123456789.'], einvoice: ['Dirección de facturación electrónica (opcional, solo Francia)', 'No es un email: suele ser el SIREN, a veces con un sufijo. La indica su plataforma autorizada.'], tax_address: ['Domicilio fiscal (calle y número)'], tax_email: ['Email para facturas (opcional)'], employee: ['Nombre del empleado (opcional)'], reference: ['Referencia para la factura (opcional)', 'Por ejemplo, un centro de coste: EE-04.'],
         specialty: ['Especialidad', 'Por ejemplo: Odontóloga · Madrid'], event: ['Nombre del evento'], date: ['Fecha del evento'],
         notes: ['Notas para nosotros (opcional)'],
       },
@@ -45,11 +46,12 @@
         photoUpload: 'No hemos podido guardar la foto. Inténtelo de nuevo o continúe sin foto.',
         visitaEmpty: 'Rellene al menos un dato de la tarjeta de visita (por ejemplo, su nombre o su teléfono).',
         social: 'Revise las redes sociales: ponga el usuario (@ejemplo) o el enlace del perfil de cada red.',
+        taxId: 'Revise el NIF o el SIREN: alguna cifra o letra no es correcta.', siret: 'Revise el SIRET: debe tener 14 cifras y empezar por su SIREN.', vat: 'Revise el NIF-IVA: debe corresponder al NIF o al SIREN de la empresa.', einvoice: 'Revise la dirección de facturación electrónica: debe empezar por el SIREN de la empresa.', companyPostal: 'Revise el código postal de la empresa: deben ser 5 cifras.',
         url: 'Revise el enlace para pedir cita: debe ser una dirección web completa.', email: 'Revise el email: debe tener la forma nombre@dominio.com.', website: 'Revise la web: debe ser una dirección como www.sunegocio.es.' },
     },
     fr: {
-      uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', propinas: 'Pourboires', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement' },
-      card: 'Carte', use: 'Usage de la carte', color: 'Couleur', colors: { negro: 'Noir', blanco: 'Blanc' },
+      uses: { resenas: 'Avis Google', wifi: 'Wi‑Fi', whatsapp: 'WhatsApp', reservas: 'Réservations', redes: 'Réseaux sociaux', propinas: 'Pourboires', visita: 'Carte de visite', citas: 'Rendez-vous', evento: 'Événement', factura: 'Facturation' },
+      card: 'Carte', shared: 'Les coordonnées de l’entreprise sont les mêmes sur toutes les cartes : vous les saisissez une seule fois, sur la première.', use: 'Usage de la carte', color: 'Couleur', colors: { negro: 'Noir', blanco: 'Blanc' },
       fields: {
         google: ['Lien de votre fiche Google', 'Si vous ne l’avez pas, indiquez le nom de l’établissement et la ville : nous le trouvons pour vous.'],
         format: ['Format'], formats: { horizontal: 'Horizontale', vertical: 'Verticale (pour le comptoir)' },
@@ -70,6 +72,7 @@
         intro: ['Vos coordonnées', 'Remplissez seulement ce que vous voulez afficher : votre page ne montre que ce que vous complétez. Vous pourrez le modifier ensuite, gratuitement, depuis votre espace client.'],
         booking_url: ['Lien de prise de rendez-vous', 'Calendly, Doctolib, Google Agenda, Planity, Treatwell…'],
         photo: ['Photo', 'Elle apparaît sur votre page et dans le contact enregistré. Recadrée en carré, au centre.'],
+        company_h: ['Coordonnées de l’entreprise', 'Ce sont celles que le commerçant copie pour établir la facture. Vous pourrez les modifier ensuite, gratuitement, depuis votre espace client.'], holder_h: ['Le salarié', 'Facultatif. Imprimé sur la carte et affiché sur la page. Assurez-vous d’avoir son accord.'], tax_country: ['Pays de l’entreprise'], countries: { FR: 'France', ES: 'Espagne' }, tax_company: ['Raison sociale', 'Imprimée sur la carte.'], tax_id: ['SIREN (France) ou NIF (Espagne)', 'Imprimé sur la carte. Vous pouvez aussi indiquer le SIRET.'], siret: ['SIRET (facultatif, France uniquement)'], vat: ['N° de TVA intracommunautaire (facultatif)', 'Par exemple : FR32123456789.'], einvoice: ['Adresse de facturation électronique (facultatif, France uniquement)', 'Ce n’est pas un e-mail : c’est souvent le SIREN, parfois avec un suffixe. Votre plateforme agréée vous l’indique.'], tax_address: ['Adresse de facturation (numéro et rue)'], tax_email: ['E-mail pour les factures (facultatif)'], employee: ['Prénom ou nom du salarié (facultatif)'], reference: ['Référence à indiquer sur la facture (facultatif)', 'Par exemple un centre de coût : AE-04.'],
         specialty: ['Spécialité', 'Par exemple : Psychologue · Lyon'], event: ['Nom de l’événement'], date: ['Date de l’événement'],
         notes: ['Notes pour nous (facultatif)'],
       },
@@ -86,6 +89,7 @@
         photoUpload: 'Nous n’avons pas pu enregistrer la photo. Réessayez ou continuez sans photo.',
         visitaEmpty: 'Remplissez au moins une information de la carte de visite (par exemple votre nom ou votre téléphone).',
         social: 'Vérifiez les réseaux sociaux : indiquez l’identifiant (@exemple) ou le lien du profil de chaque réseau.',
+        taxId: 'Vérifiez le SIREN ou le NIF : un chiffre ou une lettre ne correspond pas.', siret: 'Vérifiez le SIRET : il doit avoir 14 chiffres et commencer par votre SIREN.', vat: 'Vérifiez le n° de TVA : il doit correspondre au SIREN ou au NIF de l’entreprise.', einvoice: 'Vérifiez l’adresse de facturation électronique : elle doit commencer par le SIREN de l’entreprise.', companyPostal: 'Vérifiez le code postal de l’entreprise : 5 chiffres.',
         url: 'Vérifiez le lien de prise de rendez-vous : il doit s’agir d’une adresse web complète.', email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.', website: 'Vérifiez le site web : il doit s’agir d’une adresse comme www.votre-entreprise.fr.' },
     },
   }[lang];
@@ -117,10 +121,14 @@
       ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
       ['booking', 'heading'], ['booking_url', 'url', 0]],
     citas: [['name', 'text', 1], ['specialty', 'text', 1], ['url', 'url', 1]],
+    // Facturación: en los lotes (P[producto].shared) los datos de la empresa solo se piden en la primera tarjeta.
+    factura: [['company_h', 'heading'], ['tax_country', 'select', 1, 'countries'], ['company', 'text', 1, null, 'organization', 'tax_company'], ['tax_id', 'text', 1], ['siret', 'text', 0], ['vat', 'text', 0], ['einvoice', 'text', 0],
+      ['address', 'text', 1, null, 'address-line1', 'tax_address'], ['postal_code', 'text', 1, null, 'postal-code'], ['city', 'text', 1, null, 'address-level2'], ['email', 'email', 0, null, null, 'tax_email'],
+      ['holder_h', 'heading'], ['employee', 'text', 0], ['reference', 'text', 0]],
     evento: [['event', 'text', 1], ['date', 'date', 1], ['url', 'url', 1]],
     propinas: [['url', 'url', 1], ['name', 'text', 0]],
   };
-  const HAS_COLOR = (product, use) => !P[product].custom && !['resenas', 'evento'].includes(use);
+  const HAS_COLOR = (product, use) => !P[product].custom && !['resenas', 'evento', 'factura'].includes(use);
 
   const euro = (c) => (c / 100).toLocaleString(lang === 'fr' ? 'fr-FR' : 'es-ES', { style: 'currency', currency: 'EUR' });
   const el = (tag, attrs = {}, ...kids) => {
@@ -241,7 +249,23 @@
     }
     const prev = state.cards[cardIdx]?.data?.[name];
     if (prev) input.value = prev;
+    else if (name === 'tax_country') input.value = lang === 'fr' ? 'FR' : 'ES';
     return el('label', {}, shownLabel, input, hint ? el('small', { class: 'ft-hint', text: hint }) : null);
+  }
+
+  // Campos de cada empleado; los demás de «factura» son de la empresa.
+  const HOLDER = ['holder_h', 'employee', 'reference'];
+  // SIRET y dirección electrónica solo existen para empresas francesas.
+  function toggleFrench(box) {
+    const country = box.querySelector('[name=tax_country]');
+    if (!country) return;
+    const paint = () => ['siret', 'einvoice'].forEach((n) => {
+      const input = box.querySelector(`[name=${n}]`);
+      input.closest('label').hidden = country.value !== 'FR';
+      input.disabled = country.value !== 'FR';
+    });
+    country.addEventListener('change', paint);
+    paint();
   }
 
   function renderCards() {
@@ -262,7 +286,7 @@
         box.append(el('label', {}, T.use, sel));
       }
       // «Contacto en el chip» no tiene página: sin foto.
-      FIELDS[use].filter((f) => !(f[1] === 'photo' && spec.variant === 'chip') && !(f[0] === 'staff' && !spec.staff))
+      FIELDS[use].filter((f) => !(f[1] === 'photo' && spec.variant === 'chip') && !(f[0] === 'staff' && !spec.staff) && !(spec.shared && i > 0 && !HOLDER.includes(f[0])))
         .map((f) => (f[0] === 'staff' ? ['staff', 'text', 1] : f)).forEach((f) => box.append(fieldNode(i, use, f)));
       if (use === 'visita') box.append(fieldNode(i, use, ['printed', 'heading']));
       if (HAS_COLOR(product, use)) {
@@ -271,8 +295,10 @@
         if (saved.data?.color) sel.value = saved.data.color;
         box.append(el('label', {}, T.color, sel));
       }
-      box.append(fieldNode(i, use, ['notes', 'text', 0]));
+      if (!(spec.shared && i > 0)) box.append(fieldNode(i, use, ['notes', 'text', 0]));
+      if (use === 'factura') toggleFrench(box);
       box.dataset.use = use;
+      if (spec.shared && i === 0) cardsBox.append(el('p', { class: 'note', text: T.shared }));
       cardsBox.append(box);
     }
     customNote.hidden = !spec.custom;
@@ -296,10 +322,17 @@
   function collect() {
     state.cards = [...cardsBox.querySelectorAll('[data-card]')].map((box) => {
       const data = {};
-      box.querySelectorAll('input,select').forEach((inp) => { if (inp.name && inp.name !== 'use' && inp.type !== 'file' && inp.value.trim()) data[inp.name] = inp.value.trim(); });
+      box.querySelectorAll('input,select').forEach((inp) => { if (inp.name && inp.name !== 'use' && !inp.disabled && inp.type !== 'file' && inp.value.trim()) data[inp.name] = inp.value.trim(); });
       return { use: box.dataset.use, data };
     });
     return state.cards;
+  }
+
+  // Lotes de facturación: cada tarjeta viaja con los datos de la empresa de la primera.
+  function shareCompany(cards) {
+    if (!P[form.elements.product.value].shared) return cards;
+    const { employee, reference, notes, ...company } = cards[0].data;
+    return cards.map((c, i) => (i === 0 ? c : { ...c, data: { ...company, ...c.data } }));
   }
 
   function updateSummary() {
@@ -331,7 +364,7 @@
       if (!cfg.stripePublishableKey || typeof Stripe === 'undefined') throw new Error('config');
       const body = {
         lang, product: form.elements.product.value, quantity: parseInt(qtyInput.value, 10) || 1,
-        cards: collect().map((c, i) => (c.use === 'visita' && photos[i] ? { ...c, photo: photos[i] } : c)), email: form.elements.email.value.trim(), business: form.elements.business.value.trim(),
+        cards: shareCompany(collect()).map((c, i) => (c.use === 'visita' && photos[i] ? { ...c, photo: photos[i] } : c)), email: form.elements.email.value.trim(), business: form.elements.business.value.trim(),
         country: form.elements.country.value, postalCode: form.elements.postalCode.value.trim(),
       };
       const res = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -371,7 +404,7 @@
       const known = { config: T.errors.config, shipping_zone: T.errors.zone, shipping_country: T.errors.zone, invalid_postal_code: T.errors.postal, blocked_destination: T.errors.blocked, too_many_requests: T.errors.many,
         invalid_photo: T.errors.photo, photo_too_large: T.errors.photo, photo_upload_failed: T.errors.photoUpload,
         invalid_linkedin: T.errors.social, invalid_x: T.errors.social, invalid_instagram: T.errors.social, invalid_facebook: T.errors.social,
-        invalid_tiktok: T.errors.social, invalid_youtube: T.errors.social, invalid_booking_url: T.errors.url, invalid_website: T.errors.website, missing_visita_data: T.errors.visitaEmpty, missing_staff: T.errors.missing, invalid_url: T.errors.url, invalid_email: T.errors.email };
+        invalid_tiktok: T.errors.social, invalid_youtube: T.errors.social, invalid_booking_url: T.errors.url, invalid_website: T.errors.website, missing_visita_data: T.errors.visitaEmpty, missing_staff: T.errors.missing, invalid_tax_id: T.errors.taxId, invalid_company_postal: T.errors.companyPostal, invalid_siret: T.errors.siret, invalid_vat: T.errors.vat, invalid_einvoice: T.errors.einvoice, invalid_url: T.errors.url, invalid_email: T.errors.email };
       errorBox.textContent = known[err.message] || T.errors.generic;
       errorBox.hidden = false;
       payBtn.disabled = false; payBtn.textContent = T.pay;

@@ -42,9 +42,9 @@ TEXT = {
            "scene": "img/tarjetas/escena-siempre-es.webp", "out": "img/og/siempre-es.jpg"},
     "siempre-fr": {"title": "Comme d’habitude, en un geste", "sub": "Pour vos habitués · En préparation",
            "scene": "img/tarjetas/escena-siempre-fr.webp", "out": "img/og/siempre-fr.jpg"},
-    "factura-es": {"title": "La factura, sin deletrear el NIF", "sub": "Tarjeta de facturación · En preparación",
+    "factura-es": {"title": "La factura, sin deletrear el NIF", "sub": "Tarjeta de facturación · {factura1}",
            "scene": "img/tarjetas/escena-factura-es.webp", "out": "img/og/factura-es.jpg"},
-    "factura-fr": {"title": "La facture, sans épeler le SIREN", "sub": "Carte de facturation · En préparation",
+    "factura-fr": {"title": "La facture, sans épeler le SIREN", "sub": "Carte de facturation · {factura1}",
            "scene": "img/tarjetas/escena-factura-fr.webp", "out": "img/og/factura-fr.jpg"},
     "argentina-es": {"title": "Próximamente en Argentina", "sub": "Tarjetas NFC + QR · En preparación",
            "scene": "img/tarjetas/escena-whatsapp-es.webp", "out": "img/og/argentina-es.jpg"},
@@ -74,7 +74,7 @@ def page_html(lang, fonts):
     ])
     logo = data_uri(ROOT / "img/logo.svg", "image/svg+xml")
     scene = data_uri(ROOT / t["scene"], "image/webp")
-    sub = t["sub"].format(precio=precio_tarjeta(), visita=precio_tarjeta("visita"))
+    sub = t["sub"].format(precio=precio_tarjeta(), visita=precio_tarjeta("visita"), factura1=precio_tarjeta("factura1"))
     return f"""<!doctype html><html lang="{lang[-2:]}"><head><meta charset="utf-8"><style>
 {css_fonts}
 *{{box-sizing:border-box;margin:0}}

@@ -19,7 +19,7 @@
       ordersTitle: 'Mis pedidos', order: 'Pedido', date: 'Fecha', product: 'Producto', status: 'Estado', total: 'Total', tracking: 'Seguimiento',
       fulfil: { new: 'Recibido', awaiting_design: 'Esperando su aprobación del diseño', in_production: 'En preparación', shipped: 'Enviado', delivered: 'Entregado', canceled: 'Cancelado' },
       refunded: 'Reembolsado',
-      uses: { resenas: 'Tarjeta de reseñas', wifi: 'Tarjeta Wi‑Fi', whatsapp: 'Tarjeta WhatsApp', reservas: 'Tarjeta de reservas', redes: 'Tarjeta de redes', visita: 'Tarjeta de visita', citas: 'Tarjeta de citas', evento: 'Tarjetas para evento', propinas: 'Tarjeta de propinas' },
+      uses: { resenas: 'Tarjeta de reseñas', wifi: 'Tarjeta Wi‑Fi', whatsapp: 'Tarjeta WhatsApp', reservas: 'Tarjeta de reservas', redes: 'Tarjeta de redes', visita: 'Tarjeta de visita', citas: 'Tarjeta de citas', evento: 'Tarjetas para evento', factura: 'Tarjeta de facturación', propinas: 'Tarjeta de propinas' },
       scans: (n) => n === 1 ? '1 lectura' : `${n} lecturas`, opens: 'Abre', open: 'Abrir', back: '← Mis tarjetas', units: (n) => `${n} unidades iguales`,
       editTitle: 'Cambiar el destino', save: 'Guardar', saving: 'Guardando…', saved: 'Guardado. La tarjeta ya abre el destino nuevo.',
       ownPage: 'Ver mi ficha', fromOrder: 'Del pedido',
@@ -39,6 +39,7 @@
         missing_visita_data: 'Deje al menos un dato: su página no puede quedar vacía.',
         social: 'Revise las redes sociales: ponga el usuario (@ejemplo) o el enlace del perfil de cada red.',
         invalid_email: 'Revise el email: debe tener la forma nombre@dominio.com.',
+        invalid_tax_id: 'Revise el NIF o el SIREN: alguna cifra o letra no es correcta.', invalid_siret: 'Revise el SIRET: debe tener 14 cifras y empezar por su SIREN.', invalid_vat: 'Revise el NIF-IVA: debe corresponder al NIF o al SIREN de la empresa.', invalid_einvoice: 'Revise la dirección de facturación electrónica: debe empezar por el SIREN de la empresa.', invalid_company_postal: 'Revise el código postal de la empresa: deben ser 5 cifras.',
         photo: 'No hemos podido usar esa foto. Pruebe con otra (JPG o PNG).' },
       editTitleVisita: 'Mis datos', visitaHint: 'Su página solo muestra lo que rellene aquí.', savedVisita: 'Guardado. Su página ya muestra los datos nuevos.',
       photoPick: 'Elegir foto', photoChange: 'Cambiar foto', photoRemove: 'Quitar foto',
@@ -53,10 +54,15 @@
         exchange_h: 'Intercambio de contacto',
         exchange: 'Mostrar «Enviar mis datos»: quien abre la tarjeta puede dejarle su nombre, email y teléfono. Le llegan por email, al de la tarjeta o, si no tiene, al de su cuenta.',
         other_label: 'Nombre del otro enlace (opcional)', other_url: 'Otro enlace (opcional)',
+        company_h: 'Datos de la empresa', holder_h: 'El empleado', off_h: 'Estado', tax_country: 'País de la empresa', tax_company: 'Razón social', tax_id: 'NIF (España) o SIREN (Francia)', siret: 'SIRET (opcional, solo Francia)', vat: 'NIF-IVA intracomunitario (opcional)', einvoice: 'Dirección de facturación electrónica (opcional, solo Francia)', tax_address: 'Domicilio fiscal (calle y número)', tax_email: 'Email para facturas (opcional)', employee: 'Nombre del empleado (opcional)', reference: 'Referencia para la factura (opcional)',
+        on: 'Tarjeta activa. Desmárquela si el empleado se va o la pierde: dejará de mostrar los datos.',
         specialty: 'Especialidad', event: 'Nombre del evento', date: 'Fecha del evento',
       },
       urlFor: { reservas: 'Enlace de su página de reservas', redes: 'Usuario o enlace del perfil', citas: 'Enlace de su página de citas', evento: 'Enlace que abre la tarjeta', propinas: 'Enlace de pago (Mercado Pago, PayPal.me, Revolut, Sumeria…)' },
       nameFor: { propinas: 'Nombre del camarero (solo lo ve usted)' },
+      invoice: { title: 'Datos de facturación', saved: 'Guardado. La página ya muestra los datos nuevos.', view: 'Ver la página', off: 'Desactivada', countries: { ES: 'España', FR: 'Francia' },
+        all: (n) => `Actualizar también los datos de la empresa en ${n === 1 ? 'la otra tarjeta' : `las otras ${n} tarjetas`}`, partial: 'Guardado, pero alguna de las otras tarjetas no se ha actualizado. Vuelva a guardar.',
+        printed: 'La razón social, el NIF o SIREN y el nombre del empleado van impresos: si cambian, la página se actualiza, pero hace falta una tarjeta nueva. Escríbanos a contact@fonotap.com.' },
       printed: { citas: 'El nombre y la especialidad van impresos en la tarjeta: si cambian, escríbanos.' },
     },
     fr: {
@@ -72,7 +78,7 @@
       ordersTitle: 'Mes commandes', order: 'Commande', date: 'Date', product: 'Produit', status: 'Statut', total: 'Total', tracking: 'Suivi',
       fulfil: { new: 'Reçue', awaiting_design: 'En attente de votre validation de la maquette', in_production: 'En préparation', shipped: 'Expédiée', delivered: 'Livrée', canceled: 'Annulée' },
       refunded: 'Remboursée',
-      uses: { resenas: 'Carte d’avis', wifi: 'Carte Wi‑Fi', whatsapp: 'Carte WhatsApp', reservas: 'Carte de réservation', redes: 'Carte réseaux sociaux', visita: 'Carte de visite', citas: 'Carte de rendez-vous', evento: 'Cartes pour événement', propinas: 'Carte pourboires' },
+      uses: { resenas: 'Carte d’avis', wifi: 'Carte Wi‑Fi', whatsapp: 'Carte WhatsApp', reservas: 'Carte de réservation', redes: 'Carte réseaux sociaux', visita: 'Carte de visite', citas: 'Carte de rendez-vous', evento: 'Cartes pour événement', factura: 'Carte de facturation', propinas: 'Carte pourboires' },
       scans: (n) => n === 1 ? '1 lecture' : `${n} lectures`, opens: 'Ouvre', open: 'Ouvrir', back: '← Mes cartes', units: (n) => `${n} unités identiques`,
       editTitle: 'Changer la destination', save: 'Enregistrer', saving: 'Enregistrement…', saved: 'Enregistré. La carte ouvre déjà la nouvelle destination.',
       ownPage: 'Voir ma fiche', fromOrder: 'Commande',
@@ -92,6 +98,7 @@
         missing_visita_data: 'Gardez au moins une information : votre page ne peut pas être vide.',
         social: 'Vérifiez les réseaux sociaux : indiquez l’identifiant (@exemple) ou le lien du profil de chaque réseau.',
         invalid_email: 'Vérifiez l’e-mail : il doit avoir la forme nom@domaine.fr.',
+        invalid_tax_id: 'Vérifiez le SIREN ou le NIF : un chiffre ou une lettre ne correspond pas.', invalid_siret: 'Vérifiez le SIRET : il doit avoir 14 chiffres et commencer par votre SIREN.', invalid_vat: 'Vérifiez le n° de TVA : il doit correspondre au SIREN ou au NIF de l’entreprise.', invalid_einvoice: 'Vérifiez l’adresse de facturation électronique : elle doit commencer par le SIREN de l’entreprise.', invalid_company_postal: 'Vérifiez le code postal de l’entreprise : 5 chiffres.',
         photo: 'Nous n’avons pas pu utiliser cette photo. Essayez-en une autre (JPG ou PNG).' },
       editTitleVisita: 'Mes coordonnées', visitaHint: 'Votre page ne montre que ce que vous remplissez ici.', savedVisita: 'Enregistré. Votre page affiche déjà les nouvelles coordonnées.',
       photoPick: 'Choisir une photo', photoChange: 'Changer la photo', photoRemove: 'Retirer la photo',
@@ -106,10 +113,15 @@
         exchange_h: 'Échange de contact',
         exchange: 'Afficher « Envoyer mes coordonnées » : la personne qui ouvre la carte peut vous laisser son nom, son e-mail et son téléphone. Vous les recevez par e-mail, à l’adresse de la carte ou, à défaut, à celle de votre compte.',
         other_label: 'Nom de l’autre lien (facultatif)', other_url: 'Autre lien (facultatif)',
+        company_h: 'Coordonnées de l’entreprise', holder_h: 'Le salarié', off_h: 'État', tax_country: 'Pays de l’entreprise', tax_company: 'Raison sociale', tax_id: 'SIREN (France) ou NIF (Espagne)', siret: 'SIRET (facultatif, France uniquement)', vat: 'N° de TVA intracommunautaire (facultatif)', einvoice: 'Adresse de facturation électronique (facultatif, France uniquement)', tax_address: 'Adresse de facturation (numéro et rue)', tax_email: 'E-mail pour les factures (facultatif)', employee: 'Prénom ou nom du salarié (facultatif)', reference: 'Référence à indiquer sur la facture (facultatif)',
+        on: 'Carte active. Décochez si le salarié part ou perd sa carte : elle n’affichera plus les données.',
         specialty: 'Spécialité', event: 'Nom de l’événement', date: 'Date de l’événement',
       },
       urlFor: { reservas: 'Lien de votre page de réservation', redes: 'Nom du compte ou lien du profil', citas: 'Lien de votre page de rendez-vous', evento: 'Lien ouvert par la carte', propinas: 'Lien de paiement (Sumeria, PayPal.me, Revolut…)' },
       nameFor: { propinas: 'Prénom du serveur (visible par vous seul)' },
+      invoice: { title: 'Coordonnées de facturation', saved: 'Enregistré. La page affiche déjà les nouvelles données.', view: 'Voir la page', off: 'Désactivée', countries: { FR: 'France', ES: 'Espagne' },
+        all: (n) => `Mettre aussi à jour les données de l’entreprise sur ${n === 1 ? 'l’autre carte' : `les ${n} autres cartes`}`, partial: 'Enregistré, mais certaines des autres cartes n’ont pas été mises à jour. Enregistrez à nouveau.',
+        printed: 'La raison sociale, le SIREN ou le NIF et le nom du salarié sont imprimés : s’ils changent, la page est mise à jour, mais il faut une nouvelle carte. Écrivez-nous à contact@fonotap.com.' },
       printed: { citas: 'Le nom et la spécialité sont imprimés sur la carte : s’ils changent, écrivez-nous.' },
     },
   }[lang];
@@ -127,6 +139,9 @@
       ['social', 'heading'], ['linkedin', 'text', 0], ['x', 'text', 0], ['instagram', 'text', 0], ['facebook', 'text', 0], ['tiktok', 'text', 0], ['youtube', 'text', 0],
       ['booking', 'heading'], ['booking_url', 'url', 0],
       ['exchange_h', 'heading'], ['exchange', 'check', 0]],
+    factura: [['company_h', 'heading'], ['tax_country', 'select', 1], ['company', 'text', 1, 'tax_company'], ['tax_id', 'text', 1], ['siret', 'text', 0], ['vat', 'text', 0], ['einvoice', 'text', 0],
+      ['address', 'text', 1, 'tax_address'], ['postal_code', 'text', 1], ['city', 'text', 1], ['email', 'email', 0, 'tax_email'],
+      ['holder_h', 'heading'], ['employee', 'text', 0], ['reference', 'text', 0], ['off_h', 'heading'], ['on', 'check', 0]],
     citas: [['url', 'url', 1]],
     evento: [['url', 'url', 1]],
     propinas: [['url', 'url', 1], ['name', 'text', 0]],
@@ -484,6 +499,7 @@
   // ---------- Tarjetas ----------
   function cardLabel(c) {
     const d = c.data || {};
+    if (c.use === 'factura') return [d.employee, d.reference, d.company].filter(Boolean).join(' · ') + (d.off === 'si' ? ` (${T.invoice.off})` : '');
     return d.name || d.company || d.ssid || (c.destination && host(c.destination)) || '';
   }
 
@@ -519,7 +535,7 @@
       el('p', { class: 'ft-eyebrow', text: `${T.fromOrder} ${c.order_number}${c.quantity > 1 ? ' · ' + T.units(c.quantity) : ''}` }),
       el('h1', { class: 'ft-h1', text: T.uses[c.use] || c.use }));
     if (c.editable) {
-      const destText = c.use === 'visita' ? T.ownPage : (c.destination ? host(c.destination) : '—');
+      const destText = c.use === 'visita' ? T.ownPage : c.use === 'factura' ? T.invoice.view : (c.destination ? host(c.destination) : '—');
       info.append(
         el('p', {}, el('b', { text: `${T.opens}: ` }), c.destination ? el('a', { href: c.destination, target: '_blank', rel: 'noopener', text: destText }) : '—'),
         el('p', { class: 'ft-hint', text: [T.scans(c.scans), c.last_scan_at ? day(c.last_scan_at) : null].filter(Boolean).join(' · ') }));
@@ -530,7 +546,7 @@
     if (c.use === 'visita' && c.editable) info.append(el('p', {}, el('a', { href: '#contactos', text: T.contacts.link + ' →' })));
     const parts = [back, info];
     if (c.editable && FIELDS[c.use]) parts.push(editForm(c));
-    if (c.editable && !['visita', 'wifi'].includes(c.use)) parts.push(scheduleEditor(c));
+    if (c.editable && !['visita', 'wifi', 'factura'].includes(c.use)) parts.push(scheduleEditor(c));
     show(...parts);
   }
 
@@ -603,13 +619,14 @@
       if (type === 'heading') return el('div', { class: 'order-subhead' }, el('h3', { text: T.fields[name] }));
       let input;
       if (type === 'check') {
-        input = el('input', { name, type: 'checkbox', checked: d[name] === 'no' ? false : '' });
+        input = el('input', { name, type: 'checkbox', checked: (name === 'on' ? d.off === 'si' : d[name] === 'no') ? false : '' });
         inputs[name] = input;
         return el('label', { class: 'check-row' }, input, el('span', { text: T.fields[name] }));
       }
       if (type === 'select') {
         input = el('select', { name });
-        NETWORKS.forEach((n) => input.append(el('option', { value: n, text: n === 'Otra' && lang === 'fr' ? 'Autre' : n, selected: d[name] === n ? '' : false })));
+        if (name === 'tax_country') Object.entries(T.invoice.countries).forEach(([v, t]) => input.append(el('option', { value: v, text: t, selected: d[name] === v ? '' : false })));
+        else NETWORKS.forEach((n) => input.append(el('option', { value: n, text: n === 'Otra' && lang === 'fr' ? 'Autre' : n, selected: d[name] === n ? '' : false })));
       } else {
         input = el('input', { name, type, maxlength: '300', required: req ? '' : false, value: d[name] || '' });
       }
@@ -617,18 +634,25 @@
       const label = (name === 'url' && T.urlFor[c.use]) || (name === 'name' && T.nameFor[c.use]) || T.fields[labelKey || name];
       return el('label', {}, label, input);
     });
+    // Facturación: los datos de la empresa se pueden llevar a las demás tarjetas del mismo NIF o SIREN.
+    const isInvoice = c.use === 'factura';
+    const siblings = isInvoice ? account.cards.filter((x) => x.use === 'factura' && x.code !== c.code && x.editable && x.data && x.data.tax_id === d.tax_id) : [];
+    const all = siblings.length ? el('input', { type: 'checkbox', name: 'all', checked: '' }) : null;
     const status = el('p', { class: 'order-error', role: 'status' });
     const btn = el('button', { class: 'ft-btn ft-btn-primary', type: 'submit', text: T.save });
     const form = el('form', { class: 'form card account-edit', novalidate: '' },
-      el('h2', { class: 'ft-h3', text: c.use === 'visita' ? T.editTitleVisita : T.editTitle }),
+      el('h2', { class: 'ft-h3', text: c.use === 'visita' ? T.editTitleVisita : isInvoice ? T.invoice.title : T.editTitle }),
       c.use === 'visita' ? el('p', { class: 'ft-hint', text: T.visitaHint }) : null, rows,
-      T.printed[c.use] ? el('p', { class: 'ft-hint', text: T.printed[c.use] }) : null, status, btn);
+      T.printed[c.use] ? el('p', { class: 'ft-hint', text: T.printed[c.use] }) : null,
+      isInvoice ? el('p', { class: 'ft-hint', text: T.invoice.printed }) : null,
+      all ? el('label', { class: 'check-row' }, all, el('span', { text: T.invoice.all(siblings.length) })) : null, status, btn);
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const data = { ...d };
       let missing = false;
       for (const [name, type, req] of fields) {
         if (type === 'photo' || type === 'heading') continue;
+        if (name === 'on') { if (inputs.on.checked) delete data.off; else data.off = 'si'; continue; }
         if (type === 'check') { if (inputs[name].checked) delete data[name]; else data[name] = 'no'; continue; }
         const v = inputs[name].value.trim();
         if (v) data[name] = v; else delete data[name];
@@ -638,7 +662,7 @@
       if (missing) { status.className = 'order-error'; status.textContent = T.invalid.missing; return; }
       btn.disabled = true; btn.textContent = T.saving; status.textContent = '';
       delete data.photo; // la foto va aparte y la URL la pone el servidor
-      const r = await api('/api/account', { code: c.code, use: c.use, data, ...(photo !== undefined ? { photo } : {}) });
+      const r = await api('/api/account', { code: c.code, use: c.use, data, ...(photo !== undefined ? { photo } : {}), ...(all && all.checked ? { all: true } : {}) });
       btn.disabled = false; btn.textContent = T.save;
       if (r.status === 401) { loginView(); return; }
       if (!r.ok) {
@@ -651,9 +675,19 @@
         return;
       }
       Object.assign(c, { data: r.data.data, destination: r.data.destination, updated_at: r.data.updated_at });
+      const others = r.data.others;
+      if (others) {
+        const company = ['tax_country', 'company', 'tax_id', 'siret', 'vat', 'einvoice', 'address', 'postal_code', 'city', 'email'];
+        account.cards.filter((x) => others.updated.includes(x.code)).forEach((x) => {
+          x.data = { ...x.data };
+          company.forEach((k) => { if (c.data[k]) x.data[k] = c.data[k]; else delete x.data[k]; });
+        });
+      }
       cardView(c);
       const ok = root.querySelector('.account-edit [role=status]');
-      if (ok) { ok.className = 'account-ok'; ok.textContent = c.use === 'visita' ? T.savedVisita : T.saved; }
+      if (ok) { const partial = others && others.updated.length < others.expected;
+        ok.className = partial ? 'order-error' : 'account-ok';
+        ok.textContent = partial ? T.invoice.partial : c.use === 'visita' ? T.savedVisita : isInvoice ? T.invoice.saved : T.saved; }
     });
     return form;
   }
