@@ -23,6 +23,7 @@ Sitio estático (HTML + CSS) de Fonotap: tarjetas NFC + QR configuradas y listas
 - El script se llama `generar` y no `build` a propósito: si `package.json` tuviera un script `build`, Vercel lo ejecutaría y esperaría una carpeta `public`, y el despliegue fallaría.
 - **Idioma de la portada: `middleware.js` + `lib/idioma.js`** (Routing Middleware de Vercel, solo en `/` y `/index.html`). Un visitante nuevo cuyo navegador prefiere el francés (o, si no pide ni ES ni FR, que llega desde un país francófono según `x-vercel-ip-country`) va con un 307 a `/fr/`. No se redirige a robots ni vistas previas de enlaces, ni a quien llega desde otra página del sitio. El selector ES/FR guarda la elección en la cookie `ft_idioma` (`js/nav.js`), que manda sobre todo lo demás.
 - `.vercelignore` deja fuera de la web `src/`, `scripts/`, `tests/`, `supabase/` y este README.
+- **Trato:** usted en español y «vous» en francés, en todo el sitio. `tests/trato-usted.test.js` falla si una página tutea o usa voseo.
 - **Sitemap:** `sitemap.xml` se edita a mano. Cada página nueva indexable necesita su entrada, con `lastmod` y los mismos `hreflang` que su `<head>`; `tests/sitemap.test.js` falla si falta algo.
 - GitHub Actions ejecuta `npm test` en cada pull request.
 - Imagen para redes (`img/og-cover.jpg`, `img/og-cover-fr.jpg`): `python3 scripts/og_cover.py --fonts …` (instrucciones dentro del script). Usa las escenas de `img/tarjetas/` y el precio del catálogo; después, `npm run generar`. Las páginas de aplicaciones tienen su propia portada en `img/og/`, con el mismo script.
