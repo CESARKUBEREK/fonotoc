@@ -29,7 +29,7 @@ test('envío: «24 h» es la preparación; no se promete entrega en 24 h', () =>
 });
 
 test('«Seguir mi pedido» lleva al espacio cliente y explica qué envíos no llevan seguimiento', () => {
-  for (const [p, account] of [['seguir-mi-pedido.html', 'mi-cuenta.html'], ['fr/suivre-ma-commande.html', 'mon-compte.html']]) {
+  for (const [p, account] of [['seguir-mi-pedido.html', '/mi-cuenta.html'], ['fr/suivre-ma-commande.html', '/fr/mon-compte.html']]) {
     const html = read(p);
     assert.doesNotMatch(html, /id="track"|llegará pronto|arrive bientôt/, p);
     assert.match(html, new RegExp(`class="ft-btn ft-btn-primary" href="${account}"`), p);
@@ -40,11 +40,11 @@ test('«Seguir mi pedido» lleva al espacio cliente y explica qué envíos no ll
 test('botones: «Pedir tarjeta» del menú y «Quiero la mía» van al pedido', () => {
   for (const p of pages()) {
     const html = read(p);
-    assert.doesNotMatch(html, /href="(\.\.\/)?precios\.html">Pedir tarjeta/, p);
-    assert.doesNotMatch(html, /href="tarifs\.html">Commander/, p);
+    assert.doesNotMatch(html, /href="[^"]*precios\.html">Pedir tarjeta/, p);
+    assert.doesNotMatch(html, /href="[^"]*tarifs\.html">Commander/, p);
   }
-  assert.match(read('tarjetas-resenas-google.html'), /href="pedido\.html\?pack=1&amp;uso=resenas">Quiero la mía/);
-  assert.match(read('fr/cartes-avis-google.html'), /href="commande\.html\?pack=1&amp;uso=resenas">Je commande la mienne/);
+  assert.match(read('tarjetas-resenas-google.html'), /href="\/pedido\.html\?pack=1&amp;uso=resenas">Quiero la mía/);
+  assert.match(read('fr/cartes-avis-google.html'), /href="\/fr\/commande\.html\?pack=1&amp;uso=resenas">Je commande la mienne/);
 });
 
 test('pedido: el selector de producto se puede contraer', () => {
