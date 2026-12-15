@@ -9,7 +9,7 @@ const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const lista = (d) => readdirSync(new URL(d || './', root)).filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f)).map((f) => d + f);
 const SOLO_ES = new Set(['argentina.html', '404.html']);
-const archivo = (url) => { const p = url.slice(BASE.length); return !p || p.endsWith('/') ? p + 'index.html' : p; };
+const archivo = (url) => { const p = url.slice(BASE.length); return p.endsWith('.html') || /\.\w+$/.test(p) ? p : (p && p.replace(/\/$/, '') + '/') + 'index.html'; };
 // Dirección real en Vercel: las portadas van sin barra final (/fr, /blog, /fr/blog).
 const servida = (p) => BASE + p.replace(/\/?index\.html$/, '');
 const pareja = (p, lang) => {
