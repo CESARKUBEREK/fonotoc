@@ -17,7 +17,7 @@ export const TRAMOS = { '10': '10–24 tarjetas', '25': '25–49 tarjetas', '50'
 export const USOS = { visita: 'Tarjeta de visita por persona', resenas: 'Reseñas Google', wifi: 'Wi‑Fi para invitados', whatsapp: 'WhatsApp', reservas: 'Reservas y citas', redes: 'Redes sociales', propinas: 'Propinas', eventos: 'Eventos' };
 
 // Productos en preparación y apertura en Argentina: formulario «Avísenme» de sus páginas (campo oculto «producto»).
-export const PREPARACION = { vuelvo: 'Vuelvo enseguida', siempre: 'Lo de siempre', factura: 'Tarjeta de facturación', argentina: 'Fonotap en Argentina' };
+export const PREPARACION = { vuelvo: 'Vuelvo enseguida', siempre: 'Lo de siempre', argentina: 'Fonotap en Argentina' };
 
 const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max) : '');
 

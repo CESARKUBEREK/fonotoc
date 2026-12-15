@@ -9,7 +9,6 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const PAGINAS = {
   vuelvo: ['vuelvo-enseguida.html', 'fr/je-reviens.html'],
   siempre: ['lo-de-siempre.html', 'fr/comme-d-habitude.html'],
-  factura: ['tarjeta-de-facturacion.html', 'fr/carte-de-facturation.html'],
   argentina: ['argentina.html'],
 };
 

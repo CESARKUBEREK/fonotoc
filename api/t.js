@@ -4,6 +4,7 @@
 // ?denunciar=1 muestra el formulario para denunciar la tarjeta (lo recibe /api/report).
 // POST /t/<código>: intercambio de contacto. Quien abre la ficha envía sus datos al dueño
 // (lib/intercambio.js); el formulario usa autocomplete para que el teléfono los rellene solo.
+// Tarjeta de facturación: página con los datos de la empresa y botones para copiarlos (js/copiar.js).
 // Destinos: los dominios de confianza redirigen directamente; los nuevos, pendientes de revisión,
 // pasan por una página intermedia que enseña el dominio; los bloqueados no redirigen
 // (ver lib/destinos-control.js).
@@ -16,6 +17,7 @@ import { createExchange, markExchangeEmailed } from '../lib/db.js';
 import { parseExchange, recipient, exchangeEmail, copyEmail } from '../lib/intercambio.js';
 import { sendEmail } from '../lib/email.js';
 import { sameOrigin } from '../lib/auth.js';
+import { invoiceRows } from '../lib/facturacion.js';
 import { allow, ipHash } from '../lib/ratelimit.js';
 
 const T = {
@@ -313,6 +315,35 @@ ${exchange ? exchangeForm(lang, code, d) : ''}
   return new Response(html, { status: 200, headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
+const INV = {
+  es: { eyebrow: 'Factura a nombre de', copy: 'Copiar', all: 'Copiar todo', email: 'Enviar por email', ok: 'Copiado', fail: 'No se ha podido copiar: mantenga pulsado el dato.', subject: (n) => `Datos de facturación de ${n}`,
+    note: 'Datos facilitados por la empresa. Fonotap no emite, recibe ni transmite facturas.' },
+  fr: { eyebrow: 'Facture à établir au nom de', copy: 'Copier', all: 'Tout copier', email: 'Envoyer par e-mail', ok: 'Copié', fail: 'Copie impossible : appuyez longuement sur la donnée.', subject: (n) => `Coordonnées de facturation : ${n}`,
+    note: 'Données fournies par l’entreprise. Fonotap n’émet, ne reçoit ni ne transmet de factures.' },
+};
+
+// Página de la tarjeta de facturación. Sin JavaScript se ven los datos, sin los botones de copiar.
+export function invoicePage(lang, code, d) {
+  const t = INV[lang];
+  const rows = invoiceRows(lang, d);
+  const all = rows.map(([label, , value]) => `${label}${lang === 'fr' ? ' ' : ''}: ${value}`).join('\n');
+  const mail = `mailto:?subject=${encodeURIComponent(t.subject(d.company))}&body=${encodeURIComponent(all)}`;
+  const other = lang === 'fr' ? ['es', 'Español'] : ['fr', 'Français'];
+  return page(lang, t.subject(d.company), `<style>
+.inv{text-align:left}.inv-top{display:flex;justify-content:space-between;gap:12px;font-size:14px}.inv-top a{color:#B32D16}
+.inv h1{overflow-wrap:anywhere;margin:6px 0 12px}
+.inv dl{margin:0}.inv dl>div{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:12px 0;border-top:1px solid #E6DED2}
+.inv dt{font-size:14px;color:#6B635A;grid-column:1}.inv dd{margin:0;font-weight:600;overflow-wrap:anywhere;grid-column:1;-webkit-user-select:all;user-select:all}
+.inv dl button{grid-column:2;grid-row:1/3;background:#fff;color:#1A1714;border:1.5px solid #1A1714;padding:8px 14px;min-height:44px;font-size:15px}
+.inv .btns{text-align:center}.inv .btns button{width:100%;font-size:16px}.inv [hidden]{display:none!important}
+.inv-st{min-height:20px;margin-top:10px;font-size:14px;text-align:center;color:#1F7A4D}
+:focus-visible{outline:3px solid #D53A1F;outline-offset:2px}
+</style><div class="card inv"><p class="inv-top"><span>${esc(t.eyebrow)}</span><a href="/t/${code}?lang=${other[0]}" hreflang="${other[0]}" lang="${other[0]}">${other[1]}</a></p>
+<h1>${esc(d.company)}</h1><dl>${rows.map(([label, shown, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(shown)}</dd><button type="button" data-copy="${esc(value)}" aria-label="${esc(`${t.copy}: ${label}`)}" hidden>${esc(t.copy)}</button></div>`).join('')}</dl>
+<div class="btns"><button type="button" data-copy="${esc(all)}" hidden>${esc(t.all)}</button><a href="${esc(mail)}">${esc(t.email)}</a></div>
+<p class="inv-st" role="status" data-copy-status data-ok="${esc(t.ok)}" data-fail="${esc(t.fail)}"></p><p class="small">${esc(t.note)}</p></div><script src="/js/copiar.js?v=1" defer></script>`, code);
+}
+
 // Página intermedia para un destino todavía no revisado: enseña el dominio antes de salir.
 function leavingPage(lang, code, dest) {
   const t = T[lang];
@@ -415,6 +446,11 @@ export default {
     if (card.review_status === 'blocked') return message(lang, T[lang].blocked, 451, code);
 
     const dest = destinationFor(card.use, card.data);
+    if (card.use === 'factura') {
+      if (!dest) return message(lang, T[lang].missing, 404);
+      if (card.data.off === 'si') return message(lang, T[lang].off, 410, code);
+      return invoicePage(lang, code, card.data);
+    }
     if (dest === 'page') {
       if (url.searchParams.get('vcf')) {
         const full = personName(card.data).full || card.data.company || 'contacto';

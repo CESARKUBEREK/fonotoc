@@ -1,5 +1,6 @@
 // GET /api/account — pedidos y tarjetas del cliente con sesión abierta.
 // POST /api/account {code, data} — cambia el destino de una de sus tarjetas.
+//   En las de facturación, «all: true» lleva los datos de la empresa a las demás del mismo NIF o SIREN.
 // GET /api/account?contactos=json|csv|vcf[&id=…] — contactos recibidos con «Enviar mis datos».
 // POST /api/account {delete_exchange: id} — borra uno de esos contactos.
 import { currentEmail, sameOrigin, isJson, noStore } from '../lib/auth.js';
@@ -11,6 +12,7 @@ import { blockedDomains } from '../lib/db.js';
 import { sendTeamEmail } from '../lib/email.js';
 import { parsePhoto, uploadPhoto } from '../lib/fotos.js';
 import { listExchanges, deleteExchange } from '../lib/db.js';
+import { shareCompany } from '../lib/facturacion.js';
 import { exchangesCsv, exchangesVcf } from '../lib/intercambio.js';
 
 const CARD_URL = 'https://fonotap.com/t/';
@@ -94,9 +96,21 @@ export default {
           return Response.json({ error: e.code || 'photo_upload_failed' }, { status: e.code === 'photo_upload_failed' ? 502 : 400, headers: noStore });
         }
       }
+      // Facturación: qué otras tarjetas de la misma empresa hay que actualizar (se mira antes de guardar).
+      let others = [];
+      if (use === 'factura' && body.all === true) {
+        const cards = (await getAccount(email)).cards;
+        const before = cards.find((c) => c.code === code);
+        const same = before && before.data && before.data.tax_id;
+        others = same ? cards.filter((c) => c.use === 'factura' && c.code !== code && c.editable && c.data && c.data.tax_id === same) : [];
+      }
       const saved = await updateCard(email, code, use, data, review);
       if (!saved) return Response.json({ error: 'not_found' }, { status: 404, headers: noStore });
-      if (saved.review_status === 'pending') {
+      const updated = [];
+      for (const c of others) {
+        if (await updateCard(email, c.code, use, shareCompany(data, c.data), review)) updated.push(c.code);
+      }
+      if (saved.review_status === 'pending' && use !== 'factura') {
         try {
           await sendTeamEmail(`[Revisar destino] Tarjeta ${code} → ${hostOf(dest) || dest}`, [
             ['Tarjeta', code], ['Uso', use], ['Nuevo destino', dest], ['Cliente', email],
@@ -106,7 +120,7 @@ export default {
           console.error('review_email_failed', e.message);
         }
       }
-      return Response.json(present({ ...saved, editable: true }), { headers: noStore });
+      return Response.json({ ...present({ ...saved, editable: true }), ...(others.length ? { others: { expected: others.length, updated } } : {}) }, { headers: noStore });
     } catch (e) {
       console.error('account_failed', e.message);
       return Response.json({ error: 'unavailable' }, { status: 502, headers: noStore });

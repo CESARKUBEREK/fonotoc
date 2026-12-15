@@ -147,7 +147,7 @@ function catalogoJs() {
   const data = Object.fromEntries(Object.entries(PRODUCTOS).map(([code, p]) => [code, {
     price: p.precio, cards: p.cards, uses: p.uses,
     ...(p.cardUses ? { cardUses: p.cardUses } : {}), ...(p.custom ? { custom: true } : {}),
-    ...(p.staff ? { staff: true } : {}),
+    ...(p.staff ? { staff: true } : {}), ...(p.shared ? { shared: true } : {}),
   }]));
   return '// GENERADO por scripts/build.mjs a partir de lib/catalogo-datos.js. No editar a mano.\n' +
     `window.FONOTAP_CATALOGO = ${JSON.stringify(data)};\n` +
