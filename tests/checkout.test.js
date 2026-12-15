@@ -20,7 +20,7 @@ test('el pack exige 3 tarjetas y usos permitidos', () => {
   assert.throws(() => buildOrder({ ...ZONE, product: '1', quantity: 1, cards: [{ use: 'citas', data: {} }] }), /invalid_use/);
   const o = buildOrder({ ...ZONE, product: '3', quantity: 1, lang: 'fr', cards: [wifi, { use: 'resenas', data: { google: 'https://g.page/r/x', format: 'vertical' } }, { use: 'whatsapp', data: { phone: '+33600000000' } }] });
   assert.equal(o.amountTotal, 3490);
-  assert.equal(o.productName, 'Lot comptoir (3 cartes + support)');
+  assert.equal(o.productName, 'Pack Commerce (3 cartes + support)');
 });
 
 test('campos obligatorios, cantidad y valores cerrados', () => {
@@ -92,4 +92,13 @@ test('kit por empleado: 5 o 10 tarjetas de reseñas, cada una con el nombre del 
 test('el nombre del empleado solo se guarda en el kit', () => {
   const o = buildOrder({ ...ZONE, product: '1', quantity: 1, cards: [{ use: 'resenas', data: { google: 'https://g.page/r/x', staff: 'Ana' } }] });
   assert.equal(o.cards[0].data.staff, undefined);
+});
+
+test('pack de 4: exige 4 tarjetas, admite usos distintos y cobra el precio del catálogo', () => {
+  const g = { use: 'resenas', data: { google: 'https://g.page/r/x' } };
+  const w = { use: 'whatsapp', data: { phone: '+33600000000' } };
+  assert.throws(() => buildOrder({ ...ZONE, product: '4', quantity: 1, cards: [g, w, g] }), /invalid_cards/);
+  const o = buildOrder({ ...ZONE, product: '4', quantity: 2, cards: [g, w, g, w] });
+  assert.equal(o.amountTotal, 8980);
+  assert.equal(o.cards.length, 4);
 });
