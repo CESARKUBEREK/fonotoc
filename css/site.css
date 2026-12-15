@@ -619,3 +619,9 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
 .ft-hero-from b{white-space:nowrap}
 /* 15 dic: la franja francesa es más larga; en tableta se queda en lo esencial. */
 @media(max-width:960px){html[lang=fr] .ft-promo .hide-sm{display:none}}
+/* 15 dic: la comparativa cabe entera en la columna de los artículos y en tableta. */
+.cmp-table table{min-width:640px}
+.article .cmp-table table{min-width:0;margin:0;font-size:14px;line-height:20px}
+.article .cmp-table th,.article .cmp-table td{padding:12px 10px}
+.article .cmp-table thead th{font-size:15px;line-height:20px}
+.article .cmp-v{gap:6px}

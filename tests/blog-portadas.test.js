@@ -34,7 +34,7 @@ test('blog: ningún artículo repite una imagen en su texto', () => {
 });
 
 test('blog: los índices y la portada del sitio muestran la portada de cada artículo', () => {
-  for (const [indice, dir] of [['blog/index.html', 'blog/'], ['fr/blog/index.html', 'fr/blog/'], ['index.html', 'blog/']]) {
+  for (const [indice, dir] of [['blog/index.html', 'blog/'], ['fr/blog/index.html', 'fr/blog/'], ['index.html', 'blog/'], ['fr/index.html', 'fr/blog/']]) {
     const fichas = [...read(indice).matchAll(/<a class="post-card" href="([^"]+)">\s*<div class="post-thumb"><img src="([^"]+)"/g)];
     const total = (read(indice).match(/class="post-card"/g) || []).length;
     assert.equal(fichas.length, total, `${indice}: hay artículos sin imagen`);

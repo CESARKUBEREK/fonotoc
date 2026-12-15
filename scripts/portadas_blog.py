@@ -25,6 +25,10 @@ PORTADAS = {
     "inmobiliarias-es": ("escena-visitas-es", "ampliar"),
     "empresas-fr": ("foto-personnalisee-fr", 0.5),
     "ventas-fr": ("foto-contacto-fr", 0.45),
+    "mas-resenas-fr": ("foto-badge-avis-fr", 0.60),
+    "comparativa-fr": ("foto-avis-horizontal-fr", 0.62),
+    "wifi-fr": ("escena-wifi-fr", "ampliar"),
+    "que-es-nfc-fr": ("foto-tres-fr", 0.5),
     "inmobiliarias-fr": ("escena-visitas-fr", "ampliar"),
 }
 
