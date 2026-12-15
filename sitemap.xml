@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://fonotap.com/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority>
+<url><loc>https://fonotap.com/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/"/></url>
@@ -12,11 +12,11 @@
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/tarjetas-nfc.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/cartes-nfc.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/tarjetas-nfc.html"/></url>
-<url><loc>https://fonotap.com/precios.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
+<url><loc>https://fonotap.com/precios.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/precios.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/tarifs.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/precios.html"/></url>
-<url><loc>https://fonotap.com/como-funciona.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+<url><loc>https://fonotap.com/como-funciona.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/como-funciona.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/comment-ca-marche.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/como-funciona.html"/></url>
@@ -32,18 +32,46 @@
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/contacto.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/contact.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/contacto.html"/></url>
-<url><loc>https://fonotap.com/blog/como-conseguir-mas-resenas-google.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-<url><loc>https://fonotap.com/blog/que-es-una-tarjeta-nfc.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-<url><loc>https://fonotap.com/blog/compartir-wifi-sin-contrasena.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+<url><loc>https://fonotap.com/blog/como-conseguir-mas-resenas-google.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/como-conseguir-mas-resenas-google.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/obtenir-plus-avis-google.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/como-conseguir-mas-resenas-google.html"/></url>
+<url><loc>https://fonotap.com/fr/blog/obtenir-plus-avis-google.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/como-conseguir-mas-resenas-google.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/obtenir-plus-avis-google.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/como-conseguir-mas-resenas-google.html"/></url>
+<url><loc>https://fonotap.com/blog/que-es-una-tarjeta-nfc.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/que-es-una-tarjeta-nfc.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/carte-nfc-definition-fonctionnement.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/que-es-una-tarjeta-nfc.html"/></url>
+<url><loc>https://fonotap.com/fr/blog/carte-nfc-definition-fonctionnement.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/que-es-una-tarjeta-nfc.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/carte-nfc-definition-fonctionnement.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/que-es-una-tarjeta-nfc.html"/></url>
+<url><loc>https://fonotap.com/blog/compartir-wifi-sin-contrasena.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/compartir-wifi-sin-contrasena.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/partager-wifi-sans-mot-de-passe.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/compartir-wifi-sin-contrasena.html"/></url>
+<url><loc>https://fonotap.com/fr/blog/partager-wifi-sans-mot-de-passe.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/compartir-wifi-sin-contrasena.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/partager-wifi-sans-mot-de-passe.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/compartir-wifi-sin-contrasena.html"/></url>
 <url><loc>https://fonotap.com/blog/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/"/></url>
-<url><loc>https://fonotap.com/fr/</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority>
+<url><loc>https://fonotap.com/fr/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/"/></url>
-<url><loc>https://fonotap.com/blog/tarjeta-resenas-mas-barata.html</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://fonotap.com/blog/tarjeta-resenas-mas-barata.html</loc><lastmod>2026-12-15</lastmod>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/tarjeta-resenas-mas-barata.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/carte-avis-google-moins-chere.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/tarjeta-resenas-mas-barata.html"/></url>
+<url><loc>https://fonotap.com/fr/blog/carte-avis-google-moins-chere.html</loc><lastmod>2026-12-15</lastmod>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/tarjeta-resenas-mas-barata.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/carte-avis-google-moins-chere.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/tarjeta-resenas-mas-barata.html"/></url>
 <url><loc>https://fonotap.com/fr/a-propos.html</loc><lastmod>2026-12-03</lastmod>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/quienes-somos.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/a-propos.html"/>
@@ -52,7 +80,7 @@
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/aviso-legal.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/mentions-legales.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/aviso-legal.html"/></url>
-<url><loc>https://fonotap.com/fr/conditions-generales-de-vente.html</loc><lastmod>2026-12-03</lastmod>
+<url><loc>https://fonotap.com/fr/conditions-generales-de-vente.html</loc><lastmod>2026-12-15</lastmod>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/condiciones-generales-de-venta.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/conditions-generales-de-vente.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/condiciones-generales-de-venta.html"/></url>
@@ -68,7 +96,7 @@
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/politica-de-devoluciones.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/politique-de-retour.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/politica-de-devoluciones.html"/></url>
-<url><loc>https://fonotap.com/fr/politique-de-livraison.html</loc><lastmod>2026-12-03</lastmod>
+<url><loc>https://fonotap.com/fr/politique-de-livraison.html</loc><lastmod>2026-12-15</lastmod>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/politica-de-envios.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/politique-de-livraison.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/politica-de-envios.html"/></url>
@@ -88,11 +116,11 @@
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/tarjetas-resenas-google.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/cartes-avis-google.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/tarjetas-resenas-google.html"/></url>
-<url><loc>https://fonotap.com/fr/tarifs.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority>
+<url><loc>https://fonotap.com/fr/tarifs.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/precios.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/tarifs.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/precios.html"/></url>
-<url><loc>https://fonotap.com/fr/comment-ca-marche.html</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority>
+<url><loc>https://fonotap.com/fr/comment-ca-marche.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/como-funciona.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/comment-ca-marche.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/como-funciona.html"/></url>
@@ -120,7 +148,7 @@
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/politica-de-devoluciones.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/politique-de-retour.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/politica-de-devoluciones.html"/></url>
-<url><loc>https://fonotap.com/politica-de-envios.html</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority>
+<url><loc>https://fonotap.com/politica-de-envios.html</loc><lastmod>2026-12-15</lastmod><priority>0.3</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/politica-de-envios.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/politique-de-livraison.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/politica-de-envios.html"/></url>
@@ -132,16 +160,23 @@
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/politica-de-privacidad.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/politique-de-confidentialite.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/politica-de-privacidad.html"/></url>
-<url><loc>https://fonotap.com/condiciones-generales-de-venta.html</loc><lastmod>2026-12-05</lastmod><priority>0.3</priority>
+<url><loc>https://fonotap.com/condiciones-generales-de-venta.html</loc><lastmod>2026-12-15</lastmod><priority>0.3</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/condiciones-generales-de-venta.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/conditions-generales-de-vente.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/condiciones-generales-de-venta.html"/></url>
-<url><loc>https://fonotap.com/blog/comparativa-qr-papel-tarjeta-generica-fonotap.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-<url><loc>https://fonotap.com/tarjeta-de-visita-digital.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority>
+<url><loc>https://fonotap.com/blog/comparativa-qr-papel-tarjeta-generica-fonotap.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/comparativa-qr-papel-tarjeta-generica-fonotap.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/comparatif-qr-papier-carte-generique-fonotap.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/comparativa-qr-papel-tarjeta-generica-fonotap.html"/></url>
+<url><loc>https://fonotap.com/fr/blog/comparatif-qr-papier-carte-generique-fonotap.html</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/blog/comparativa-qr-papel-tarjeta-generica-fonotap.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/blog/comparatif-qr-papier-carte-generique-fonotap.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/blog/comparativa-qr-papel-tarjeta-generica-fonotap.html"/></url>
+<url><loc>https://fonotap.com/tarjeta-de-visita-digital.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/tarjeta-de-visita-digital.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/carte-de-visite-digitale.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/tarjeta-de-visita-digital.html"/></url>
-<url><loc>https://fonotap.com/fr/carte-de-visite-digitale.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority>
+<url><loc>https://fonotap.com/fr/carte-de-visite-digitale.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority>
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/tarjeta-de-visita-digital.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/carte-de-visite-digitale.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/tarjeta-de-visita-digital.html"/></url>
