@@ -8,13 +8,16 @@ import { createContactMessage } from '../lib/db.js';
 import { sendTeamEmail } from '../lib/email.js';
 
 export const TOPICS = {
-  es: { pregunta: 'Pregunta sobre un producto', equipo: 'Presupuesto: equipo o más de 10 tarjetas', eventos: 'Tarjetas para eventos', pedido: 'Un pedido ya hecho', otro: 'Otro' },
-  fr: { pregunta: 'Question sur un produit', equipo: 'Devis : équipe ou plus de 10 cartes', eventos: 'Cartes pour événements', pedido: 'Une commande déjà passée', otro: 'Autre' },
+  es: { pregunta: 'Pregunta sobre un producto', equipo: 'Presupuesto: equipo o más de 10 tarjetas', eventos: 'Tarjetas para eventos', pedido: 'Un pedido ya hecho', interes: 'Aviso de lanzamiento', otro: 'Otro' },
+  fr: { pregunta: 'Question sur un produit', equipo: 'Devis : équipe ou plus de 10 cartes', eventos: 'Cartes pour événements', pedido: 'Une commande déjà passée', interes: 'Alerte de lancement', otro: 'Autre' },
 };
 
 // Formulario de presupuesto (para-empresas.html y fr/entreprises.html): campos extra opcionales.
 export const TRAMOS = { '10': '10–24 tarjetas', '25': '25–49 tarjetas', '50': '50–99 tarjetas', '100': '100 tarjetas o más' };
 export const USOS = { visita: 'Tarjeta de visita por persona', resenas: 'Reseñas Google', wifi: 'Wi‑Fi para invitados', whatsapp: 'WhatsApp', reservas: 'Reservas y citas', redes: 'Redes sociales', propinas: 'Propinas', eventos: 'Eventos' };
+
+// Productos en preparación: formulario «Avísenme» de sus páginas (campo oculto «producto»).
+export const PREPARACION = { vuelvo: 'Vuelvo enseguida', siempre: 'Lo de siempre', factura: 'Tarjeta de facturación' };
 
 const text = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max) : '');
 
@@ -38,6 +41,13 @@ export function parseContact(body) {
     msg.topic = 'equipo';
     // Se guarda en el mismo campo «message» para no cambiar la tabla de mensajes.
     const resumen = `[Presupuesto] ${TRAMOS[tramo]} · Usos: ${usos.map((u) => USOS[u]).join(', ') || 'sin indicar'} · Logo impreso: ${msg.quote.logo ? 'sí' : 'no'}`;
+    msg.message = msg.message ? `${resumen}\n\n${msg.message}` : resumen;
+  }
+  const producto = !tramo && Object.hasOwn(PREPARACION, body.producto) ? body.producto : null;
+  if (producto) {
+    msg.interest = producto;
+    msg.topic = 'interes';
+    const resumen = `[Aviso] ${PREPARACION[producto]}`;
     msg.message = msg.message ? `${resumen}\n\n${msg.message}` : resumen;
   }
   if (!msg.name) return { ok: false, error: 'missing_name' };
@@ -65,6 +75,7 @@ export default {
         ['Nombre', msg.name], ['Email', msg.email], ['Negocio', msg.business], ['Teléfono', msg.phone],
         ['Asunto', TOPICS.es[msg.topic]], ['Idioma', msg.lang],
         ...(msg.quote ? [['Cantidad', TRAMOS[msg.quote.tramo]], ['Usos', msg.quote.usos.map((u) => USOS[u]).join(', ') || 'Sin indicar'], ['Logo impreso', msg.quote.logo ? 'Sí' : 'No']] : []),
+        ...(msg.interest ? [['Producto', PREPARACION[msg.interest]]] : []),
         ['Mensaje', msg.message],
       ], msg.email);
       emailed = true;
@@ -73,7 +84,7 @@ export default {
     }
     let stored = false;
     try {
-      const { quote, ...row } = msg;
+      const { quote, interest, ...row } = msg;
       await createContactMessage({ ...row, emailed });
       stored = true;
     } catch (e) {
