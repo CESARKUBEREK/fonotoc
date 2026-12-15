@@ -251,7 +251,7 @@ details[open]>summary .nav-chev{transform:rotate(180deg)}
 .footer-trust svg{width:16px;height:16px;color:var(--ok);flex:none}
 .footer-brand p{color:var(--ink-muted);margin:12px 0 0}
 .site-footer .footer-contact a{color:var(--toc-text);font-weight:600}
-@media(min-width:1000px){.footer-grid{grid-template-columns:1.4fr repeat(4,minmax(0,1fr))}}
+@media(min-width:1000px){.footer-grid{grid-template-columns:1.4fr repeat(5,minmax(0,1fr))}}
 
 /* Barra móvil */
 .ft-sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:var(--space-3);align-items:center;justify-content:space-between;background:var(--surface-raised);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(26,23,20,.08);padding:12px var(--space-4)}
@@ -612,3 +612,8 @@ details.cmp-card[open] summary{margin-bottom:var(--space-3)}
 .form .emp-tramos .order-opt{margin:0;font-weight:600}
 .emp-usos{display:grid;gap:8px 16px}
 @media(min-width:600px){.emp-usos{grid-template-columns:1fr 1fr}}
+/* Portada de producto: pie de imagen dentro del marco, botones separados y precio sin partir */
+.ft-hero-media figcaption{padding:10px 18px 14px;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.ft-hero-ctas{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.band .ft-hero-ctas{justify-content:center}
+.ft-hero-from b{white-space:nowrap}

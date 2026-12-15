@@ -31,10 +31,12 @@
       body.logo = !!form.elements.logo?.checked;
       body.asunto = 'equipo';
     }
+    // Páginas de productos en preparación: qué producto interesa.
+    if (form.elements.producto) { body.producto = form.elements.producto.value; body.asunto = 'interes'; }
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       if (!res.ok) throw new Error(res.status === 429 ? 'many' : 'error');
-      window.fonotapEvent?.(body.cantidad ? 'Presupuesto de empresa' : 'Mensaje de contacto', body.cantidad ? { cantidad: body.cantidad, idioma: lang } : { asunto: body.asunto, idioma: lang });
+      window.fonotapEvent?.(body.producto ? 'Aviso de lanzamiento' : body.cantidad ? 'Presupuesto de empresa' : 'Mensaje de contacto', body.producto ? { producto: body.producto, idioma: lang } : body.cantidad ? { cantidad: body.cantidad, idioma: lang } : { asunto: body.asunto, idioma: lang });
       form.hidden = true;
       sent.hidden = false;
       sent.focus();
