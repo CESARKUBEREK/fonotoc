@@ -1,17 +1,19 @@
 // Fonotap Pro en el espacio cliente (sesión abierta en mi-cuenta.html).
 // GET  /api/pro?days=30            estado de Pro y, con Pro, estadísticas de los últimos N días
 // POST /api/pro {action: …}
-//   trial                          empieza la prueba de 3 meses (sin tarjeta, sin cobro automático)
-//   checkout {plan}                URL de pago de Stripe (pro_mensual | pro_anual)
+//   trial                          empieza el primer mes gratis (sin tarjeta, sin cobro automático)
+//   checkout {plan}                URL de pago de Stripe (pro_mensual | pro_anual | pro10_mensual | pro10_anual)
+//   change {plan}                  cambia entre «hasta 5» y «hasta 10» en la suscripción en vigor
+//   mails {weekly, alerts}         activa o desactiva el resumen semanal y los avisos
 //   portal                         URL del portal de Stripe (tarjeta, facturas, cancelar)
 //   schedules_get {code}           franjas del destino programado de una tarjeta
 //   schedules_set {code, items}    sustituye las franjas (solo con Pro)
 //   page_get                       mini-página del negocio
 //   page_set {slug, content, published}
 import { currentEmail, sameOrigin, isJson, noStore } from '../lib/auth.js';
-import { proStatus, proTrialStart, proCustomer, getStats, getSchedules, setSchedules, getPage, setPage, blockedDomains } from '../lib/db.js';
-import { PLANS, cleanSchedules, cleanPage, pageUrls } from '../lib/pro.js';
-import { createProCheckout, createBillingPortal } from '../lib/payments/stripe.js';
+import { proStatus, proTrialStart, proCustomer, proSubscription, setMailPrefs, proApply, getStats, getSchedules, setSchedules, getPage, setPage, blockedDomains } from '../lib/db.js';
+import { PLANS, planError, cleanSchedules, cleanPage, pageUrls } from '../lib/pro.js';
+import { createProCheckout, createBillingPortal, changeProPlan } from '../lib/payments/stripe.js';
 import { classifyDestination, hostOf } from '../lib/destinos-control.js';
 import { sendTeamEmail } from '../lib/email.js';
 
@@ -44,14 +46,41 @@ export default {
       }
 
       if (action === 'checkout') {
+        const bad = planError(body.plan, status);
+        if (bad) return json({ error: bad }, bad === 'invalid_plan' ? 400 : 409);
         const plan = PLANS[body.plan];
-        if (!plan) return json({ error: 'invalid_plan' }, 400);
         if (status.status === 'active' || status.status === 'past_due') return json({ error: 'already_pro' }, 409);
         const back = origin + ACCOUNT_PATH[lang];
         const { url } = await createProCheckout(
           { email, plan: body.plan, lang, customerId: await proCustomer(email), amount: plan.amount, interval: plan.interval, name: plan.name[lang] },
           { successUrl: `${back}?pro=ok#pro`, cancelUrl: `${back}#pro` });
         return json({ url });
+      }
+
+      if (action === 'change') {
+        const bad = planError(body.plan, status);
+        if (bad) return json({ error: bad }, bad === 'invalid_plan' ? 400 : 409);
+        const current = status.status === 'active' ? await proSubscription(email) : null;
+        const from = current && PLANS[current.plan], to = PLANS[body.plan];
+        // Solo cambia el número de tarjetas: pasar de mes a año se hace cancelando y contratando de nuevo.
+        if (!from || from.interval !== to.interval || from.cards === to.cards) return json({ error: 'change_unavailable' }, 409);
+        try {
+          await changeProPlan(current.subscription, { plan: body.plan, email, amount: to.amount, interval: to.interval, name: to.name[lang], upgrade: to.cards > from.cards });
+        } catch (e) {
+          if (e.code !== 'provider_error') throw e;
+          console.error('pro_change_failed', e.message);
+          return json({ error: 'change_failed' }, 402);
+        }
+        // Stripe también avisa por el webhook; esto evita que el cliente vea la cuota anterior mientras llega.
+        const s = await proApply({ email, plan: body.plan, status: 'active', subscription: current.subscription, cancel_at_period_end: status.cancel_at_period_end });
+        return json({ status: s });
+      }
+
+      if (action === 'mails') {
+        if (!status.pro) return json({ error: 'not_pro' }, 402);
+        if (typeof body.weekly !== 'boolean' || typeof body.alerts !== 'boolean') return json({ error: 'invalid_body' }, 400);
+        const s = await setMailPrefs(email, body.weekly, body.alerts);
+        return s ? json({ status: s }) : json({ error: 'not_found' }, 404);
       }
 
       if (action === 'portal') {

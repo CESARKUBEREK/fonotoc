@@ -171,13 +171,22 @@
   let account = null;
 
   // ---------- Fonotap Pro ----------
-  const PRICE = { pro_mensual: root.dataset.proMes || '9,90 €', pro_anual: root.dataset.proAnio || '99 €' };
+  const PRICE = { pro_mensual: root.dataset.proMes || '9,90 €', pro_anual: root.dataset.proAnio || '99 €',
+    pro10_mensual: root.dataset.pro10Mes || '18 €', pro10_anual: root.dataset.pro10Anio || '180 €' };
+  // Cuotas: hasta 5 o hasta 10 tarjetas (lib/pro.js).
+  const TIERS = [[5, 'pro_mensual', 'pro_anual'], [10, 'pro10_mensual', 'pro10_anual']];
   const P = {
     es: {
-      title: 'Fonotap Pro', lead: 'Vea cuántas lecturas consigue cada tarjeta y cada empleado, cambie el destino según la hora y tenga una página para su negocio.',
-      features: ['Lecturas por día, hora, NFC o QR y tipo de teléfono', 'Ranking por empleado con el kit por empleado', 'Destino según la hora: menú del día, carta, reservas…', 'Mini-página del negocio en fonotap.com/n/…'],
-      trial: 'Probar 3 meses gratis', trialNote: 'Sin tarjeta y sin cobro automático: al terminar, usted decide.',
-      monthly: (p) => `${p} al mes`, yearly: (p) => `${p} al año`, yearlyNote: 'dos meses gratis', optional: 'Opcional y sin permanencia. Sus tarjetas funcionan igual sin Pro.',
+      title: 'Fonotap Pro', lead: 'Vea cuántas lecturas consigue cada tarjeta y cada empleado, reciba un aviso si una se queda parada, cambie el destino según la hora y tenga una página para su negocio.',
+      features: ['Lecturas por día, hora, NFC o QR y tipo de teléfono', 'Lecturas de cada empleado con Fonotap Equipo', 'Resumen por email los lunes y aviso si una tarjeta de reseñas lleva 7 días sin uso', 'Destino según la hora: menú del día, carta, reservas…', 'Mini-página del negocio en fonotap.com/n/…'],
+      trial: 'Probar 1 mes gratis', trialNote: 'Sin tarjeta y sin cobro automático: al terminar, usted decide.',
+      monthly: (p) => `${p} al mes`, yearly: (p) => `${p} al año`, yearlyNote: 'Al año, dos meses gratis.', upTo: (n) => `Hasta ${n} tarjetas`,
+      over: (n, max) => `Su cuota cubre ${max} tarjetas y tiene ${n}.`, toTier: (n, p) => `Pasar a ${n} tarjetas: ${p}`,
+      upConfirm: (p) => `Su cuota pasará a ${p}. Se cobra ahora solo la diferencia de lo que queda de periodo. ¿Continuar?`,
+      downConfirm: (p) => `Su cuota pasará a ${p}. La diferencia de este periodo se descuenta en la próxima factura. ¿Continuar?`,
+      many: (n) => `Tiene ${n} tarjetas. Para más de 10, le preparamos un presupuesto.`, quote: 'Pedir presupuesto', quoteUrl: 'para-empresas.html#presupuesto',
+      mailsTitle: 'Emails', mailWeekly: 'Resumen semanal, los lunes', mailAlerts: 'Aviso si una tarjeta de reseñas lleva 7 días sin uso', mailSaved: 'Guardado.',
+      guide: 'Guía para el equipo', guideUrl: 'guia-equipo-resenas.html', optional: 'Opcional y sin permanencia. Sus tarjetas funcionan igual sin Pro.',
       going: 'Abriendo el pago…', manage: 'Gestionar la suscripción', stats: 'Ver estadísticas', page: 'Mi mini-página',
       st: { trial: (d) => `Prueba gratis hasta el ${d}`, active: (d) => d ? `Activo · se renueva el ${d}` : 'Activo', canceling: (d) => `Activo hasta el ${d} · no se renovará`,
         past_due: 'Pago pendiente: actualice su tarjeta para no perder Pro', canceled: 'Pro cancelado' },
@@ -204,13 +213,20 @@
       err: { slug_taken: 'Esa dirección ya la usa otro negocio. Pruebe otra.', invalid_slug: 'La dirección solo puede tener letras sin acentos, números y guiones (3 a 40).',
         missing_name: 'Escriba el nombre del negocio.', invalid_url: 'Revise los enlaces: deben ser direcciones web completas.', invalid_email: 'Revise el email.',
         missing_label: 'Cada enlace necesita un texto.', blocked_destination: 'Uno de los enlaces no se puede usar en Fonotap.', invalid_time: 'Revise las horas.',
-        missing_weekdays: 'Marque al menos un día en cada franja.', too_many: 'Como máximo 6.', not_pro: 'Esta función necesita Fonotap Pro.', trial_unavailable: 'La prueba gratis ya no está disponible para esta cuenta.' },
+        missing_weekdays: 'Marque al menos un día en cada franja.', too_many: 'Como máximo 6.', not_pro: 'Esta función necesita Fonotap Pro.', trial_unavailable: 'La prueba gratis ya no está disponible para esta cuenta.',
+        too_many_cards: 'Tiene más tarjetas de las que cubre esta cuota.', plan_unavailable: 'Esta cuota todavía no está disponible.', change_failed: 'No se pudo cobrar la diferencia, así que su cuota no ha cambiado. Revise su medio de pago en «Gestionar la suscripción».', change_unavailable: 'No se puede hacer este cambio desde aquí. Escríbanos y lo hacemos nosotros.' },
     },
     fr: {
-      title: 'Fonotap Pro', lead: 'Voyez combien de lectures obtient chaque carte et chaque employé, changez la destination selon l’heure et ayez une page pour votre établissement.',
-      features: ['Lectures par jour, heure, NFC ou QR et type de téléphone', 'Classement par employé avec le kit par employé', 'Destination selon l’heure : menu du jour, carte, réservations…', 'Mini-page de l’établissement sur fonotap.com/n/…'],
-      trial: 'Essayer 3 mois gratuits', trialNote: 'Sans carte bancaire ni prélèvement automatique : à la fin, vous décidez.',
-      monthly: (p) => `${p} par mois`, yearly: (p) => `${p} par an`, yearlyNote: 'deux mois offerts', optional: 'En option et sans engagement. Vos cartes fonctionnent de la même façon sans Pro.',
+      title: 'Fonotap Pro', lead: 'Voyez combien de lectures obtient chaque carte et chaque employé, recevez une alerte si l’une d’elles ne sert plus, changez la destination selon l’heure et ayez une page pour votre établissement.',
+      features: ['Lectures par jour, heure, NFC ou QR et type de téléphone', 'Lectures de chaque employé avec Fonotap Équipe', 'Résumé par e-mail le lundi et alerte si une carte d’avis reste 7 jours sans utilisation', 'Destination selon l’heure : menu du jour, carte, réservations…', 'Mini-page de l’établissement sur fonotap.com/n/…'],
+      trial: 'Essayer 1 mois gratuit', trialNote: 'Sans carte bancaire ni prélèvement automatique : à la fin, vous décidez.',
+      monthly: (p) => `${p} par mois`, yearly: (p) => `${p} par an`, yearlyNote: 'À l’année, deux mois offerts.', upTo: (n) => `Jusqu’à ${n} cartes`,
+      over: (n, max) => `Votre abonnement couvre ${max} cartes et vous en avez ${n}.`, toTier: (n, p) => `Passer à ${n} cartes : ${p}`,
+      upConfirm: (p) => `Votre abonnement passera à ${p}. Seule la différence pour le reste de la période est prélevée maintenant. Continuer ?`,
+      downConfirm: (p) => `Votre abonnement passera à ${p}. La différence pour cette période sera déduite de la prochaine facture. Continuer ?`,
+      many: (n) => `Vous avez ${n} cartes. Au-delà de 10, nous vous préparons un devis.`, quote: 'Demander un devis', quoteUrl: 'entreprises.html#devis',
+      mailsTitle: 'E-mails', mailWeekly: 'Résumé de la semaine, le lundi', mailAlerts: 'Alerte si une carte d’avis reste 7 jours sans utilisation', mailSaved: 'Enregistré.',
+      guide: 'Guide pour l’équipe', guideUrl: 'guide-equipe-avis.html', optional: 'En option et sans engagement. Vos cartes fonctionnent de la même façon sans Pro.',
       going: 'Ouverture du paiement…', manage: 'Gérer l’abonnement', stats: 'Voir les statistiques', page: 'Ma mini-page',
       st: { trial: (d) => `Essai gratuit jusqu’au ${d}`, active: (d) => d ? `Actif · renouvelé le ${d}` : 'Actif', canceling: (d) => `Actif jusqu’au ${d} · ne sera pas renouvelé`,
         past_due: 'Paiement en attente : mettez à jour votre carte pour garder Pro', canceled: 'Pro résilié' },
@@ -237,7 +253,8 @@
       err: { slug_taken: 'Cette adresse est déjà utilisée. Essayez-en une autre.', invalid_slug: 'L’adresse ne peut contenir que des lettres sans accent, des chiffres et des tirets (3 à 40).',
         missing_name: 'Indiquez le nom de l’établissement.', invalid_url: 'Vérifiez les liens : ce doivent être des adresses web complètes.', invalid_email: 'Vérifiez l’e-mail.',
         missing_label: 'Chaque lien a besoin d’un texte.', blocked_destination: 'L’un des liens ne peut pas être utilisé sur Fonotap.', invalid_time: 'Vérifiez les heures.',
-        missing_weekdays: 'Cochez au moins un jour par plage.', too_many: '6 au maximum.', not_pro: 'Cette fonction nécessite Fonotap Pro.', trial_unavailable: 'L’essai gratuit n’est plus disponible pour ce compte.' },
+        missing_weekdays: 'Cochez au moins un jour par plage.', too_many: '6 au maximum.', not_pro: 'Cette fonction nécessite Fonotap Pro.', trial_unavailable: 'L’essai gratuit n’est plus disponible pour ce compte.',
+        too_many_cards: 'Vous avez plus de cartes que n’en couvre cet abonnement.', plan_unavailable: 'Cet abonnement n’est pas encore disponible.', change_failed: 'La différence n’a pas pu être prélevée : votre abonnement n’a pas changé. Vérifiez votre moyen de paiement dans « Gérer l’abonnement ».', change_unavailable: 'Ce changement n’est pas possible ici. Écrivez-nous et nous nous en chargeons.' },
     },
   }[lang];
   const errText = (code) => P.err[code] || T.error;
@@ -273,17 +290,60 @@
     const s = pro.status;
     const status = el('p', { class: 'order-error', role: 'status' });
     const box = el('div', { class: 'card pro-box', id: 'pro-box' }, el('h2', { class: 'ft-h3', text: P.title }));
+    // Sin s.cards (base sin la migración 20261216020000) solo se ofrece la cuota de 5.
+    const tiers = typeof s.cards === 'number' ? TIERS.filter(([n]) => n >= s.cards) : TIERS.slice(0, 1);
+    const quote = () => el('p', { class: 'pro-status' }, `${P.many(s.cards)} `, el('a', { href: P.quoteUrl, text: P.quote }));
     const buy = () => {
-      const m = el('button', { class: 'ft-btn ft-btn-primary', type: 'button', text: P.monthly(PRICE.pro_mensual) });
-      const y = el('button', { class: 'ft-btn', type: 'button', text: P.yearly(PRICE.pro_anual) });
-      m.addEventListener('click', goCheckout('pro_mensual', m, status));
-      y.addEventListener('click', goCheckout('pro_anual', y, status));
-      return el('div', { class: 'pro-actions' }, m, y, el('small', { class: 'ft-hint', text: P.yearlyNote }));
+      if (!tiers.length) return quote();
+      return el('div', { class: 'pro-tiers' }, tiers.map(([n, monthly, yearly], i) => {
+        const m = el('button', { class: i ? 'ft-btn' : 'ft-btn ft-btn-primary', type: 'button', text: P.monthly(PRICE[monthly]) });
+        const y = el('button', { class: 'ft-btn', type: 'button', text: P.yearly(PRICE[yearly]) });
+        m.addEventListener('click', goCheckout(monthly, m, status));
+        y.addEventListener('click', goCheckout(yearly, y, status));
+        return el('div', { class: 'pro-tier', role: 'group', 'aria-label': P.upTo(n) }, el('b', { text: P.upTo(n) }), el('div', { class: 'pro-actions' }, m, y));
+      }), el('small', { class: 'ft-hint', text: P.yearlyNote }));
+    };
+    // Con la suscripción activa: pasar de «hasta 5» a «hasta 10» o al revés, sin volver a pagar.
+    const change = () => {
+      const cur = TIERS.findIndex((t) => t.includes(s.plan));
+      if (s.status !== 'active' || cur < 0 || typeof s.cards !== 'number') return null;
+      const max = TIERS[cur][0], other = TIERS[1 - cur];
+      const over = s.cards > max;
+      if (s.cards > 10) return quote();
+      if (other[0] < s.cards) return null;
+      const yearly = s.plan === TIERS[cur][2];
+      const price = (yearly ? P.yearly : P.monthly)(PRICE[other[yearly ? 2 : 1]]);
+      const b = el('button', { class: over ? 'ft-btn ft-btn-primary' : 'ft-btn-link', type: 'button', text: P.toTier(other[0], price) });
+      b.addEventListener('click', async () => {
+        if (!window.confirm((other[0] > max ? P.upConfirm : P.downConfirm)(price))) return;
+        b.disabled = true;
+        const r = await api('/api/pro', { action: 'change', plan: other[yearly ? 2 : 1], lang });
+        if (!r.ok) { b.disabled = false; status.textContent = errText(r.data.error); return; }
+        await loadPro(); route();
+      });
+      return el('div', { class: 'pro-change' }, over ? el('p', { class: 'pro-status', text: P.over(s.cards, max) }) : null, b);
+    };
+    // Qué emails recibe.
+    const mails = () => {
+      if (typeof s.mail_weekly !== 'boolean') return null;
+      const ok = el('small', { class: 'ft-hint', role: 'status' });
+      const mk = (on) => { const i = el('input', { type: 'checkbox' }); i.checked = on; return i; };
+      const weekly = mk(s.mail_weekly), alerts = mk(s.mail_alerts);
+      const save = async (box) => {
+        ok.textContent = '';
+        const r = await api('/api/pro', { action: 'mails', weekly: weekly.checked, alerts: alerts.checked });
+        if (!r.ok) { box.checked = !box.checked; ok.textContent = errText(r.data.error); return; }
+        s.mail_weekly = weekly.checked; s.mail_alerts = alerts.checked; ok.textContent = P.mailSaved;
+      };
+      for (const i of [weekly, alerts]) i.addEventListener('change', () => save(i));
+      return el('fieldset', { class: 'pro-mails' }, el('legend', { text: P.mailsTitle }),
+        el('label', { class: 'pro-check' }, weekly, P.mailWeekly), el('label', { class: 'pro-check' }, alerts, P.mailAlerts), ok);
     };
     if (s.pro) {
       box.append(el('p', { class: 'pro-status', text: statusLine(s) }),
-        el('div', { class: 'pro-actions' }, el('a', { class: 'ft-btn ft-btn-primary', href: '#pro', text: P.stats }), el('a', { class: 'ft-btn', href: '#pagina', text: P.page })));
+        el('div', { class: 'pro-actions' }, el('a', { class: 'ft-btn ft-btn-primary', href: '#pro', text: P.stats }), el('a', { class: 'ft-btn', href: '#pagina', text: P.page }), el('a', { class: 'ft-btn', href: P.guideUrl, text: P.guide })));
       if (s.status === 'trial') box.append(el('p', { class: 'ft-hint', text: P.subscribe }), buy());
+      for (const part of [change(), mails()]) if (part) box.append(part);
     } else {
       box.append(el('p', { text: P.lead }), el('ul', { class: 'pro-features' }, P.features.map((f) => el('li', { text: f }))));
       if (s.status === 'canceled' || s.status === 'past_due') box.append(el('p', { class: 'pro-status', text: statusLine(s) }));

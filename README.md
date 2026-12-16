@@ -153,10 +153,10 @@ Sin el bucket, los pedidos con foto fallan con «No hemos podido guardar la foto
 
 ## Fonotap Pro (diciembre 2026)
 
-Suscripción opcional de 9,90 €/mes o 99 €/año (`EXTRAS.pro_mes` y `EXTRAS.pro_anio` en `lib/catalogo-datos.js`). Migración `supabase/migrations/20261207090000_fonotap_pro.sql`, aplicada el 6/12/2026 en DOrkesta (solo el esquema `fonotap`).
+Suscripción opcional: hasta 5 tarjetas, 9,90 €/mes o 99 €/año; hasta 10, 18 €/mes o 180 €/año (`EXTRAS.pro_*` y `pro10_*` en `lib/catalogo-datos.js`). Migración `supabase/migrations/20261207090000_fonotap_pro.sql`, aplicada el 6/12/2026 en DOrkesta (solo el esquema `fonotap`).
 
 - **Qué incluye:** estadísticas de lectura (día, hora, NFC o QR, tipo de teléfono, por tarjeta y por empleado), destino según la hora y mini-página del negocio en `fonotap.com/n/<dirección>` (`api/n.js`). Todo se gestiona en el espacio cliente (`#pro`, `#pagina` y la ficha de cada tarjeta). API: `api/pro.js`.
-- **Prueba de 3 meses:** una vez por cuenta, para quien tiene alguna tarjeta de reseñas pagada. No pide tarjeta bancaria y al terminar no se cobra nada.
+- **Primer mes gratis (30 días):** una vez por cuenta, para quien tiene alguna tarjeta de reseñas pagada. No pide tarjeta bancaria y al terminar no se cobra nada.
 - **Grabado de las tarjetas, desde ahora:** el chip con `https://fonotap.com/t/<código>?n=1` y el QR con `https://fonotap.com/t/<código>?q=1`. Así las estadísticas separan NFC y QR; las tarjetas grabadas antes cuentan como «sin distinguir».
 - **Lecturas:** `fonotap.scan_events`, sin IP ni cookies. Cada noche (pg_cron `fonotap-rollup-scans`, 04:40 UTC), las lecturas de más de 90 días pasan a un recuento diario (`scan_daily`), que se guarda 24 meses.
 - **Stripe (hacer una vez, primero en modo de prueba):**
@@ -164,3 +164,14 @@ Suscripción opcional de 9,90 €/mes o 99 €/año (`EXTRAS.pro_mes` y `EXTRAS.
   2. Settings → Billing → Customer portal: guardar la configuración (permitir cancelar, cambiar el medio de pago y ver facturas). Sin esto, «Gestionar la suscripción» da error.
   3. Probar con la tarjeta `4242 4242 4242 4242` desde `mi-cuenta.html#pro`.
 - Para el equipo: `select * from fonotap.subscriptions;` y, para aprobar un destino programado pendiente, `update fonotap.card_schedules set review_status = 'approved' where card_id = (select id from fonotap.cards where code = '<código>');`.
+
+## Fonotap Equipo (16 de diciembre de 2026)
+
+Tarjetas de reseñas con el nombre de cada empleado (`equipo5`, `equipo10`), guía imprimible (`guia-equipo-resenas.html`) y, con Fonotap Pro, dos emails: aviso de tarjeta parada y resumen semanal. No consulta Google: cuenta lecturas, no reseñas.
+
+- **Antes de fusionar:** aplicar `supabase/migrations/20261216020000_fonotap_equipo.sql` en DOrkesta. La web anterior funciona con ella. Sin ella, la web nueva no vende la cuota de 10, la prueba dura 90 días y no sale ningún email.
+- **Variable nueva en Vercel (Production):** `CRON_SECRET`, una cadena aleatoria de 16 caracteres o más. Sin ella no se envía nada.
+- **Envío:** `api/avisos-equipo.js`, tarea diaria de Vercel a las 6:00 UTC (`vercel.json` → `crons`). Los lunes sale el resumen (el martes solo lo que falló) y cada día los avisos. Unos 50 emails por día; con más clientes, subir `budgetMs` y `maxDuration`.
+- **Aviso:** 7 días sin lecturas, una sola vez hasta que la tarjeta se use otra vez. En una tarjeta nueva se cuenta desde 5 días después de `orders.shipped_at`: **hay que rellenar esa fecha al enviar**, o la tarjeta no entra en los emails.
+- **Sin ranking ni objetivos:** Google prohíbe desde abril de 2026 fijar al personal un número de reseñas y pedir que la reseña nombre a un empleado (https://support.google.com/contributionpolicy/answer/7400114). No añadir clasificaciones, concursos ni premios.
+- **Cambio de cuota:** en el espacio cliente; al subir, Stripe cobra la diferencia en el momento. Probar en modo de prueba antes de publicar.

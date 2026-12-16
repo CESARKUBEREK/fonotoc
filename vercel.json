@@ -106,5 +106,16 @@
       "source": "/n/:slug",
       "destination": "/api/n?slug=:slug"
     }
-  ]
+  ],
+  "crons": [
+    {
+      "path": "/api/avisos-equipo",
+      "schedule": "0 6 * * *"
+    }
+  ],
+  "functions": {
+    "api/avisos-equipo.js": {
+      "maxDuration": 60
+    }
+  }
 }

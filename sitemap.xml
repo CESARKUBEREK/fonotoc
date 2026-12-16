@@ -257,4 +257,20 @@
   <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/guia-comercial.html"/>
   <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/guide-commercial.html"/>
   <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/guia-comercial.html"/></url>
+<url><loc>https://fonotap.com/fonotap-equipo.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/fonotap-equipo.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/fonotap-equipe.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/fonotap-equipo.html"/></url>
+<url><loc>https://fonotap.com/fr/fonotap-equipe.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/fonotap-equipo.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/fonotap-equipe.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/fonotap-equipo.html"/></url>
+<url><loc>https://fonotap.com/guia-equipo-resenas.html</loc><lastmod>2026-12-16</lastmod><priority>0.5</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/guia-equipo-resenas.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/guide-equipe-avis.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/guia-equipo-resenas.html"/></url>
+<url><loc>https://fonotap.com/fr/guide-equipe-avis.html</loc><lastmod>2026-12-16</lastmod><priority>0.5</priority>
+  <xhtml:link rel="alternate" hreflang="es" href="https://fonotap.com/guia-equipo-resenas.html"/>
+  <xhtml:link rel="alternate" hreflang="fr" href="https://fonotap.com/fr/guide-equipe-avis.html"/>
+  <xhtml:link rel="alternate" hreflang="x-default" href="https://fonotap.com/guia-equipo-resenas.html"/></url>
 </urlset>

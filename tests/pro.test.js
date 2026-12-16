@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { scanContext, cleanSchedules, cleanPage, slugify, proStatusFromStripe, PLANS, pageUrls } from '../lib/pro.js';
+import { scanContext, cleanSchedules, cleanPage, slugify, proStatusFromStripe, PLANS, planError, pageUrls } from '../lib/pro.js';
 import { parseWebhook } from '../lib/payments/stripe.js';
 import { renderPage } from '../api/n.js';
 
@@ -55,6 +55,18 @@ test('planes: 9,90 € al mes y 99 € al año, del catálogo', () => {
   assert.equal(PLANS.pro_mensual.interval, 'month');
   assert.equal(PLANS.pro_anual.amount, 9900);
   assert.equal(PLANS.pro_anual.interval, 'year');
+});
+
+test('cuotas: hasta 5 tarjetas, 9,90 €; hasta 10, 18 €; nadie contrata una que no cubra sus tarjetas', () => {
+  assert.deepEqual([PLANS.pro10_mensual.amount, PLANS.pro10_anual.amount], [1800, 18000]);
+  assert.equal(planError('pro_mensual', { cards: 5 }), null);
+  assert.equal(planError('pro_mensual', { cards: 6 }), 'too_many_cards');
+  assert.equal(planError('pro10_anual', { cards: 10 }), null);
+  assert.equal(planError('pro10_anual', { cards: 11 }), 'too_many_cards');
+  assert.equal(planError('constructor', { cards: 1 }), 'invalid_plan');
+  // Base sin la migración 20261216020000: no se cobra una cuota que la base no sabría guardar.
+  assert.equal(planError('pro10_mensual', {}), 'plan_unavailable');
+  assert.equal(planError('pro_mensual', {}), null);
 });
 
 test('estados de Stripe', () => {

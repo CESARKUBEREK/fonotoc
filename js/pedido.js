@@ -12,7 +12,7 @@
       fields: {
         google: ['Enlace de su ficha de Google', 'Si no lo tiene, escriba el nombre del negocio y la ciudad: lo buscamos nosotros.'],
         format: ['Formato'], formats: { horizontal: 'Horizontal', vertical: 'Vertical (para el mostrador)' },
-        staff: ['Nombre del empleado', 'Se imprime en la tarjeta. En su espacio cliente verá cuántas lecturas consigue cada una.'],
+        staff: ['Nombre del empleado', 'Se imprime en la tarjeta. Si prefiere no usar nombres, escriba «Caja 1» o «Terraza».'],
         ssid: ['Nombre de la red Wi‑Fi'], password: ['Contraseña del Wi‑Fi'], security: ['Seguridad'],
         securities: { WPA: 'WPA/WPA2 (la más habitual)', WPA3: 'WPA3', nopass: 'Sin contraseña' },
         phone: ['Teléfono', 'Con prefijo, por ejemplo +34 600 000 000.'], message: ['Mensaje inicial (opcional)', 'Por ejemplo: «Hola, quiero reservar…»'],
@@ -55,7 +55,7 @@
       fields: {
         google: ['Lien de votre fiche Google', 'Si vous ne l’avez pas, indiquez le nom de l’établissement et la ville : nous le trouvons pour vous.'],
         format: ['Format'], formats: { horizontal: 'Horizontale', vertical: 'Verticale (pour le comptoir)' },
-        staff: ['Prénom de l’employé', 'Imprimé sur la carte. Dans votre espace client, vous verrez combien de lectures obtient chacune.'],
+        staff: ['Prénom de l’employé', 'Imprimé sur la carte. Si vous préférez ne pas utiliser de prénoms, indiquez « Caisse 1 » ou « Terrasse ».'],
         ssid: ['Nom du réseau Wi‑Fi'], password: ['Mot de passe du Wi‑Fi'], security: ['Sécurité'],
         securities: { WPA: 'WPA/WPA2 (la plus courante)', WPA3: 'WPA3', nopass: 'Sans mot de passe' },
         phone: ['Téléphone', 'Avec l’indicatif, par exemple +33 6 00 00 00 00.'], message: ['Premier message (facultatif)', 'Par exemple : « Bonjour, je voudrais réserver… »'],
